@@ -145,7 +145,6 @@ Checked by unit tests (`go test ./...`, no network):
 
 ## Limitations (being removed stage by stage)
 
-- Server keys use the legacy SHA-1 RSA padding that Telegram still accepts for its older published keys; the newer `RSA_PAD` is implemented but only the older keys are bundled.
 - One connection per client, no media data centers, no proxies, no secret chats.
 - Session files hold the auth key unencrypted (mode 0600). Treat them like a password.
 
