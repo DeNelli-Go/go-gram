@@ -6,7 +6,7 @@ A small Telegram MTProto client library for Go, for users and bots. Written from
 
 > Unofficial. Go-Gram is not affiliated with or endorsed by Telegram. It uses the Telegram API, so every app built with it must follow the [Telegram API Terms of Service](https://core.telegram.org/api/terms) and use its own `api_id` from [my.telegram.org](https://my.telegram.org).
 
-**Status: v0.5, early.** Gap recovery (`updates.getDifference`) and automatic reconnect are in. A working core, the full generated API surface in [`raw`](raw), and the first high-level layer: typed users/chats/messages, formatted text, filters, message CRUD and callback queries. Media transfer, gap recovery and the rest land in stages. See [What is tested](#what-is-tested) before relying on it.
+**Status: work in progress, tested at every stage.** Working today: the MTProto core, the full generated API surface in [`raw`](raw), the high-level layer (typed users/chats/messages, formatted text, filters, message CRUD, callback queries, keyboards), media upload and download, gap recovery (`updates.getDifference`) with automatic reconnect, multiple connections with media data centers, CDN downloads, and SOCKS5 proxies. Secret chats and encrypted session storage are [in progress](#in-progress). See [What is tested](#what-is-tested) before relying on it.
 
 ## Install
 
