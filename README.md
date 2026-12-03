@@ -161,6 +161,10 @@ Being built and tested right now, landing in stages:
 
 ## License
 
-MIT, see [LICENSE](LICENSE). The bundled `schema_data.go` (regenerate with `scripts/gen_schema.py`) is derived from Telegram's public API schema ([core.telegram.org/schema](https://core.telegram.org/schema)).
+Copyright (c) 2026 Shamil Habeeb Nelli.
+
+go-gram is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later version. See [COPYING](COPYING) (GNU GPL-3.0) and [COPYING.lesser](COPYING.lesser) (GNU LGPL-3.0).
+
+The bundled `schema_data.go` (regenerate with `scripts/gen_schema.py`) is derived from Telegram's public API schema ([core.telegram.org/schema](https://core.telegram.org/schema)).
 
 Made by Shamil Habeeb Nelli (denelli), [denelli.in](https://www.denelli.in).
