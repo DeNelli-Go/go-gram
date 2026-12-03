@@ -6,13 +6,14 @@ A small Telegram MTProto client library for Go, for users and bots. Written from
 
 > Unofficial. Go-Gram is not affiliated with or endorsed by Telegram. It uses the Telegram API, so every app built with it must follow the [Telegram API Terms of Service](https://core.telegram.org/api/terms) and use its own `api_id` from [my.telegram.org](https://my.telegram.org).
 
-**Status: work in progress, tested at every stage.** Working today: the MTProto core, the full generated API surface in [`raw`](raw), the high-level layer (typed users/chats/messages, formatted text, filters, message CRUD, callback queries, keyboards), media upload and download, gap recovery (`updates.getDifference`) with automatic reconnect, multiple connections with media data centers, CDN downloads, and SOCKS5 proxies. Secret chats and encrypted session storage are [in progress](#in-progress). See [What is tested](#what-is-tested) before relying on it.
+**Status: work in progress, tested at every stage.** Working today: the MTProto core, the full generated API surface in [`raw`](raw), the high-level layer (typed users/chats/messages, formatted text, filters, message CRUD, callback queries, keyboards), media upload and download, gap recovery (`updates.getDifference`) with automatic reconnect, multiple connections with media data centers, CDN downloads, SOCKS5 proxies, and secret chats (end-to-end encrypted text and service messages). Encrypted session storage is [in progress](#in-progress). See [What is tested](#what-is-tested) before relying on it.
 
 ## Layout
 
 - [`gogram`](gogram): the high-level API - client, methods, types, filters, updates, media, keyboards, sync.
 - [`tl`](tl): the TL codec - schema, `Object`, marshal/unmarshal.
 - [`raw`](raw): the generated API surface - every constructor, class and method of layer 225 with typed fields.
+- [`secret`](secret): secret chats - Diffie-Hellman key agreement, MTProto 2.0 message encryption, layer-73 wire format, sequence numbers and the chat state machine.
 - `internal/mtproto`: the wire protocol - transport, auth key exchange, sessions, crypto, proxies.
 - [`examples`](examples): a bot and a user login.
 
@@ -149,6 +150,7 @@ Checked by unit tests (`go test ./...`, no network):
 
 - The TL codec: published constructor ids, string encoding, flags, vectors, round trips of 300+ constructors from the schema.
 - AES-IGE, factorization, RSA padding shape, MTProto 2.0 key derivation, the SRP (2FA) maths against an independent server-side computation.
+- Secret chats: DH parameter and public value checks, the key fingerprint and key schedule against independent vectors, encryption round trips in both directions, tamper rejection, every service action on the wire, the handshake, sequence number parity, duplicates and gaps, session persistence, and a full two-client conversation through an in-memory server. Secret chat media is not decoded yet.
 - Update decoding into messages, access hash caching, chat id mapping.
 
 **Not yet verified with a live account** (needs an `api_id` and a bot token or phone, so it has not been run in CI): bot login, user login, sending and receiving real messages, the 2FA password step. They are implemented from the protocol description; please report problems.
@@ -157,7 +159,6 @@ Checked by unit tests (`go test ./...`, no network):
 
 Being built and tested right now, landing in stages:
 
-- Secret chats (end-to-end encrypted).
 - Encrypted session storage, with a plain-file option kept.
 
 
