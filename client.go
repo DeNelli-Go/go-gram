@@ -5,7 +5,6 @@ import (
 	"crypto/pbkdf2"
 	"crypto/sha512"
 	"encoding/base64"
-	"encoding/binary"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -36,6 +35,8 @@ type Config struct {
 	DeviceModel string
 	AppVersion  string
 	LangCode    string
+	// ParseMode formats outgoing message text: "" (plain), "html" or "markdown".
+	ParseMode string
 }
 
 type sessionData struct {
@@ -56,11 +57,12 @@ type Client struct {
 	data   sessionData
 	inited bool
 
-	cmu      sync.Mutex
-	users    map[int64]int64 // user id -> access hash
-	channels map[int64]int64
-	handlers []func(context.Context, *Message)
-	selfID   int64
+	cmu        sync.Mutex
+	users      map[int64]int64 // user id -> access hash
+	channels   map[int64]int64
+	handlers   []msgHandler
+	cbHandlers []cbHandler
+	selfID     int64
 }
 
 // NewClient creates a client. Call Connect, then LoginBot or LoginUser.
@@ -490,45 +492,12 @@ func (c *Client) inputPeer(ctx context.Context, peer any) (*Object, error) {
 	return nil, fmt.Errorf("gogram: unsupported peer type %T", peer)
 }
 
-// SendOption adjusts a sent message.
-type SendOption func(*Object)
-
-// ReplyTo makes the message a reply to message id.
-func ReplyTo(id int) SendOption {
-	return func(o *Object) { o.Fields["reply_to"] = TL("inputReplyToMessage", "reply_to_msg_id", id) }
+type msgHandler struct {
+	h       func(context.Context, *Message)
+	filters []Filter
 }
 
-// Silent sends without a notification sound.
-func Silent() SendOption { return func(o *Object) { o.Fields["silent"] = true } }
-
-// SendMessage sends text to a peer: a user/chat/channel id, "me", or "@username".
-func (c *Client) SendMessage(ctx context.Context, peer any, text string, opts ...SendOption) (*Object, error) {
-	ip, err := c.inputPeer(ctx, peer)
-	if err != nil {
-		return nil, err
-	}
-	rid := int64(binary.LittleEndian.Uint64(randBytes(8)))
-	req := TL("messages.sendMessage", "peer", ip, "message", text, "random_id", rid)
-	for _, o := range opts {
-		o(req)
-	}
-	v, err := c.Invoke(ctx, req)
-	if err != nil {
-		return nil, err
-	}
-	o, _ := v.(*Object)
-	return o, nil
-}
-
-// GetMe returns the logged-in account.
-func (c *Client) GetMe(ctx context.Context) (*Object, error) {
-	v, err := c.Invoke(ctx, TL("users.getUsers", "id", []*Object{TL("inputUserSelf")}))
-	if err != nil {
-		return nil, err
-	}
-	l, _ := v.([]any)
-	if len(l) == 0 {
-		return nil, errors.New("gogram: empty getUsers answer")
-	}
-	return l[0].(*Object), nil
+type cbHandler struct {
+	h      func(context.Context, *CallbackQuery)
+	prefix []string
 }
