@@ -1055,12 +1055,56 @@ func MsgContainerFromObject(o *gogram.Object) *MsgContainer {
 	return t
 }
 
-// Message is TL constructor message (id 0x5bb8e511), result type Message.
+// Message is TL constructor message (id 0x95ef6f2b), result type Message.
 type Message struct {
-	MsgID int64       `json:"msg_id,omitempty"`
-	Seqno int32       `json:"seqno,omitempty"`
-	Bytes int32       `json:"bytes,omitempty"`
-	Body  ObjectClass `json:"body,omitempty"`
+	Out                     bool                     `json:"out,omitempty"`
+	Mentioned               bool                     `json:"mentioned,omitempty"`
+	MediaUnread             bool                     `json:"media_unread,omitempty"`
+	Silent                  bool                     `json:"silent,omitempty"`
+	Post                    bool                     `json:"post,omitempty"`
+	FromScheduled           bool                     `json:"from_scheduled,omitempty"`
+	Legacy                  bool                     `json:"legacy,omitempty"`
+	EditHide                bool                     `json:"edit_hide,omitempty"`
+	Pinned                  bool                     `json:"pinned,omitempty"`
+	Noforwards              bool                     `json:"noforwards,omitempty"`
+	InvertMedia             bool                     `json:"invert_media,omitempty"`
+	Offline                 bool                     `json:"offline,omitempty"`
+	VideoProcessingPending  bool                     `json:"video_processing_pending,omitempty"`
+	PaidSuggestedPostStars  bool                     `json:"paid_suggested_post_stars,omitempty"`
+	PaidSuggestedPostTon    bool                     `json:"paid_suggested_post_ton,omitempty"`
+	ID                      int32                    `json:"id,omitempty"`
+	FromID                  PeerClass                `json:"from_id,omitempty"`
+	FromBoostsApplied       *int32                   `json:"from_boosts_applied,omitempty"`
+	FromRank                *string                  `json:"from_rank,omitempty"`
+	PeerID                  PeerClass                `json:"peer_id,omitempty"`
+	SavedPeerID             PeerClass                `json:"saved_peer_id,omitempty"`
+	FwdFrom                 MessageFwdHeaderClass    `json:"fwd_from,omitempty"`
+	ViaBotID                *int64                   `json:"via_bot_id,omitempty"`
+	ViaBusinessBotID        *int64                   `json:"via_business_bot_id,omitempty"`
+	GuestchatViaFrom        PeerClass                `json:"guestchat_via_from,omitempty"`
+	ReplyTo                 MessageReplyHeaderClass  `json:"reply_to,omitempty"`
+	Date                    int32                    `json:"date,omitempty"`
+	Message                 string                   `json:"message,omitempty"`
+	Media                   MessageMediaClass        `json:"media,omitempty"`
+	ReplyMarkup             ReplyMarkupClass         `json:"reply_markup,omitempty"`
+	Entities                []MessageEntityClass     `json:"entities,omitempty"`
+	Views                   *int32                   `json:"views,omitempty"`
+	Forwards                *int32                   `json:"forwards,omitempty"`
+	Replies                 MessageRepliesClass      `json:"replies,omitempty"`
+	EditDate                *int32                   `json:"edit_date,omitempty"`
+	PostAuthor              *string                  `json:"post_author,omitempty"`
+	GroupedID               *int64                   `json:"grouped_id,omitempty"`
+	Reactions               MessageReactionsClass    `json:"reactions,omitempty"`
+	RestrictionReason       []RestrictionReasonClass `json:"restriction_reason,omitempty"`
+	TTLPeriod               *int32                   `json:"ttl_period,omitempty"`
+	QuickReplyShortcutID    *int32                   `json:"quick_reply_shortcut_id,omitempty"`
+	Effect                  *int64                   `json:"effect,omitempty"`
+	Factcheck               FactCheckClass           `json:"factcheck,omitempty"`
+	ReportDeliveryUntilDate *int32                   `json:"report_delivery_until_date,omitempty"`
+	PaidMessageStars        *int64                   `json:"paid_message_stars,omitempty"`
+	SuggestedPost           SuggestedPostClass       `json:"suggested_post,omitempty"`
+	ScheduleRepeatPeriod    *int32                   `json:"schedule_repeat_period,omitempty"`
+	SummaryFromLanguage     *string                  `json:"summary_from_language,omitempty"`
 }
 
 // ToObject converts Message to the dynamic TL form the codec serializes.
@@ -1069,11 +1113,143 @@ func (t *Message) ToObject() *gogram.Object {
 		return nil
 	}
 	o := gogram.TL("message")
-	o.Fields["msg_id"] = t.MsgID
-	o.Fields["seqno"] = t.Seqno
-	o.Fields["bytes"] = t.Bytes
-	if x := toObject(t.Body); x != nil {
-		o.Fields["body"] = x
+	if t.Out {
+		o.Fields["out"] = true
+	}
+	if t.Mentioned {
+		o.Fields["mentioned"] = true
+	}
+	if t.MediaUnread {
+		o.Fields["media_unread"] = true
+	}
+	if t.Silent {
+		o.Fields["silent"] = true
+	}
+	if t.Post {
+		o.Fields["post"] = true
+	}
+	if t.FromScheduled {
+		o.Fields["from_scheduled"] = true
+	}
+	if t.Legacy {
+		o.Fields["legacy"] = true
+	}
+	if t.EditHide {
+		o.Fields["edit_hide"] = true
+	}
+	if t.Pinned {
+		o.Fields["pinned"] = true
+	}
+	if t.Noforwards {
+		o.Fields["noforwards"] = true
+	}
+	if t.InvertMedia {
+		o.Fields["invert_media"] = true
+	}
+	if t.Offline {
+		o.Fields["offline"] = true
+	}
+	if t.VideoProcessingPending {
+		o.Fields["video_processing_pending"] = true
+	}
+	if t.PaidSuggestedPostStars {
+		o.Fields["paid_suggested_post_stars"] = true
+	}
+	if t.PaidSuggestedPostTon {
+		o.Fields["paid_suggested_post_ton"] = true
+	}
+	o.Fields["id"] = t.ID
+	if x := toObject(t.FromID); x != nil {
+		o.Fields["from_id"] = x
+	}
+	if t.FromBoostsApplied != nil {
+		o.Fields["from_boosts_applied"] = *t.FromBoostsApplied
+	}
+	if t.FromRank != nil {
+		o.Fields["from_rank"] = *t.FromRank
+	}
+	if x := toObject(t.PeerID); x != nil {
+		o.Fields["peer_id"] = x
+	}
+	if x := toObject(t.SavedPeerID); x != nil {
+		o.Fields["saved_peer_id"] = x
+	}
+	if x := toObject(t.FwdFrom); x != nil {
+		o.Fields["fwd_from"] = x
+	}
+	if t.ViaBotID != nil {
+		o.Fields["via_bot_id"] = *t.ViaBotID
+	}
+	if t.ViaBusinessBotID != nil {
+		o.Fields["via_business_bot_id"] = *t.ViaBusinessBotID
+	}
+	if x := toObject(t.GuestchatViaFrom); x != nil {
+		o.Fields["guestchat_via_from"] = x
+	}
+	if x := toObject(t.ReplyTo); x != nil {
+		o.Fields["reply_to"] = x
+	}
+	o.Fields["date"] = t.Date
+	o.Fields["message"] = t.Message
+	if x := toObject(t.Media); x != nil {
+		o.Fields["media"] = x
+	}
+	if x := toObject(t.ReplyMarkup); x != nil {
+		o.Fields["reply_markup"] = x
+	}
+	if t.Entities != nil {
+		o.Fields["entities"] = toObjects(t.Entities)
+	}
+	if t.Views != nil {
+		o.Fields["views"] = *t.Views
+	}
+	if t.Forwards != nil {
+		o.Fields["forwards"] = *t.Forwards
+	}
+	if x := toObject(t.Replies); x != nil {
+		o.Fields["replies"] = x
+	}
+	if t.EditDate != nil {
+		o.Fields["edit_date"] = *t.EditDate
+	}
+	if t.PostAuthor != nil {
+		o.Fields["post_author"] = *t.PostAuthor
+	}
+	if t.GroupedID != nil {
+		o.Fields["grouped_id"] = *t.GroupedID
+	}
+	if x := toObject(t.Reactions); x != nil {
+		o.Fields["reactions"] = x
+	}
+	if t.RestrictionReason != nil {
+		o.Fields["restriction_reason"] = toObjects(t.RestrictionReason)
+	}
+	if t.TTLPeriod != nil {
+		o.Fields["ttl_period"] = *t.TTLPeriod
+	}
+	if t.QuickReplyShortcutID != nil {
+		o.Fields["quick_reply_shortcut_id"] = *t.QuickReplyShortcutID
+	}
+	if t.Effect != nil {
+		o.Fields["effect"] = *t.Effect
+	}
+	if x := toObject(t.Factcheck); x != nil {
+		o.Fields["factcheck"] = x
+	}
+	if t.ReportDeliveryUntilDate != nil {
+		o.Fields["report_delivery_until_date"] = *t.ReportDeliveryUntilDate
+	}
+	if t.PaidMessageStars != nil {
+		o.Fields["paid_message_stars"] = *t.PaidMessageStars
+	}
+	if x := toObject(t.SuggestedPost); x != nil {
+		o.Fields["suggested_post"] = x
+	}
+	if t.ScheduleRepeatPeriod != nil {
+		o.Fields["schedule_repeat_period"] = *t.ScheduleRepeatPeriod
+	}
+	if t.SummaryFromLanguage != nil {
+		o.Fields["summary_from_language"] = *t.SummaryFromLanguage
 	}
 	return o
 }
@@ -1085,24 +1261,244 @@ func MessageFromObject(o *gogram.Object) *Message {
 		return nil
 	}
 	t := &Message{}
-	if v, ok := o.Fields["msg_id"]; ok {
+	if v, ok := o.Fields["out"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.Out = b
+		}
+	}
+	if v, ok := o.Fields["mentioned"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.Mentioned = b
+		}
+	}
+	if v, ok := o.Fields["media_unread"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.MediaUnread = b
+		}
+	}
+	if v, ok := o.Fields["silent"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.Silent = b
+		}
+	}
+	if v, ok := o.Fields["post"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.Post = b
+		}
+	}
+	if v, ok := o.Fields["from_scheduled"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.FromScheduled = b
+		}
+	}
+	if v, ok := o.Fields["legacy"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.Legacy = b
+		}
+	}
+	if v, ok := o.Fields["edit_hide"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.EditHide = b
+		}
+	}
+	if v, ok := o.Fields["pinned"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.Pinned = b
+		}
+	}
+	if v, ok := o.Fields["noforwards"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.Noforwards = b
+		}
+	}
+	if v, ok := o.Fields["invert_media"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.InvertMedia = b
+		}
+	}
+	if v, ok := o.Fields["offline"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.Offline = b
+		}
+	}
+	if v, ok := o.Fields["video_processing_pending"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.VideoProcessingPending = b
+		}
+	}
+	if v, ok := o.Fields["paid_suggested_post_stars"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.PaidSuggestedPostStars = b
+		}
+	}
+	if v, ok := o.Fields["paid_suggested_post_ton"]; ok {
+		if b, ok2 := toBool(v); ok2 {
+			t.PaidSuggestedPostTon = b
+		}
+	}
+	if v, ok := o.Fields["id"]; ok {
+		if x, ok2 := toInt32(v); ok2 {
+			t.ID = x
+		}
+	}
+	if v, ok := o.Fields["from_id"]; ok {
+		if x := PeerClassFromAny(v); x != nil {
+			t.FromID = x
+		}
+	}
+	if v, ok := o.Fields["from_boosts_applied"]; ok {
+		if x, ok2 := toInt32(v); ok2 {
+			t.FromBoostsApplied = &x
+		}
+	}
+	if v, ok := o.Fields["from_rank"]; ok {
+		if x, ok2 := toString(v); ok2 {
+			t.FromRank = &x
+		}
+	}
+	if v, ok := o.Fields["peer_id"]; ok {
+		if x := PeerClassFromAny(v); x != nil {
+			t.PeerID = x
+		}
+	}
+	if v, ok := o.Fields["saved_peer_id"]; ok {
+		if x := PeerClassFromAny(v); x != nil {
+			t.SavedPeerID = x
+		}
+	}
+	if v, ok := o.Fields["fwd_from"]; ok {
+		if x := MessageFwdHeaderClassFromAny(v); x != nil {
+			t.FwdFrom = x
+		}
+	}
+	if v, ok := o.Fields["via_bot_id"]; ok {
 		if x, ok2 := toInt64(v); ok2 {
-			t.MsgID = x
+			t.ViaBotID = &x
 		}
 	}
-	if v, ok := o.Fields["seqno"]; ok {
+	if v, ok := o.Fields["via_business_bot_id"]; ok {
+		if x, ok2 := toInt64(v); ok2 {
+			t.ViaBusinessBotID = &x
+		}
+	}
+	if v, ok := o.Fields["guestchat_via_from"]; ok {
+		if x := PeerClassFromAny(v); x != nil {
+			t.GuestchatViaFrom = x
+		}
+	}
+	if v, ok := o.Fields["reply_to"]; ok {
+		if x := MessageReplyHeaderClassFromAny(v); x != nil {
+			t.ReplyTo = x
+		}
+	}
+	if v, ok := o.Fields["date"]; ok {
 		if x, ok2 := toInt32(v); ok2 {
-			t.Seqno = x
+			t.Date = x
 		}
 	}
-	if v, ok := o.Fields["bytes"]; ok {
+	if v, ok := o.Fields["message"]; ok {
+		if x, ok2 := toString(v); ok2 {
+			t.Message = x
+		}
+	}
+	if v, ok := o.Fields["media"]; ok {
+		if x := MessageMediaClassFromAny(v); x != nil {
+			t.Media = x
+		}
+	}
+	if v, ok := o.Fields["reply_markup"]; ok {
+		if x := ReplyMarkupClassFromAny(v); x != nil {
+			t.ReplyMarkup = x
+		}
+	}
+	if v, ok := o.Fields["entities"]; ok {
+		if vs, ok2 := v.([]any); ok2 {
+			t.Entities = mapList(vs, MessageEntityClassFromAny)
+		}
+	}
+	if v, ok := o.Fields["views"]; ok {
 		if x, ok2 := toInt32(v); ok2 {
-			t.Bytes = x
+			t.Views = &x
 		}
 	}
-	if v, ok := o.Fields["body"]; ok {
-		if x := ObjectClassFromAny(v); x != nil {
-			t.Body = x
+	if v, ok := o.Fields["forwards"]; ok {
+		if x, ok2 := toInt32(v); ok2 {
+			t.Forwards = &x
+		}
+	}
+	if v, ok := o.Fields["replies"]; ok {
+		if x := MessageRepliesClassFromAny(v); x != nil {
+			t.Replies = x
+		}
+	}
+	if v, ok := o.Fields["edit_date"]; ok {
+		if x, ok2 := toInt32(v); ok2 {
+			t.EditDate = &x
+		}
+	}
+	if v, ok := o.Fields["post_author"]; ok {
+		if x, ok2 := toString(v); ok2 {
+			t.PostAuthor = &x
+		}
+	}
+	if v, ok := o.Fields["grouped_id"]; ok {
+		if x, ok2 := toInt64(v); ok2 {
+			t.GroupedID = &x
+		}
+	}
+	if v, ok := o.Fields["reactions"]; ok {
+		if x := MessageReactionsClassFromAny(v); x != nil {
+			t.Reactions = x
+		}
+	}
+	if v, ok := o.Fields["restriction_reason"]; ok {
+		if vs, ok2 := v.([]any); ok2 {
+			t.RestrictionReason = mapList(vs, RestrictionReasonClassFromAny)
+		}
+	}
+	if v, ok := o.Fields["ttl_period"]; ok {
+		if x, ok2 := toInt32(v); ok2 {
+			t.TTLPeriod = &x
+		}
+	}
+	if v, ok := o.Fields["quick_reply_shortcut_id"]; ok {
+		if x, ok2 := toInt32(v); ok2 {
+			t.QuickReplyShortcutID = &x
+		}
+	}
+	if v, ok := o.Fields["effect"]; ok {
+		if x, ok2 := toInt64(v); ok2 {
+			t.Effect = &x
+		}
+	}
+	if v, ok := o.Fields["factcheck"]; ok {
+		if x := FactCheckClassFromAny(v); x != nil {
+			t.Factcheck = x
+		}
+	}
+	if v, ok := o.Fields["report_delivery_until_date"]; ok {
+		if x, ok2 := toInt32(v); ok2 {
+			t.ReportDeliveryUntilDate = &x
+		}
+	}
+	if v, ok := o.Fields["paid_message_stars"]; ok {
+		if x, ok2 := toInt64(v); ok2 {
+			t.PaidMessageStars = &x
+		}
+	}
+	if v, ok := o.Fields["suggested_post"]; ok {
+		if x := SuggestedPostClassFromAny(v); x != nil {
+			t.SuggestedPost = x
+		}
+	}
+	if v, ok := o.Fields["schedule_repeat_period"]; ok {
+		if x, ok2 := toInt32(v); ok2 {
+			t.ScheduleRepeatPeriod = &x
+		}
+	}
+	if v, ok := o.Fields["summary_from_language"]; ok {
+		if x, ok2 := toString(v); ok2 {
+			t.SummaryFromLanguage = &x
 		}
 	}
 	return t
