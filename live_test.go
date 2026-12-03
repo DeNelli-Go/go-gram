@@ -15,7 +15,7 @@ func TestLiveHandshakeAndPing(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 40*time.Second)
 	defer cancel()
-	tr, err := dialTransport(ctx, "149.154.167.51:443")
+	tr, err := dialTransport(ctx, "149.154.167.51:443", "")
 	if err != nil {
 		t.Fatal(err)
 	}
