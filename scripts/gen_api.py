@@ -434,7 +434,7 @@ func FromObject(o *tl.Object) any {
         convert += f"\tcase \"{c['name']}\":\n\t\treturn {g.struct_name[c['name']]}FromObject(o)\n"
     convert += "\t}\n\treturn nil\n}\n"
     # convert.go also needs context import
-    open(os.path.join(OUT, "convert.go"), "w").write(convert.replace(IMPORT_NOCTX, 'import (\n\t"context"\n\n\tgogram "github.com/shamilhabeebnelli/go-gram"\n)\n\n'))
+    open(os.path.join(OUT, "convert.go"), "w").write(convert.replace(IMPORT_NOCTX, 'import (\n\t"context"\n\n\tgogram "github.com/shamilhabeebnelli/go-gram/gogram"\n)\n\n'))
 
     nc = write_batches(OUT, "classes", HDR + IMPORT_NOCTX,
                        sorted(g.by_type), 120,
