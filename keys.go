@@ -1,7 +1,12 @@
 package gogram
 
 // serverKeysPEM are Telegram's published RSA public keys (the client selects one by fingerprint during the handshake).
+// The first four are the current keys and use RSA_PAD; the last four are the retired
+// generation that still requires the legacy SHA-1 padding. Source: Telegram for
+// Android's tgnet Handshake.cpp (as mirrored in Telethon's crypto/rsa.py, which marks
+// exactly these four old=False and the rest old=True).
 var serverKeysPEM = []string{
+	// current keys (RSA_PAD)
 	`-----BEGIN RSA PUBLIC KEY-----
 MIIBCgKCAQEAruw2yP/BCcsJliRoW5eBVBVle9dtjJw+OYED160Wybum9SXtBBLX
 riwt4rROd9csv0t0OHCaTmRqBcQ0J8fxhN6/cpR1GWgOZRUAiQxoMnlt0R93LCX/
@@ -34,6 +39,7 @@ fRLJbY08/Gp66KpQvy7g8w7VB8wlgePexW3pT13Ap6vuC+mQuJPyiHvSxjEKHgqe
 Pji9NP3tJUFQjcECqcm0yV7/2d0t/pbCm+ZH1sadZspQCEPPrtbkQBlvHb4OLiIW
 PGHKSMeRFvp3IWcmdJqXahxLCUS1Eh6MAQIDAQAB
 -----END RSA PUBLIC KEY-----`,
+	// retired keys (legacy SHA-1 padding)
 	`-----BEGIN RSA PUBLIC KEY-----
 MIIBCgKCAQEAwVACPi9w23mF3tBkdZz+zwrzKOaaQdr01vAbU4E1pvkfj4sqDsm6
 lyDONS789sVoD/xCS9Y0hkkC3gtL1tSfTlgCMOOul9lcixlEKzwKENj1Yz/s7daS
