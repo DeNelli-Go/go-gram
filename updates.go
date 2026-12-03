@@ -8,21 +8,27 @@ import (
 	"time"
 )
 
-// Message is an incoming or outgoing text message delivered to handlers.
+// Message is an incoming or outgoing message delivered to handlers, and the
+// result of SendMessage and EditMessage.
 type Message struct {
-	ID     int
-	ChatID int64 // Bot API style: users positive, groups negative, channels -100<id>
-	FromID int64 // 0 when unknown (for example channel posts)
-	Text   string
-	Out    bool
-	Date   time.Time
-	Raw    *Object // the underlying TL object (message, updateShortMessage, ...)
+	ID               int
+	ChatID           int64 // Bot API style: users positive, groups negative, channels -100<id>
+	FromID           int64 // 0 when unknown (for example anonymous channel posts)
+	Text             string
+	Out              bool
+	Post             bool // channel post
+	Date             time.Time
+	Entities         []MessageEntity
+	ReplyToMessageID int
+	MediaType        string // "photo", "document", "video", "audio", "voice", "sticker", ... or ""
+	ViaBotID         int64
+	Raw              *Object // the underlying TL object (message, updateShortMessage, ...)
 
 	client *Client
 }
 
 // Reply sends text back to the same chat as a reply to this message.
-func (m *Message) Reply(ctx context.Context, text string, opts ...SendOption) (*Object, error) {
+func (m *Message) Reply(ctx context.Context, text string, opts ...SendOption) (*Message, error) {
 	return m.client.SendMessage(ctx, m.ChatID, text, append([]SendOption{ReplyTo(m.ID)}, opts...)...)
 }
 
@@ -37,10 +43,38 @@ func (m *Message) Command() (name, args string, ok bool) {
 	return strings.ToLower(first), strings.TrimSpace(rest), first != ""
 }
 
-// OnMessage registers a handler for every new message. Handlers run in their own goroutines.
-func (c *Client) OnMessage(h func(context.Context, *Message)) {
+// CallbackQuery is a button press on an inline keyboard.
+type CallbackQuery struct {
+	ID            int64
+	FromID        int64
+	ChatID        int64 // 0 for inline messages
+	MessageID     int   // 0 for inline messages
+	Data          []byte
+	GameShortName string
+	Inline        bool
+	Raw           *Object
+
+	client *Client
+}
+
+// Answer acknowledges the query, optionally showing text or an alert box.
+func (q *CallbackQuery) Answer(ctx context.Context, text string, alert bool) error {
+	req := TL("messages.setBotCallbackAnswer", "query_id", q.ID, "cache_time", 0)
+	if text != "" {
+		req.Fields["message"] = text
+	}
+	if alert {
+		req.Fields["alert"] = true
+	}
+	_, err := q.client.Invoke(ctx, req)
+	return err
+}
+
+// OnMessage registers a handler for new messages that pass every filter.
+// Handlers run in their own goroutines.
+func (c *Client) OnMessage(h func(context.Context, *Message), filters ...Filter) {
 	c.cmu.Lock()
-	c.handlers = append(c.handlers, h)
+	c.handlers = append(c.handlers, msgHandler{h, filters})
 	c.cmu.Unlock()
 }
 
@@ -52,6 +86,14 @@ func (c *Client) OnCommand(name string, h func(ctx context.Context, m *Message, 
 			h(ctx, m, a)
 		}
 	})
+}
+
+// OnCallbackQuery registers a handler for inline keyboard button presses.
+// When dataPrefix is non-empty, only queries whose data starts with it match.
+func (c *Client) OnCallbackQuery(h func(context.Context, *CallbackQuery), dataPrefix ...string) {
+	c.cmu.Lock()
+	c.cbHandlers = append(c.cbHandlers, cbHandler{h, dataPrefix})
+	c.cmu.Unlock()
 }
 
 func peerToChatID(p *Object) int64 {
@@ -69,6 +111,76 @@ func peerToChatID(p *Object) int64 {
 	return 0
 }
 
+var mediaKind = map[string]string{
+	"messageMediaPhoto": "photo", "messageMediaDocument": "document",
+	"messageMediaGeo": "location", "messageMediaContact": "contact",
+	"messageMediaPoll": "poll", "messageMediaVenue": "venue",
+	"messageMediaDice": "dice", "messageMediaStory": "story",
+	"messageMediaGiveaway": "giveaway", "messageMediaInvoice": "invoice",
+	"messageMediaWebPage": "web_page",
+}
+
+var docType = map[string]string{
+	"video": "video", "audio": "audio", "voice": "voice",
+	"roundvideo": "video_note", "sticker": "sticker", "gif": "animation",
+}
+
+func mediaTypeOf(m *Object) string {
+	md := m.Obj("media")
+	if md == nil {
+		return ""
+	}
+	kind := mediaKind[md.Name]
+	if kind == "document" {
+		if doc := md.Obj("document"); doc != nil {
+			for _, a := range doc.List("attributes") {
+				if ao, ok := a.(*Object); ok {
+					switch ao.Name {
+					case "documentAttributeVideo":
+						if ao.Bool("round_message") {
+							return "video_note"
+						}
+						return "video"
+					case "documentAttributeAudio":
+						if ao.Bool("voice") {
+							return "voice"
+						}
+						return "audio"
+					case "documentAttributeSticker":
+						return "sticker"
+					case "documentAttributeAnimated":
+						return "animation"
+					}
+				}
+			}
+		}
+		return "document"
+	}
+	if kind == "" && md.Name != "messageMediaEmpty" {
+		return strings.TrimPrefix(md.Name, "messageMedia")
+	}
+	return kind
+}
+
+// messageFrom builds a Message from a full "message" TL object.
+func (c *Client) messageFrom(m *Object) *Message {
+	msg := &Message{
+		ID: int(m.Int("id")), ChatID: peerToChatID(m.Obj("peer_id")),
+		Text: m.Str("message"), Out: m.Bool("out"), Post: m.Bool("post"),
+		Date: time.Unix(m.Int("date"), 0), Entities: entitiesFromObjects(m.List("entities")),
+		MediaType: mediaTypeOf(m), ViaBotID: m.Int("via_bot_id"), Raw: m, client: c,
+	}
+	from := peerToChatID(m.Obj("from_id"))
+	if from == 0 && !msg.Post {
+		from = msg.ChatID
+	}
+	msg.FromID = from
+	if rt := m.Obj("reply_to"); rt != nil {
+		msg.ReplyToMessageID = int(rt.Int("reply_to_msg_id"))
+	}
+	return msg
+}
+
 func (c *Client) toMessages(o *Object) []*Message {
 	switch o.Name {
 	case "updateShortMessage":
@@ -77,10 +189,10 @@ func (c *Client) toMessages(o *Object) []*Message {
 			from = c.selfID
 		}
 		return []*Message{{ID: int(o.Int("id")), ChatID: o.Int("user_id"), FromID: from, Text: o.Str("message"),
-			Out: o.Bool("out"), Date: time.Unix(o.Int("date"), 0), Raw: o, client: c}}
+			Out: o.Bool("out"), Date: time.Unix(o.Int("date"), 0), Entities: entitiesFromObjects(o.List("entities")), Raw: o, client: c}}
 	case "updateShortChatMessage":
 		return []*Message{{ID: int(o.Int("id")), ChatID: -o.Int("chat_id"), FromID: o.Int("from_id"), Text: o.Str("message"),
-			Out: o.Bool("out"), Date: time.Unix(o.Int("date"), 0), Raw: o, client: c}}
+			Out: o.Bool("out"), Date: time.Unix(o.Int("date"), 0), Entities: entitiesFromObjects(o.List("entities")), Raw: o, client: c}}
 	case "updateShort":
 		if u := o.Obj("update"); u != nil {
 			return c.toMessages(u)
@@ -95,37 +207,104 @@ func (c *Client) toMessages(o *Object) []*Message {
 			}
 		}
 		return out
-	case "updateNewMessage", "updateNewChannelMessage":
+	case "updateNewMessage", "updateNewChannelMessage", "updateShortSentMessage":
 		m := o.Obj("message")
 		if m == nil || m.Name != "message" {
 			return nil
 		}
-		from := peerToChatID(m.Obj("from_id"))
-		if from == 0 && !m.Bool("post") {
-			from = peerToChatID(m.Obj("peer_id"))
+		return []*Message{c.messageFrom(m)}
+	}
+	return nil
+}
+
+func (c *Client) toCallback(o *Object) *CallbackQuery {
+	switch o.Name {
+	case "updateBotCallbackQuery":
+		return &CallbackQuery{ID: o.Int("query_id"), FromID: o.Int("user_id"),
+			ChatID: peerToChatID(o.Obj("peer")), MessageID: int(o.Int("msg_id")),
+			Data: bytesOf(o.Get("data")), GameShortName: o.Str("game_short_name"), Raw: o, client: c}
+	case "updateInlineBotCallbackQuery":
+		return &CallbackQuery{ID: o.Int("query_id"), FromID: o.Int("user_id"), Inline: true,
+			Data: bytesOf(o.Get("data")), GameShortName: o.Str("game_short_name"), Raw: o, client: c}
+	case "updates", "updatesCombined", "updateShort":
+		var inner []*Object
+		if o.Name == "updateShort" {
+			inner = []*Object{o.Obj("update")}
+		} else {
+			for _, u := range o.List("updates") {
+				if uo, ok := u.(*Object); ok {
+					inner = append(inner, uo)
+				}
+			}
 		}
-		return []*Message{{ID: int(m.Int("id")), ChatID: peerToChatID(m.Obj("peer_id")), FromID: from, Text: m.Str("message"),
-			Out: m.Bool("out"), Date: time.Unix(m.Int("date"), 0), Raw: m, client: c}}
+		for _, u := range inner {
+			if q := c.toCallback(u); q != nil {
+				return q
+			}
+		}
+	}
+	return nil
+}
+
+func bytesOf(v any) []byte {
+	switch x := v.(type) {
+	case []byte:
+		return x
+	case string:
+		return []byte(x)
 	}
 	return nil
 }
 
 func (c *Client) dispatch(ctx context.Context, o *Object) {
 	c.cache(o)
-	msgs := c.toMessages(o)
 	c.cmu.Lock()
-	hs := make([]func(context.Context, *Message), len(c.handlers))
-	copy(hs, c.handlers)
+	hs := append([]msgHandler(nil), c.handlers...)
+	cbs := append([]cbHandler(nil), c.cbHandlers...)
 	c.cmu.Unlock()
-	for _, m := range msgs {
+	if q := c.toCallback(o); q != nil {
+		for _, h := range cbs {
+			if len(h.prefix) > 0 {
+				ok := false
+				for _, p := range h.prefix {
+					if strings.HasPrefix(string(q.Data), p) {
+						ok = true
+						break
+					}
+				}
+				if !ok {
+					continue
+				}
+			}
+			go func(h cbHandler) {
+				defer func() {
+					if r := recover(); r != nil {
+						fmt.Fprintf(os.Stderr, "gogram: callback handler panic: %v\n", r)
+					}
+				}()
+				h.h(ctx, q)
+			}(h)
+		}
+	}
+	for _, m := range c.toMessages(o) {
 		for _, h := range hs {
-			go func(h func(context.Context, *Message), m *Message) {
+			pass := true
+			for _, f := range h.filters {
+				if f != nil && !f(m) {
+					pass = false
+					break
+				}
+			}
+			if !pass {
+				continue
+			}
+			go func(h msgHandler, m *Message) {
 				defer func() {
 					if r := recover(); r != nil {
 						fmt.Fprintf(os.Stderr, "gogram: handler panic: %v\n", r)
 					}
 				}()
-				h(ctx, m)
+				h.h(ctx, m)
 			}(h, m)
 		}
 	}
