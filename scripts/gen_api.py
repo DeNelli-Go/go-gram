@@ -47,13 +47,17 @@ def load_schema():
     src = open(os.path.join(ROOT, "schema_data.go")).read()
     b64 = re.search(r'"([A-Za-z0-9+/=]+)"', src).group(1)
     s = json.loads(gzip.decompress(base64.b64decode(b64)))
-    ctors, meths, seen = [], [], set()
-    for rows, out in ((s["constructors"], ctors), (s["methods"], meths)):
+    # The MTProto service schema is merged before the API schema, so on a name
+    # collision ("message", "vector") the later API row wins.
+    order, byname = [], {}
+    for rows in (s["constructors"], s["methods"]):
         for r in rows:
-            if r[1] in seen:
-                continue
-            seen.add(r[1])
-            out.append(dict(id=r[0], name=r[1], params=r[2], type=r[3]))
+            d = dict(id=r[0], name=r[1], params=r[2], type=r[3])
+            if r[1] not in byname:
+                order.append((r[1], rows is s["methods"]))
+            byname[r[1]] = d
+    ctors = [byname[n] for n, m in order if not m]
+    meths = [byname[n] for n, m in order if m]
     return ctors, meths
 
 
