@@ -3,17 +3,17 @@ package raw
 import (
 	"testing"
 
-	gogram "github.com/shamilhabeebnelli/go-gram"
+	tl "github.com/shamilhabeebnelli/go-gram/tl"
 )
 
-func roundTrip(t *testing.T, s interface{ ToObject() *gogram.Object }) *gogram.Object {
+func roundTrip(t *testing.T, s interface{ ToObject() *tl.Object }) *tl.Object {
 	t.Helper()
 	o := s.ToObject()
-	data, err := gogram.Marshal(o)
+	data, err := tl.Marshal(o)
 	if err != nil {
 		t.Fatalf("marshal %s: %v", o.Name, err)
 	}
-	back, err := gogram.Unmarshal(data)
+	back, err := tl.Unmarshal(data)
 	if err != nil {
 		t.Fatalf("unmarshal %s: %v", o.Name, err)
 	}
