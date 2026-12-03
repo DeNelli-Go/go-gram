@@ -203,13 +203,16 @@ func TestSecretSessionPersistence(t *testing.T) {
 	}
 	waitState(t, r.a, "ready")
 	waitState(t, r.b, "ready")
-	raw, err := os.ReadFile(file)
-	if err != nil {
-		t.Fatal(err)
-	}
 	var d sessionData
-	if err := json.Unmarshal(raw, &d); err != nil || len(d.Secret) != 1 {
-		t.Fatalf("session has %d chats, %v", len(d.Secret), err)
+	for i := 0; i < 200; i++ { // the save runs right after the state flips
+		if raw, err := os.ReadFile(file); err == nil && json.Unmarshal(raw, &d) == nil &&
+			len(d.Secret) == 1 && d.Secret[0].State == secret.StateReady {
+			break
+		}
+		time.Sleep(10 * time.Millisecond)
+	}
+	if len(d.Secret) != 1 || d.Secret[0].State != secret.StateReady {
+		t.Fatalf("session has %+v", d.Secret)
 	}
 	a2 := NewClient(Config{})
 	a2.loadSecrets(d.Secret)
