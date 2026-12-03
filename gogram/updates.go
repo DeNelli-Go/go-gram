@@ -22,6 +22,9 @@ type Message struct {
 	ReplyToMessageID int
 	MediaType        string // "photo", "document", "video", "audio", "voice", "sticker", ... or ""
 	ViaBotID         int64
+	Service          bool    // a service message (join, pin, title change, ...)
+	Action           string  // service action constructor, e.g. "messageActionChatAddUser"
+	ActionUsers      []any   // user ids carried by the action, when any
 	Raw              *Object // the underlying TL object (message, updateShortMessage, ...)
 
 	client *Client
@@ -170,6 +173,11 @@ func (c *Client) messageFrom(m *Object) *Message {
 		Date: time.Unix(m.Int("date"), 0), Entities: entitiesFromObjects(m.List("entities")),
 		MediaType: mediaTypeOf(m), ViaBotID: m.Int("via_bot_id"), Raw: m, client: c,
 	}
+	if act := m.Obj("action"); act != nil {
+		msg.Service = true
+		msg.Action = act.Name
+		msg.ActionUsers = act.List("users")
+	}
 	from := peerToChatID(m.Obj("from_id"))
 	if from == 0 && !msg.Post {
 		from = msg.ChatID
@@ -209,7 +217,7 @@ func (c *Client) toMessages(o *Object) []*Message {
 		return out
 	case "updateNewMessage", "updateNewChannelMessage", "updateShortSentMessage":
 		m := o.Obj("message")
-		if m == nil || m.Name != "message" {
+		if m == nil || (m.Name != "message" && m.Name != "messageService") {
 			return nil
 		}
 		return []*Message{c.messageFrom(m)}
