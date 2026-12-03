@@ -80,7 +80,7 @@ More: [`examples/echobot`](examples/echobot) and [`examples/userlogin`](examples
 
 | Call | What it does |
 | --- | --- |
-| `NewClient(Config)` | Create a client. `Config` takes `APIID`, `APIHash`, `SessionFile`, `DC`, `Test`. |
+| `NewClient(Config)` | Create a client. `Config` takes `APIID`, `APIHash`, `SessionFile`, `DC`, `Test`, `Proxy`. |
 | `Connect(ctx)` | Open a connection. Reuses the saved auth key, or runs the key exchange. |
 | `LoginBot(ctx, token)` | Sign in as a bot. |
 | `LoginUser(ctx, phone, codeFn, passwordFn)` | Sign in as a user, with 2FA support. |
@@ -107,6 +107,8 @@ res, err := c.Invoke(ctx, gogram.TL("users.getUsers", "id", []*gogram.Object{gog
 Results are `*gogram.Object` values with `Str`, `Int`, `Bool`, `Obj`, `List` and `Get` accessors.
 
 ## Formatted text, filters and buttons
+
+`Config.Proxy` routes every connection (the main one and media data centers) through a SOCKS5 proxy: `Proxy: "socks5://user:pass@127.0.0.1:1080"`. Downloads that live on another data center are followed automatically: the client opens an extra connection there, imports your authorization onto it (`auth.exportAuthorization`/`auth.importAuthorization`, cached in the session file) and retries after `FILE_MIGRATE`.
 
 `Config.ParseMode` (or the `Parse(...)` option per message) formats outgoing text: `"html"` for `<b>`, `<i>`, `<u>`, `<s>`, `<code>`, `<pre>`, `<a href>`, `<spoiler>`, `<blockquote>`, or `"markdown"` for `**bold**`, `__italic__`, `--underline--`, `~~strike~~`, `||spoiler||`, backtick code, triple-backtick pre and `[text](url)`. Entity offsets are computed in UTF-16 units, emoji included.
 
@@ -145,7 +147,7 @@ Checked by unit tests (`go test ./...`, no network):
 
 ## Limitations (being removed stage by stage)
 
-- One connection per client, no media data centers, no proxies, no secret chats.
+- No secret chats.
 - Session files hold the auth key unencrypted (mode 0600). Treat them like a password.
 
 ## Rules for apps built with it
