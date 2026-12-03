@@ -309,39 +309,3 @@ func (c *Client) dispatch(ctx context.Context, o *Object) {
 		}
 	}
 }
-
-// Run receives updates and calls the registered handlers until ctx ends or the connection drops.
-// It also keeps the connection alive with a ping every minute.
-func (c *Client) Run(ctx context.Context) error {
-	c.mu.Lock()
-	s := c.sess
-	c.mu.Unlock()
-	if s == nil {
-		return fmt.Errorf("gogram: not connected")
-	}
-	if _, err := c.Invoke(ctx, TL("updates.getState")); err != nil {
-		return err
-	}
-	c.mu.Lock()
-	s = c.sess
-	c.mu.Unlock()
-	tick := time.NewTicker(time.Minute)
-	defer tick.Stop()
-	for {
-		select {
-		case <-ctx.Done():
-			return ctx.Err()
-		case <-s.Done():
-			return s.Err()
-		case u := <-s.Updates:
-			c.dispatch(ctx, u)
-		case <-tick.C:
-			pctx, cancel := context.WithTimeout(ctx, 20*time.Second)
-			_, err := s.Ping(pctx)
-			cancel()
-			if err != nil {
-				return err
-			}
-		}
-	}
-}
