@@ -6,7 +6,7 @@ A small Telegram MTProto client library for Go, for users and bots. Written from
 
 > Unofficial. Go-Gram is not affiliated with or endorsed by Telegram. It uses the Telegram API, so every app built with it must follow the [Telegram API Terms of Service](https://core.telegram.org/api/terms) and use its own `api_id` from [my.telegram.org](https://my.telegram.org).
 
-**Status: v0.3, early.** A working core, the full generated API surface in [`raw`](raw), and the first high-level layer: typed users/chats/messages, formatted text, filters, message CRUD and callback queries. Media transfer, gap recovery and the rest land in stages. See [What is tested](#what-is-tested) before relying on it.
+**Status: v0.4, early.** Gap recovery (`updates.getDifference`) and automatic reconnect are in. A working core, the full generated API surface in [`raw`](raw), and the first high-level layer: typed users/chats/messages, formatted text, filters, message CRUD and callback queries. Media transfer, gap recovery and the rest land in stages. See [What is tested](#what-is-tested) before relying on it.
 
 ## Install
 
@@ -92,7 +92,7 @@ More: [`examples/echobot`](examples/echobot) and [`examples/userlogin`](examples
 | `GetUser(ctx, peer)` | A user's profile as a typed `*User`. |
 | `GetChat(ctx, peer)` | A group, supergroup or channel as a typed `*Chat`. |
 | `OnMessage(h, filters...)`, `OnCommand`, `OnCallbackQuery` | Register handlers; each runs in its own goroutine. |
-| `Run(ctx)` | Receive updates, dispatch handlers, keep the connection alive. |
+| `Run(ctx)` | Receive updates and dispatch handlers. Reconnects automatically with backoff and resyncs missed updates through `updates.getDifference`. |
 | `Invoke(ctx, gogram.TL("method.name", "field", value, ...))` | Call **any** method of the Telegram API. |
 
 Every constructor and method of Telegram's layer 225 schema (1,611 types, 793 methods) is available through `Invoke` and `TL(...)`, because the codec reads the schema at start-up. Optional fields are set by passing them; flags are computed for you:
