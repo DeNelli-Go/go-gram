@@ -13,7 +13,7 @@ import (
 	"strconv"
 	"strings"
 
-	gogram "github.com/shamilhabeebnelli/go-gram"
+	gogram "github.com/shamilhabeebnelli/go-gram/gogram"
 )
 
 func ask(prompt string) (string, error) {
