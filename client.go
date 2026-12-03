@@ -1,6 +1,9 @@
 package gogram
 
 import (
+	"github.com/shamilhabeebnelli/go-gram/internal/mtproto"
+	"github.com/shamilhabeebnelli/go-gram/tl"
+
 	"context"
 	"crypto/pbkdf2"
 	"crypto/sha512"
@@ -57,7 +60,7 @@ type Client struct {
 
 	mu     sync.Mutex
 	sess   *Session
-	ids    *msgIDs
+	ids    *mtproto.MsgIDs
 	data   sessionData
 	inited bool
 
@@ -140,11 +143,11 @@ func (c *Client) connectDC(ctx context.Context, dc int) error {
 	if err != nil {
 		return err
 	}
-	tr, err := dialTransport(ctx, addr, c.cfg.Proxy)
+	tr, err := mtproto.DialTransport(ctx, addr, c.cfg.Proxy)
 	if err != nil {
 		return err
 	}
-	ids := &msgIDs{}
+	ids := mtproto.NewMsgIDs()
 	var key [256]byte
 	var salt int64
 	if raw, err := base64.StdEncoding.DecodeString(c.data.AuthKey); err == nil && len(raw) == 256 && c.data.DC == dc {
@@ -153,9 +156,9 @@ func (c *Client) connectDC(ctx context.Context, dc int) error {
 		// resync the clock with the server by asking for the time through a fresh key is not possible;
 		// a wrong clock is corrected by the server's bad_msg_notification handling.
 	} else {
-		res, err := generateAuthKey(ctx, tr, ids, wireDC)
+		res, err := mtproto.GenerateAuthKey(ctx, tr, ids, wireDC)
 		if err != nil {
-			tr.close()
+			tr.Close()
 			return err
 		}
 		key, salt = res.Key, res.Salt
@@ -165,7 +168,7 @@ func (c *Client) connectDC(ctx context.Context, dc int) error {
 	if c.sess != nil {
 		c.sess.Close()
 	}
-	c.sess = newSession(tr, ids, key, salt)
+	c.sess = mtproto.NewSession(tr, ids, key, salt)
 	c.ids = ids
 	c.inited = false
 	return nil
@@ -193,15 +196,6 @@ func (c *Client) Close() {
 	}
 	c.mu.Unlock()
 	c.dropPool()
-}
-
-func (e *RPCError) FloodWait() time.Duration {
-	if strings.HasPrefix(e.Message, "FLOOD_WAIT_") {
-		if n, err := strconv.Atoi(strings.TrimPrefix(e.Message, "FLOOD_WAIT_")); err == nil {
-			return time.Duration(n) * time.Second
-		}
-	}
-	return 0
 }
 
 func migrateDC(e *RPCError) int {
@@ -259,7 +253,7 @@ func (c *Client) invokeOnce(ctx context.Context, req *Object) (any, error) {
 	if s == nil {
 		return nil, errors.New("gogram: not connected")
 	}
-	m, ok := methByName[req.Name]
+	typ, ok := tl.MethodType(req.Name)
 	if !ok {
 		return nil, fmt.Errorf("gogram: %q is not an API method", req.Name)
 	}
@@ -270,11 +264,11 @@ func (c *Client) invokeOnce(ctx context.Context, req *Object) (any, error) {
 			"app_version", c.cfg.AppVersion, "system_lang_code", c.cfg.LangCode, "lang_pack", "",
 			"lang_code", c.cfg.LangCode, "query", req))
 	}
-	body, err := Marshal(wire)
+	body, err := tl.Marshal(wire)
 	if err != nil {
 		return nil, err
 	}
-	v, err := s.Call(ctx, body, m.typ)
+	v, err := s.Call(ctx, body, typ)
 	if err == nil && needInit {
 		c.mu.Lock()
 		c.inited = true
