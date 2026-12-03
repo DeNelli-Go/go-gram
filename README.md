@@ -2,7 +2,7 @@
 
 # Go-Gram
 
-A small Telegram MTProto client library for Go, for users and bots. Written from Telegram's public protocol documentation, with no code taken from other libraries. Idiomatic Go: contexts, goroutines for handlers, standard library crypto.
+A small Telegram MTProto client library for Go, for users and bots. Written from Telegram's public protocol documentation. Idiomatic Go: contexts, goroutines for handlers, standard library crypto.
 
 > Unofficial. Go-Gram is not affiliated with or endorsed by Telegram. It uses the Telegram API, so every app built with it must follow the [Telegram API Terms of Service](https://core.telegram.org/api/terms) and use its own `api_id` from [my.telegram.org](https://my.telegram.org).
 
