@@ -283,6 +283,10 @@ func (c *Client) downloadTo(ctx context.Context, loc *Object, size int64, w io.W
 	for {
 		b, err := getFile(ctx, loc, off)
 		if err != nil {
+			var redir *errCdnRedirect
+			if errors.As(err, &redir) {
+				return c.downloadCdn(ctx, redir.r, off, size, w)
+			}
 			return err
 		}
 		if len(b) == 0 {
@@ -305,7 +309,13 @@ func (c *Client) getFileChunk(ctx context.Context, loc *Object, offset int64) ([
 		return nil, err
 	}
 	o, ok := v.(*Object)
-	if !ok || o.Name != "upload.file" {
+	if !ok {
+		return nil, fmt.Errorf("gogram: unexpected getFile answer %v", v)
+	}
+	if r := parseCdnRedirect(o); r != nil {
+		return nil, &errCdnRedirect{r}
+	}
+	if o.Name != "upload.file" {
 		return nil, fmt.Errorf("gogram: unexpected getFile answer %v", v)
 	}
 	return bytesOf(o.Get("bytes")), nil
