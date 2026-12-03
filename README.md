@@ -6,7 +6,7 @@ A small Telegram MTProto client library for Go, for users and bots. Written from
 
 > Unofficial. Go-Gram is not affiliated with or endorsed by Telegram. It uses the Telegram API, so every app built with it must follow the [Telegram API Terms of Service](https://core.telegram.org/api/terms) and use its own `api_id` from [my.telegram.org](https://my.telegram.org).
 
-**Status: v0.2, early.** A core that works against real Telegram servers, plus the full generated API surface in [`raw`](raw). Not yet a full Pyrogram-sized framework; high-level methods, filters and file transfer land in stages. See [What is tested](#what-is-tested) before relying on it.
+**Status: v0.3, early.** A working core, the full generated API surface in [`raw`](raw), and the first high-level layer: typed users/chats/messages, formatted text, filters, message CRUD and callback queries. Media transfer, gap recovery and the rest land in stages. See [What is tested](#what-is-tested) before relying on it.
 
 ## Install
 
@@ -84,9 +84,14 @@ More: [`examples/echobot`](examples/echobot) and [`examples/userlogin`](examples
 | `Connect(ctx)` | Open a connection. Reuses the saved auth key, or runs the key exchange. |
 | `LoginBot(ctx, token)` | Sign in as a bot. |
 | `LoginUser(ctx, phone, codeFn, passwordFn)` | Sign in as a user, with 2FA support. |
-| `SendMessage(ctx, peer, text, opts...)` | Send text to a user id, group id, `-100…` channel id, `"me"` or `"@username"`. |
-| `GetMe(ctx)` | The logged-in account. |
-| `OnMessage`, `OnCommand` | Register handlers; each runs in its own goroutine. |
+| `SendMessage(ctx, peer, text, opts...)` | Send text to a user id, group id, `-100…` channel id, `"me"` or `"@username"`. Returns the sent `*Message`. |
+| `EditMessage(ctx, peer, id, text, opts...)` | Edit one of your messages. |
+| `DeleteMessages(ctx, peer, ids...)` | Delete messages, revoking for everyone where possible. |
+| `ForwardMessages(ctx, to, from, ids...)` | Forward messages without quoting. |
+| `GetMe(ctx)` | The logged-in account as a typed `*User`. |
+| `GetUser(ctx, peer)` | A user's profile as a typed `*User`. |
+| `GetChat(ctx, peer)` | A group, supergroup or channel as a typed `*Chat`. |
+| `OnMessage(h, filters...)`, `OnCommand`, `OnCallbackQuery` | Register handlers; each runs in its own goroutine. |
 | `Run(ctx)` | Receive updates, dispatch handlers, keep the connection alive. |
 | `Invoke(ctx, gogram.TL("method.name", "field", value, ...))` | Call **any** method of the Telegram API. |
 
@@ -97,6 +102,19 @@ res, err := c.Invoke(ctx, gogram.TL("users.getUsers", "id", []*gogram.Object{gog
 ```
 
 Results are `*gogram.Object` values with `Str`, `Int`, `Bool`, `Obj`, `List` and `Get` accessors.
+
+## Formatted text, filters and buttons
+
+`Config.ParseMode` (or the `Parse(...)` option per message) formats outgoing text: `"html"` for `<b>`, `<i>`, `<u>`, `<s>`, `<code>`, `<pre>`, `<a href>`, `<spoiler>`, `<blockquote>`, or `"markdown"` for `**bold**`, `__italic__`, `--underline--`, `~~strike~~`, `||spoiler||`, backtick code, triple-backtick pre and `[text](url)`. Entity offsets are computed in UTF-16 units, emoji included.
+
+Handlers can be narrowed with filters that compose:
+
+```go
+c.OnMessage(echo, gogram.And(gogram.Text(), gogram.Private(), gogram.Not(gogram.AnyCommand())))
+c.OnMessage(photos, gogram.Media("photo"))
+```
+
+Inline keyboards and other reply markup are attached with the `Markup(...)` option (helpers land in the media stage); presses arrive through `OnCallbackQuery`, and `query.Answer(ctx, text, alert)` acknowledges them.
 
 ## What is tested
 
