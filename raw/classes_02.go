@@ -2,17 +2,17 @@
 
 package raw
 
-import gogram "github.com/shamilhabeebnelli/go-gram"
+import tl "github.com/shamilhabeebnelli/go-gram/tl"
 
 // PageCaptionClass is the sum interface for abstract TL type PageCaption.
 type PageCaptionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPageCaption()
 }
 
 // PageCaptionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PageCaptionClassFromAny(v any) PageCaptionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -25,13 +25,13 @@ func PageCaptionClassFromAny(v any) PageCaptionClass {
 
 // PageListItemClass is the sum interface for abstract TL type PageListItem.
 type PageListItemClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPageListItem()
 }
 
 // PageListItemClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PageListItemClassFromAny(v any) PageListItemClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -46,13 +46,13 @@ func PageListItemClassFromAny(v any) PageListItemClass {
 
 // PageListOrderedItemClass is the sum interface for abstract TL type PageListOrderedItem.
 type PageListOrderedItemClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPageListOrderedItem()
 }
 
 // PageListOrderedItemClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PageListOrderedItemClassFromAny(v any) PageListOrderedItemClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -67,13 +67,13 @@ func PageListOrderedItemClassFromAny(v any) PageListOrderedItemClass {
 
 // PageRelatedArticleClass is the sum interface for abstract TL type PageRelatedArticle.
 type PageRelatedArticleClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPageRelatedArticle()
 }
 
 // PageRelatedArticleClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PageRelatedArticleClassFromAny(v any) PageRelatedArticleClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -86,13 +86,13 @@ func PageRelatedArticleClassFromAny(v any) PageRelatedArticleClass {
 
 // PageTableCellClass is the sum interface for abstract TL type PageTableCell.
 type PageTableCellClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPageTableCell()
 }
 
 // PageTableCellClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PageTableCellClassFromAny(v any) PageTableCellClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -105,13 +105,13 @@ func PageTableCellClassFromAny(v any) PageTableCellClass {
 
 // PageTableRowClass is the sum interface for abstract TL type PageTableRow.
 type PageTableRowClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPageTableRow()
 }
 
 // PageTableRowClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PageTableRowClassFromAny(v any) PageTableRowClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -124,13 +124,13 @@ func PageTableRowClassFromAny(v any) PageTableRowClass {
 
 // PaidReactionPrivacyClass is the sum interface for abstract TL type PaidReactionPrivacy.
 type PaidReactionPrivacyClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPaidReactionPrivacy()
 }
 
 // PaidReactionPrivacyClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PaidReactionPrivacyClassFromAny(v any) PaidReactionPrivacyClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -147,13 +147,13 @@ func PaidReactionPrivacyClassFromAny(v any) PaidReactionPrivacyClass {
 
 // PasskeyClass is the sum interface for abstract TL type Passkey.
 type PasskeyClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPasskey()
 }
 
 // PasskeyClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PasskeyClassFromAny(v any) PasskeyClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -166,13 +166,13 @@ func PasskeyClassFromAny(v any) PasskeyClass {
 
 // PasswordKdfAlgoClass is the sum interface for abstract TL type PasswordKdfAlgo.
 type PasswordKdfAlgoClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPasswordKdfAlgo()
 }
 
 // PasswordKdfAlgoClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PasswordKdfAlgoClassFromAny(v any) PasswordKdfAlgoClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -187,13 +187,13 @@ func PasswordKdfAlgoClassFromAny(v any) PasswordKdfAlgoClass {
 
 // PaymentChargeClass is the sum interface for abstract TL type PaymentCharge.
 type PaymentChargeClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPaymentCharge()
 }
 
 // PaymentChargeClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PaymentChargeClassFromAny(v any) PaymentChargeClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -206,13 +206,13 @@ func PaymentChargeClassFromAny(v any) PaymentChargeClass {
 
 // PaymentFormMethodClass is the sum interface for abstract TL type PaymentFormMethod.
 type PaymentFormMethodClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPaymentFormMethod()
 }
 
 // PaymentFormMethodClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PaymentFormMethodClassFromAny(v any) PaymentFormMethodClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -225,13 +225,13 @@ func PaymentFormMethodClassFromAny(v any) PaymentFormMethodClass {
 
 // PaymentRequestedInfoClass is the sum interface for abstract TL type PaymentRequestedInfo.
 type PaymentRequestedInfoClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPaymentRequestedInfo()
 }
 
 // PaymentRequestedInfoClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PaymentRequestedInfoClassFromAny(v any) PaymentRequestedInfoClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -244,13 +244,13 @@ func PaymentRequestedInfoClassFromAny(v any) PaymentRequestedInfoClass {
 
 // PaymentSavedCredentialsClass is the sum interface for abstract TL type PaymentSavedCredentials.
 type PaymentSavedCredentialsClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPaymentSavedCredentials()
 }
 
 // PaymentSavedCredentialsClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PaymentSavedCredentialsClassFromAny(v any) PaymentSavedCredentialsClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -263,13 +263,13 @@ func PaymentSavedCredentialsClassFromAny(v any) PaymentSavedCredentialsClass {
 
 // PeerClass is the sum interface for abstract TL type Peer.
 type PeerClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPeer()
 }
 
 // PeerClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PeerClassFromAny(v any) PeerClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -286,13 +286,13 @@ func PeerClassFromAny(v any) PeerClass {
 
 // PeerBlockedClass is the sum interface for abstract TL type PeerBlocked.
 type PeerBlockedClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPeerBlocked()
 }
 
 // PeerBlockedClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PeerBlockedClassFromAny(v any) PeerBlockedClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -305,13 +305,13 @@ func PeerBlockedClassFromAny(v any) PeerBlockedClass {
 
 // PeerColorClass is the sum interface for abstract TL type PeerColor.
 type PeerColorClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPeerColor()
 }
 
 // PeerColorClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PeerColorClassFromAny(v any) PeerColorClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -328,13 +328,13 @@ func PeerColorClassFromAny(v any) PeerColorClass {
 
 // PeerLocatedClass is the sum interface for abstract TL type PeerLocated.
 type PeerLocatedClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPeerLocated()
 }
 
 // PeerLocatedClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PeerLocatedClassFromAny(v any) PeerLocatedClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -349,13 +349,13 @@ func PeerLocatedClassFromAny(v any) PeerLocatedClass {
 
 // PeerNotifySettingsClass is the sum interface for abstract TL type PeerNotifySettings.
 type PeerNotifySettingsClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPeerNotifySettings()
 }
 
 // PeerNotifySettingsClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PeerNotifySettingsClassFromAny(v any) PeerNotifySettingsClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -368,13 +368,13 @@ func PeerNotifySettingsClassFromAny(v any) PeerNotifySettingsClass {
 
 // PeerSettingsClass is the sum interface for abstract TL type PeerSettings.
 type PeerSettingsClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPeerSettings()
 }
 
 // PeerSettingsClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PeerSettingsClassFromAny(v any) PeerSettingsClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -387,13 +387,13 @@ func PeerSettingsClassFromAny(v any) PeerSettingsClass {
 
 // PeerStoriesClass is the sum interface for abstract TL type PeerStories.
 type PeerStoriesClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPeerStories()
 }
 
 // PeerStoriesClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PeerStoriesClassFromAny(v any) PeerStoriesClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -406,13 +406,13 @@ func PeerStoriesClassFromAny(v any) PeerStoriesClass {
 
 // PendingSuggestionClass is the sum interface for abstract TL type PendingSuggestion.
 type PendingSuggestionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPendingSuggestion()
 }
 
 // PendingSuggestionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PendingSuggestionClassFromAny(v any) PendingSuggestionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -425,13 +425,13 @@ func PendingSuggestionClassFromAny(v any) PendingSuggestionClass {
 
 // PhoneCallClass is the sum interface for abstract TL type PhoneCall.
 type PhoneCallClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPhoneCall()
 }
 
 // PhoneCallClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PhoneCallClassFromAny(v any) PhoneCallClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -454,13 +454,13 @@ func PhoneCallClassFromAny(v any) PhoneCallClass {
 
 // PhoneCallDiscardReasonClass is the sum interface for abstract TL type PhoneCallDiscardReason.
 type PhoneCallDiscardReasonClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPhoneCallDiscardReason()
 }
 
 // PhoneCallDiscardReasonClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PhoneCallDiscardReasonClassFromAny(v any) PhoneCallDiscardReasonClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -481,13 +481,13 @@ func PhoneCallDiscardReasonClassFromAny(v any) PhoneCallDiscardReasonClass {
 
 // PhoneCallProtocolClass is the sum interface for abstract TL type PhoneCallProtocol.
 type PhoneCallProtocolClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPhoneCallProtocol()
 }
 
 // PhoneCallProtocolClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PhoneCallProtocolClassFromAny(v any) PhoneCallProtocolClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -500,13 +500,13 @@ func PhoneCallProtocolClassFromAny(v any) PhoneCallProtocolClass {
 
 // PhoneConnectionClass is the sum interface for abstract TL type PhoneConnection.
 type PhoneConnectionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPhoneConnection()
 }
 
 // PhoneConnectionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PhoneConnectionClassFromAny(v any) PhoneConnectionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -521,13 +521,13 @@ func PhoneConnectionClassFromAny(v any) PhoneConnectionClass {
 
 // PhotoClass is the sum interface for abstract TL type Photo.
 type PhotoClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPhoto()
 }
 
 // PhotoClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PhotoClassFromAny(v any) PhotoClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -542,13 +542,13 @@ func PhotoClassFromAny(v any) PhotoClass {
 
 // PhotoSizeClass is the sum interface for abstract TL type PhotoSize.
 type PhotoSizeClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPhotoSize()
 }
 
 // PhotoSizeClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PhotoSizeClassFromAny(v any) PhotoSizeClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -571,13 +571,13 @@ func PhotoSizeClassFromAny(v any) PhotoSizeClass {
 
 // PollClass is the sum interface for abstract TL type Poll.
 type PollClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPoll()
 }
 
 // PollClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PollClassFromAny(v any) PollClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -590,13 +590,13 @@ func PollClassFromAny(v any) PollClass {
 
 // PollAnswerClass is the sum interface for abstract TL type PollAnswer.
 type PollAnswerClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPollAnswer()
 }
 
 // PollAnswerClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PollAnswerClassFromAny(v any) PollAnswerClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -611,13 +611,13 @@ func PollAnswerClassFromAny(v any) PollAnswerClass {
 
 // PollAnswerVotersClass is the sum interface for abstract TL type PollAnswerVoters.
 type PollAnswerVotersClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPollAnswerVoters()
 }
 
 // PollAnswerVotersClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PollAnswerVotersClassFromAny(v any) PollAnswerVotersClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -630,13 +630,13 @@ func PollAnswerVotersClassFromAny(v any) PollAnswerVotersClass {
 
 // PollResultsClass is the sum interface for abstract TL type PollResults.
 type PollResultsClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPollResults()
 }
 
 // PollResultsClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PollResultsClassFromAny(v any) PollResultsClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -649,13 +649,13 @@ func PollResultsClassFromAny(v any) PollResultsClass {
 
 // PongClass is the sum interface for abstract TL type Pong.
 type PongClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPong()
 }
 
 // PongClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PongClassFromAny(v any) PongClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -668,13 +668,13 @@ func PongClassFromAny(v any) PongClass {
 
 // PopularContactClass is the sum interface for abstract TL type PopularContact.
 type PopularContactClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPopularContact()
 }
 
 // PopularContactClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PopularContactClassFromAny(v any) PopularContactClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -687,13 +687,13 @@ func PopularContactClassFromAny(v any) PopularContactClass {
 
 // PostAddressClass is the sum interface for abstract TL type PostAddress.
 type PostAddressClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPostAddress()
 }
 
 // PostAddressClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PostAddressClassFromAny(v any) PostAddressClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -706,13 +706,13 @@ func PostAddressClassFromAny(v any) PostAddressClass {
 
 // PostInteractionCountersClass is the sum interface for abstract TL type PostInteractionCounters.
 type PostInteractionCountersClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPostInteractionCounters()
 }
 
 // PostInteractionCountersClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PostInteractionCountersClassFromAny(v any) PostInteractionCountersClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -727,13 +727,13 @@ func PostInteractionCountersClassFromAny(v any) PostInteractionCountersClass {
 
 // PremiumGiftCodeOptionClass is the sum interface for abstract TL type PremiumGiftCodeOption.
 type PremiumGiftCodeOptionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPremiumGiftCodeOption()
 }
 
 // PremiumGiftCodeOptionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PremiumGiftCodeOptionClassFromAny(v any) PremiumGiftCodeOptionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -746,13 +746,13 @@ func PremiumGiftCodeOptionClassFromAny(v any) PremiumGiftCodeOptionClass {
 
 // PremiumSubscriptionOptionClass is the sum interface for abstract TL type PremiumSubscriptionOption.
 type PremiumSubscriptionOptionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPremiumSubscriptionOption()
 }
 
 // PremiumSubscriptionOptionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PremiumSubscriptionOptionClassFromAny(v any) PremiumSubscriptionOptionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -765,13 +765,13 @@ func PremiumSubscriptionOptionClassFromAny(v any) PremiumSubscriptionOptionClass
 
 // PrepaidGiveawayClass is the sum interface for abstract TL type PrepaidGiveaway.
 type PrepaidGiveawayClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPrepaidGiveaway()
 }
 
 // PrepaidGiveawayClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PrepaidGiveawayClassFromAny(v any) PrepaidGiveawayClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -786,13 +786,13 @@ func PrepaidGiveawayClassFromAny(v any) PrepaidGiveawayClass {
 
 // PrivacyKeyClass is the sum interface for abstract TL type PrivacyKey.
 type PrivacyKeyClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPrivacyKey()
 }
 
 // PrivacyKeyClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PrivacyKeyClassFromAny(v any) PrivacyKeyClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -831,13 +831,13 @@ func PrivacyKeyClassFromAny(v any) PrivacyKeyClass {
 
 // PrivacyRuleClass is the sum interface for abstract TL type PrivacyRule.
 type PrivacyRuleClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPrivacyRule()
 }
 
 // PrivacyRuleClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PrivacyRuleClassFromAny(v any) PrivacyRuleClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -872,13 +872,13 @@ func PrivacyRuleClassFromAny(v any) PrivacyRuleClass {
 
 // ProfileTabClass is the sum interface for abstract TL type ProfileTab.
 type ProfileTabClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isProfileTab()
 }
 
 // ProfileTabClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func ProfileTabClassFromAny(v any) ProfileTabClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -905,13 +905,13 @@ func ProfileTabClassFromAny(v any) ProfileTabClass {
 
 // PublicForwardClass is the sum interface for abstract TL type PublicForward.
 type PublicForwardClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isPublicForward()
 }
 
 // PublicForwardClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func PublicForwardClassFromAny(v any) PublicForwardClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -926,13 +926,13 @@ func PublicForwardClassFromAny(v any) PublicForwardClass {
 
 // QuickReplyClass is the sum interface for abstract TL type QuickReply.
 type QuickReplyClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isQuickReply()
 }
 
 // QuickReplyClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func QuickReplyClassFromAny(v any) QuickReplyClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -945,13 +945,13 @@ func QuickReplyClassFromAny(v any) QuickReplyClass {
 
 // ReactionClass is the sum interface for abstract TL type Reaction.
 type ReactionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isReaction()
 }
 
 // ReactionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func ReactionClassFromAny(v any) ReactionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -970,13 +970,13 @@ func ReactionClassFromAny(v any) ReactionClass {
 
 // ReactionCountClass is the sum interface for abstract TL type ReactionCount.
 type ReactionCountClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isReactionCount()
 }
 
 // ReactionCountClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func ReactionCountClassFromAny(v any) ReactionCountClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -989,13 +989,13 @@ func ReactionCountClassFromAny(v any) ReactionCountClass {
 
 // ReactionNotificationsFromClass is the sum interface for abstract TL type ReactionNotificationsFrom.
 type ReactionNotificationsFromClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isReactionNotificationsFrom()
 }
 
 // ReactionNotificationsFromClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func ReactionNotificationsFromClassFromAny(v any) ReactionNotificationsFromClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1010,13 +1010,13 @@ func ReactionNotificationsFromClassFromAny(v any) ReactionNotificationsFromClass
 
 // ReactionsNotifySettingsClass is the sum interface for abstract TL type ReactionsNotifySettings.
 type ReactionsNotifySettingsClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isReactionsNotifySettings()
 }
 
 // ReactionsNotifySettingsClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func ReactionsNotifySettingsClassFromAny(v any) ReactionsNotifySettingsClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1029,13 +1029,13 @@ func ReactionsNotifySettingsClassFromAny(v any) ReactionsNotifySettingsClass {
 
 // ReadParticipantDateClass is the sum interface for abstract TL type ReadParticipantDate.
 type ReadParticipantDateClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isReadParticipantDate()
 }
 
 // ReadParticipantDateClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func ReadParticipantDateClassFromAny(v any) ReadParticipantDateClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1048,13 +1048,13 @@ func ReadParticipantDateClassFromAny(v any) ReadParticipantDateClass {
 
 // ReceivedNotifyMessageClass is the sum interface for abstract TL type ReceivedNotifyMessage.
 type ReceivedNotifyMessageClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isReceivedNotifyMessage()
 }
 
 // ReceivedNotifyMessageClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func ReceivedNotifyMessageClassFromAny(v any) ReceivedNotifyMessageClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1067,13 +1067,13 @@ func ReceivedNotifyMessageClassFromAny(v any) ReceivedNotifyMessageClass {
 
 // RecentMeUrlClass is the sum interface for abstract TL type RecentMeUrl.
 type RecentMeUrlClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isRecentMeUrl()
 }
 
 // RecentMeUrlClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func RecentMeUrlClassFromAny(v any) RecentMeUrlClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1094,13 +1094,13 @@ func RecentMeUrlClassFromAny(v any) RecentMeUrlClass {
 
 // RecentStoryClass is the sum interface for abstract TL type RecentStory.
 type RecentStoryClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isRecentStory()
 }
 
 // RecentStoryClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func RecentStoryClassFromAny(v any) RecentStoryClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1113,13 +1113,13 @@ func RecentStoryClassFromAny(v any) RecentStoryClass {
 
 // ReplyMarkupClass is the sum interface for abstract TL type ReplyMarkup.
 type ReplyMarkupClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isReplyMarkup()
 }
 
 // ReplyMarkupClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func ReplyMarkupClassFromAny(v any) ReplyMarkupClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1138,13 +1138,13 @@ func ReplyMarkupClassFromAny(v any) ReplyMarkupClass {
 
 // ReportReasonClass is the sum interface for abstract TL type ReportReason.
 type ReportReasonClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isReportReason()
 }
 
 // ReportReasonClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func ReportReasonClassFromAny(v any) ReportReasonClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1175,13 +1175,13 @@ func ReportReasonClassFromAny(v any) ReportReasonClass {
 
 // ReportResultClass is the sum interface for abstract TL type ReportResult.
 type ReportResultClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isReportResult()
 }
 
 // ReportResultClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func ReportResultClassFromAny(v any) ReportResultClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1198,13 +1198,13 @@ func ReportResultClassFromAny(v any) ReportResultClass {
 
 // RequestPeerTypeClass is the sum interface for abstract TL type RequestPeerType.
 type RequestPeerTypeClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isRequestPeerType()
 }
 
 // RequestPeerTypeClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func RequestPeerTypeClassFromAny(v any) RequestPeerTypeClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1223,13 +1223,13 @@ func RequestPeerTypeClassFromAny(v any) RequestPeerTypeClass {
 
 // RequestedPeerClass is the sum interface for abstract TL type RequestedPeer.
 type RequestedPeerClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isRequestedPeer()
 }
 
 // RequestedPeerClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func RequestedPeerClassFromAny(v any) RequestedPeerClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1246,13 +1246,13 @@ func RequestedPeerClassFromAny(v any) RequestedPeerClass {
 
 // RequirementToContactClass is the sum interface for abstract TL type RequirementToContact.
 type RequirementToContactClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isRequirementToContact()
 }
 
 // RequirementToContactClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func RequirementToContactClassFromAny(v any) RequirementToContactClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1269,13 +1269,13 @@ func RequirementToContactClassFromAny(v any) RequirementToContactClass {
 
 // ResPQClass is the sum interface for abstract TL type ResPQ.
 type ResPQClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isResPQ()
 }
 
 // ResPQClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func ResPQClassFromAny(v any) ResPQClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1288,13 +1288,13 @@ func ResPQClassFromAny(v any) ResPQClass {
 
 // RestrictionReasonClass is the sum interface for abstract TL type RestrictionReason.
 type RestrictionReasonClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isRestrictionReason()
 }
 
 // RestrictionReasonClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func RestrictionReasonClassFromAny(v any) RestrictionReasonClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1307,13 +1307,13 @@ func RestrictionReasonClassFromAny(v any) RestrictionReasonClass {
 
 // RichTextClass is the sum interface for abstract TL type RichText.
 type RichTextClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isRichText()
 }
 
 // RichTextClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func RichTextClassFromAny(v any) RichTextClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1356,13 +1356,13 @@ func RichTextClassFromAny(v any) RichTextClass {
 
 // RpcDropAnswerClass is the sum interface for abstract TL type RpcDropAnswer.
 type RpcDropAnswerClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isRpcDropAnswer()
 }
 
 // RpcDropAnswerClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func RpcDropAnswerClassFromAny(v any) RpcDropAnswerClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1379,13 +1379,13 @@ func RpcDropAnswerClassFromAny(v any) RpcDropAnswerClass {
 
 // RpcErrorClass is the sum interface for abstract TL type RpcError.
 type RpcErrorClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isRpcError()
 }
 
 // RpcErrorClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func RpcErrorClassFromAny(v any) RpcErrorClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1398,13 +1398,13 @@ func RpcErrorClassFromAny(v any) RpcErrorClass {
 
 // RpcResultClass is the sum interface for abstract TL type RpcResult.
 type RpcResultClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isRpcResult()
 }
 
 // RpcResultClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func RpcResultClassFromAny(v any) RpcResultClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1417,13 +1417,13 @@ func RpcResultClassFromAny(v any) RpcResultClass {
 
 // SavedContactClass is the sum interface for abstract TL type SavedContact.
 type SavedContactClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSavedContact()
 }
 
 // SavedContactClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SavedContactClassFromAny(v any) SavedContactClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1436,13 +1436,13 @@ func SavedContactClassFromAny(v any) SavedContactClass {
 
 // SavedDialogClass is the sum interface for abstract TL type SavedDialog.
 type SavedDialogClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSavedDialog()
 }
 
 // SavedDialogClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SavedDialogClassFromAny(v any) SavedDialogClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1457,13 +1457,13 @@ func SavedDialogClassFromAny(v any) SavedDialogClass {
 
 // SavedReactionTagClass is the sum interface for abstract TL type SavedReactionTag.
 type SavedReactionTagClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSavedReactionTag()
 }
 
 // SavedReactionTagClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SavedReactionTagClassFromAny(v any) SavedReactionTagClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1476,13 +1476,13 @@ func SavedReactionTagClassFromAny(v any) SavedReactionTagClass {
 
 // SavedStarGiftClass is the sum interface for abstract TL type SavedStarGift.
 type SavedStarGiftClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSavedStarGift()
 }
 
 // SavedStarGiftClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SavedStarGiftClassFromAny(v any) SavedStarGiftClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1495,13 +1495,13 @@ func SavedStarGiftClassFromAny(v any) SavedStarGiftClass {
 
 // SearchPostsFloodClass is the sum interface for abstract TL type SearchPostsFlood.
 type SearchPostsFloodClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSearchPostsFlood()
 }
 
 // SearchPostsFloodClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SearchPostsFloodClassFromAny(v any) SearchPostsFloodClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1514,13 +1514,13 @@ func SearchPostsFloodClassFromAny(v any) SearchPostsFloodClass {
 
 // SearchResultsCalendarPeriodClass is the sum interface for abstract TL type SearchResultsCalendarPeriod.
 type SearchResultsCalendarPeriodClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSearchResultsCalendarPeriod()
 }
 
 // SearchResultsCalendarPeriodClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SearchResultsCalendarPeriodClassFromAny(v any) SearchResultsCalendarPeriodClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1533,13 +1533,13 @@ func SearchResultsCalendarPeriodClassFromAny(v any) SearchResultsCalendarPeriodC
 
 // SearchResultsPositionClass is the sum interface for abstract TL type SearchResultsPosition.
 type SearchResultsPositionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSearchResultsPosition()
 }
 
 // SearchResultsPositionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SearchResultsPositionClassFromAny(v any) SearchResultsPositionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1552,13 +1552,13 @@ func SearchResultsPositionClassFromAny(v any) SearchResultsPositionClass {
 
 // SecureCredentialsEncryptedClass is the sum interface for abstract TL type SecureCredentialsEncrypted.
 type SecureCredentialsEncryptedClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSecureCredentialsEncrypted()
 }
 
 // SecureCredentialsEncryptedClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SecureCredentialsEncryptedClassFromAny(v any) SecureCredentialsEncryptedClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1571,13 +1571,13 @@ func SecureCredentialsEncryptedClassFromAny(v any) SecureCredentialsEncryptedCla
 
 // SecureDataClass is the sum interface for abstract TL type SecureData.
 type SecureDataClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSecureData()
 }
 
 // SecureDataClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SecureDataClassFromAny(v any) SecureDataClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1590,13 +1590,13 @@ func SecureDataClassFromAny(v any) SecureDataClass {
 
 // SecureFileClass is the sum interface for abstract TL type SecureFile.
 type SecureFileClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSecureFile()
 }
 
 // SecureFileClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SecureFileClassFromAny(v any) SecureFileClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1611,13 +1611,13 @@ func SecureFileClassFromAny(v any) SecureFileClass {
 
 // SecurePasswordKdfAlgoClass is the sum interface for abstract TL type SecurePasswordKdfAlgo.
 type SecurePasswordKdfAlgoClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSecurePasswordKdfAlgo()
 }
 
 // SecurePasswordKdfAlgoClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SecurePasswordKdfAlgoClassFromAny(v any) SecurePasswordKdfAlgoClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1634,13 +1634,13 @@ func SecurePasswordKdfAlgoClassFromAny(v any) SecurePasswordKdfAlgoClass {
 
 // SecurePlainDataClass is the sum interface for abstract TL type SecurePlainData.
 type SecurePlainDataClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSecurePlainData()
 }
 
 // SecurePlainDataClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SecurePlainDataClassFromAny(v any) SecurePlainDataClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1655,13 +1655,13 @@ func SecurePlainDataClassFromAny(v any) SecurePlainDataClass {
 
 // SecureRequiredTypeClass is the sum interface for abstract TL type SecureRequiredType.
 type SecureRequiredTypeClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSecureRequiredType()
 }
 
 // SecureRequiredTypeClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SecureRequiredTypeClassFromAny(v any) SecureRequiredTypeClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1676,13 +1676,13 @@ func SecureRequiredTypeClassFromAny(v any) SecureRequiredTypeClass {
 
 // SecureSecretSettingsClass is the sum interface for abstract TL type SecureSecretSettings.
 type SecureSecretSettingsClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSecureSecretSettings()
 }
 
 // SecureSecretSettingsClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SecureSecretSettingsClassFromAny(v any) SecureSecretSettingsClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1695,13 +1695,13 @@ func SecureSecretSettingsClassFromAny(v any) SecureSecretSettingsClass {
 
 // SecureValueClass is the sum interface for abstract TL type SecureValue.
 type SecureValueClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSecureValue()
 }
 
 // SecureValueClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SecureValueClassFromAny(v any) SecureValueClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1714,13 +1714,13 @@ func SecureValueClassFromAny(v any) SecureValueClass {
 
 // SecureValueErrorClass is the sum interface for abstract TL type SecureValueError.
 type SecureValueErrorClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSecureValueError()
 }
 
 // SecureValueErrorClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SecureValueErrorClassFromAny(v any) SecureValueErrorClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1749,13 +1749,13 @@ func SecureValueErrorClassFromAny(v any) SecureValueErrorClass {
 
 // SecureValueHashClass is the sum interface for abstract TL type SecureValueHash.
 type SecureValueHashClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSecureValueHash()
 }
 
 // SecureValueHashClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SecureValueHashClassFromAny(v any) SecureValueHashClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1768,13 +1768,13 @@ func SecureValueHashClassFromAny(v any) SecureValueHashClass {
 
 // SecureValueTypeClass is the sum interface for abstract TL type SecureValueType.
 type SecureValueTypeClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSecureValueType()
 }
 
 // SecureValueTypeClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SecureValueTypeClassFromAny(v any) SecureValueTypeClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1811,13 +1811,13 @@ func SecureValueTypeClassFromAny(v any) SecureValueTypeClass {
 
 // SendAsPeerClass is the sum interface for abstract TL type SendAsPeer.
 type SendAsPeerClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSendAsPeer()
 }
 
 // SendAsPeerClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SendAsPeerClassFromAny(v any) SendAsPeerClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1830,13 +1830,13 @@ func SendAsPeerClassFromAny(v any) SendAsPeerClass {
 
 // SendMessageActionClass is the sum interface for abstract TL type SendMessageAction.
 type SendMessageActionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSendMessageAction()
 }
 
 // SendMessageActionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SendMessageActionClassFromAny(v any) SendMessageActionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1885,13 +1885,13 @@ func SendMessageActionClassFromAny(v any) SendMessageActionClass {
 
 // ServerDHParamsClass is the sum interface for abstract TL type Server_DH_Params.
 type ServerDHParamsClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isServerDHParams()
 }
 
 // ServerDHParamsClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func ServerDHParamsClassFromAny(v any) ServerDHParamsClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1904,13 +1904,13 @@ func ServerDHParamsClassFromAny(v any) ServerDHParamsClass {
 
 // ServerDHInnerDataClass is the sum interface for abstract TL type Server_DH_inner_data.
 type ServerDHInnerDataClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isServerDHInnerData()
 }
 
 // ServerDHInnerDataClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func ServerDHInnerDataClassFromAny(v any) ServerDHInnerDataClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1923,13 +1923,13 @@ func ServerDHInnerDataClassFromAny(v any) ServerDHInnerDataClass {
 
 // SetClientDHParamsAnswerClass is the sum interface for abstract TL type Set_client_DH_params_answer.
 type SetClientDHParamsAnswerClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSetClientDHParamsAnswer()
 }
 
 // SetClientDHParamsAnswerClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SetClientDHParamsAnswerClassFromAny(v any) SetClientDHParamsAnswerClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1946,13 +1946,13 @@ func SetClientDHParamsAnswerClassFromAny(v any) SetClientDHParamsAnswerClass {
 
 // ShippingOptionClass is the sum interface for abstract TL type ShippingOption.
 type ShippingOptionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isShippingOption()
 }
 
 // ShippingOptionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func ShippingOptionClassFromAny(v any) ShippingOptionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1965,13 +1965,13 @@ func ShippingOptionClassFromAny(v any) ShippingOptionClass {
 
 // SmsJobClass is the sum interface for abstract TL type SmsJob.
 type SmsJobClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSmsJob()
 }
 
 // SmsJobClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SmsJobClassFromAny(v any) SmsJobClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -1984,13 +1984,13 @@ func SmsJobClassFromAny(v any) SmsJobClass {
 
 // SponsoredMessageClass is the sum interface for abstract TL type SponsoredMessage.
 type SponsoredMessageClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSponsoredMessage()
 }
 
 // SponsoredMessageClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SponsoredMessageClassFromAny(v any) SponsoredMessageClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2003,13 +2003,13 @@ func SponsoredMessageClassFromAny(v any) SponsoredMessageClass {
 
 // SponsoredMessageReportOptionClass is the sum interface for abstract TL type SponsoredMessageReportOption.
 type SponsoredMessageReportOptionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSponsoredMessageReportOption()
 }
 
 // SponsoredMessageReportOptionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SponsoredMessageReportOptionClassFromAny(v any) SponsoredMessageReportOptionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2022,13 +2022,13 @@ func SponsoredMessageReportOptionClassFromAny(v any) SponsoredMessageReportOptio
 
 // SponsoredPeerClass is the sum interface for abstract TL type SponsoredPeer.
 type SponsoredPeerClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isSponsoredPeer()
 }
 
 // SponsoredPeerClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func SponsoredPeerClassFromAny(v any) SponsoredPeerClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2041,13 +2041,13 @@ func SponsoredPeerClassFromAny(v any) SponsoredPeerClass {
 
 // StarGiftClass is the sum interface for abstract TL type StarGift.
 type StarGiftClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarGift()
 }
 
 // StarGiftClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarGiftClassFromAny(v any) StarGiftClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2062,13 +2062,13 @@ func StarGiftClassFromAny(v any) StarGiftClass {
 
 // StarGiftActiveAuctionStateClass is the sum interface for abstract TL type StarGiftActiveAuctionState.
 type StarGiftActiveAuctionStateClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarGiftActiveAuctionState()
 }
 
 // StarGiftActiveAuctionStateClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarGiftActiveAuctionStateClassFromAny(v any) StarGiftActiveAuctionStateClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2081,13 +2081,13 @@ func StarGiftActiveAuctionStateClassFromAny(v any) StarGiftActiveAuctionStateCla
 
 // StarGiftAttributeClass is the sum interface for abstract TL type StarGiftAttribute.
 type StarGiftAttributeClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarGiftAttribute()
 }
 
 // StarGiftAttributeClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarGiftAttributeClassFromAny(v any) StarGiftAttributeClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2106,13 +2106,13 @@ func StarGiftAttributeClassFromAny(v any) StarGiftAttributeClass {
 
 // StarGiftAttributeCounterClass is the sum interface for abstract TL type StarGiftAttributeCounter.
 type StarGiftAttributeCounterClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarGiftAttributeCounter()
 }
 
 // StarGiftAttributeCounterClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarGiftAttributeCounterClassFromAny(v any) StarGiftAttributeCounterClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2125,13 +2125,13 @@ func StarGiftAttributeCounterClassFromAny(v any) StarGiftAttributeCounterClass {
 
 // StarGiftAttributeIdClass is the sum interface for abstract TL type StarGiftAttributeId.
 type StarGiftAttributeIdClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarGiftAttributeId()
 }
 
 // StarGiftAttributeIdClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarGiftAttributeIdClassFromAny(v any) StarGiftAttributeIdClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2148,13 +2148,13 @@ func StarGiftAttributeIdClassFromAny(v any) StarGiftAttributeIdClass {
 
 // StarGiftAttributeRarityClass is the sum interface for abstract TL type StarGiftAttributeRarity.
 type StarGiftAttributeRarityClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarGiftAttributeRarity()
 }
 
 // StarGiftAttributeRarityClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarGiftAttributeRarityClassFromAny(v any) StarGiftAttributeRarityClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2175,13 +2175,13 @@ func StarGiftAttributeRarityClassFromAny(v any) StarGiftAttributeRarityClass {
 
 // StarGiftAuctionAcquiredGiftClass is the sum interface for abstract TL type StarGiftAuctionAcquiredGift.
 type StarGiftAuctionAcquiredGiftClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarGiftAuctionAcquiredGift()
 }
 
 // StarGiftAuctionAcquiredGiftClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarGiftAuctionAcquiredGiftClassFromAny(v any) StarGiftAuctionAcquiredGiftClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2194,13 +2194,13 @@ func StarGiftAuctionAcquiredGiftClassFromAny(v any) StarGiftAuctionAcquiredGiftC
 
 // StarGiftAuctionRoundClass is the sum interface for abstract TL type StarGiftAuctionRound.
 type StarGiftAuctionRoundClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarGiftAuctionRound()
 }
 
 // StarGiftAuctionRoundClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarGiftAuctionRoundClassFromAny(v any) StarGiftAuctionRoundClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2215,13 +2215,13 @@ func StarGiftAuctionRoundClassFromAny(v any) StarGiftAuctionRoundClass {
 
 // StarGiftAuctionStateClass is the sum interface for abstract TL type StarGiftAuctionState.
 type StarGiftAuctionStateClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarGiftAuctionState()
 }
 
 // StarGiftAuctionStateClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarGiftAuctionStateClassFromAny(v any) StarGiftAuctionStateClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2238,13 +2238,13 @@ func StarGiftAuctionStateClassFromAny(v any) StarGiftAuctionStateClass {
 
 // StarGiftAuctionUserStateClass is the sum interface for abstract TL type StarGiftAuctionUserState.
 type StarGiftAuctionUserStateClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarGiftAuctionUserState()
 }
 
 // StarGiftAuctionUserStateClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarGiftAuctionUserStateClassFromAny(v any) StarGiftAuctionUserStateClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2257,13 +2257,13 @@ func StarGiftAuctionUserStateClassFromAny(v any) StarGiftAuctionUserStateClass {
 
 // StarGiftBackgroundClass is the sum interface for abstract TL type StarGiftBackground.
 type StarGiftBackgroundClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarGiftBackground()
 }
 
 // StarGiftBackgroundClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarGiftBackgroundClassFromAny(v any) StarGiftBackgroundClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2276,13 +2276,13 @@ func StarGiftBackgroundClassFromAny(v any) StarGiftBackgroundClass {
 
 // StarGiftCollectionClass is the sum interface for abstract TL type StarGiftCollection.
 type StarGiftCollectionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarGiftCollection()
 }
 
 // StarGiftCollectionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarGiftCollectionClassFromAny(v any) StarGiftCollectionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2295,13 +2295,13 @@ func StarGiftCollectionClassFromAny(v any) StarGiftCollectionClass {
 
 // StarGiftUpgradePriceClass is the sum interface for abstract TL type StarGiftUpgradePrice.
 type StarGiftUpgradePriceClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarGiftUpgradePrice()
 }
 
 // StarGiftUpgradePriceClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarGiftUpgradePriceClassFromAny(v any) StarGiftUpgradePriceClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2314,13 +2314,13 @@ func StarGiftUpgradePriceClassFromAny(v any) StarGiftUpgradePriceClass {
 
 // StarRefProgramClass is the sum interface for abstract TL type StarRefProgram.
 type StarRefProgramClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarRefProgram()
 }
 
 // StarRefProgramClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarRefProgramClassFromAny(v any) StarRefProgramClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2333,13 +2333,13 @@ func StarRefProgramClassFromAny(v any) StarRefProgramClass {
 
 // StarsAmountClass is the sum interface for abstract TL type StarsAmount.
 type StarsAmountClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarsAmount()
 }
 
 // StarsAmountClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarsAmountClassFromAny(v any) StarsAmountClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2354,13 +2354,13 @@ func StarsAmountClassFromAny(v any) StarsAmountClass {
 
 // StarsGiftOptionClass is the sum interface for abstract TL type StarsGiftOption.
 type StarsGiftOptionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarsGiftOption()
 }
 
 // StarsGiftOptionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarsGiftOptionClassFromAny(v any) StarsGiftOptionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2373,13 +2373,13 @@ func StarsGiftOptionClassFromAny(v any) StarsGiftOptionClass {
 
 // StarsGiveawayOptionClass is the sum interface for abstract TL type StarsGiveawayOption.
 type StarsGiveawayOptionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarsGiveawayOption()
 }
 
 // StarsGiveawayOptionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarsGiveawayOptionClassFromAny(v any) StarsGiveawayOptionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2392,13 +2392,13 @@ func StarsGiveawayOptionClassFromAny(v any) StarsGiveawayOptionClass {
 
 // StarsGiveawayWinnersOptionClass is the sum interface for abstract TL type StarsGiveawayWinnersOption.
 type StarsGiveawayWinnersOptionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarsGiveawayWinnersOption()
 }
 
 // StarsGiveawayWinnersOptionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarsGiveawayWinnersOptionClassFromAny(v any) StarsGiveawayWinnersOptionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2411,13 +2411,13 @@ func StarsGiveawayWinnersOptionClassFromAny(v any) StarsGiveawayWinnersOptionCla
 
 // StarsRatingClass is the sum interface for abstract TL type StarsRating.
 type StarsRatingClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarsRating()
 }
 
 // StarsRatingClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarsRatingClassFromAny(v any) StarsRatingClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2430,13 +2430,13 @@ func StarsRatingClassFromAny(v any) StarsRatingClass {
 
 // StarsRevenueStatusClass is the sum interface for abstract TL type StarsRevenueStatus.
 type StarsRevenueStatusClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarsRevenueStatus()
 }
 
 // StarsRevenueStatusClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarsRevenueStatusClassFromAny(v any) StarsRevenueStatusClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2449,13 +2449,13 @@ func StarsRevenueStatusClassFromAny(v any) StarsRevenueStatusClass {
 
 // StarsSubscriptionClass is the sum interface for abstract TL type StarsSubscription.
 type StarsSubscriptionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarsSubscription()
 }
 
 // StarsSubscriptionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarsSubscriptionClassFromAny(v any) StarsSubscriptionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2468,13 +2468,13 @@ func StarsSubscriptionClassFromAny(v any) StarsSubscriptionClass {
 
 // StarsSubscriptionPricingClass is the sum interface for abstract TL type StarsSubscriptionPricing.
 type StarsSubscriptionPricingClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarsSubscriptionPricing()
 }
 
 // StarsSubscriptionPricingClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarsSubscriptionPricingClassFromAny(v any) StarsSubscriptionPricingClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2487,13 +2487,13 @@ func StarsSubscriptionPricingClassFromAny(v any) StarsSubscriptionPricingClass {
 
 // StarsTopupOptionClass is the sum interface for abstract TL type StarsTopupOption.
 type StarsTopupOptionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarsTopupOption()
 }
 
 // StarsTopupOptionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarsTopupOptionClassFromAny(v any) StarsTopupOptionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2506,13 +2506,13 @@ func StarsTopupOptionClassFromAny(v any) StarsTopupOptionClass {
 
 // StarsTransactionClass is the sum interface for abstract TL type StarsTransaction.
 type StarsTransactionClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarsTransaction()
 }
 
 // StarsTransactionClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarsTransactionClassFromAny(v any) StarsTransactionClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2525,13 +2525,13 @@ func StarsTransactionClassFromAny(v any) StarsTransactionClass {
 
 // StarsTransactionPeerClass is the sum interface for abstract TL type StarsTransactionPeer.
 type StarsTransactionPeerClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStarsTransactionPeer()
 }
 
 // StarsTransactionPeerClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StarsTransactionPeerClassFromAny(v any) StarsTransactionPeerClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2558,13 +2558,13 @@ func StarsTransactionPeerClassFromAny(v any) StarsTransactionPeerClass {
 
 // StatsAbsValueAndPrevClass is the sum interface for abstract TL type StatsAbsValueAndPrev.
 type StatsAbsValueAndPrevClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStatsAbsValueAndPrev()
 }
 
 // StatsAbsValueAndPrevClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StatsAbsValueAndPrevClassFromAny(v any) StatsAbsValueAndPrevClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2577,13 +2577,13 @@ func StatsAbsValueAndPrevClassFromAny(v any) StatsAbsValueAndPrevClass {
 
 // StatsDateRangeDaysClass is the sum interface for abstract TL type StatsDateRangeDays.
 type StatsDateRangeDaysClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStatsDateRangeDays()
 }
 
 // StatsDateRangeDaysClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StatsDateRangeDaysClassFromAny(v any) StatsDateRangeDaysClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2596,13 +2596,13 @@ func StatsDateRangeDaysClassFromAny(v any) StatsDateRangeDaysClass {
 
 // StatsGraphClass is the sum interface for abstract TL type StatsGraph.
 type StatsGraphClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStatsGraph()
 }
 
 // StatsGraphClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StatsGraphClassFromAny(v any) StatsGraphClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
@@ -2619,13 +2619,13 @@ func StatsGraphClassFromAny(v any) StatsGraphClass {
 
 // StatsGroupTopAdminClass is the sum interface for abstract TL type StatsGroupTopAdmin.
 type StatsGroupTopAdminClass interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 	isStatsGroupTopAdmin()
 }
 
 // StatsGroupTopAdminClassFromAny converts a decoded codec value to its typed form, or nil if unknown.
 func StatsGroupTopAdminClassFromAny(v any) StatsGroupTopAdminClass {
-	o, ok := v.(*gogram.Object)
+	o, ok := v.(*tl.Object)
 	if !ok {
 		return nil
 	}
