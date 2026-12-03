@@ -63,6 +63,11 @@ type Client struct {
 	handlers   []msgHandler
 	cbHandlers []cbHandler
 	selfID     int64
+
+	smu        sync.Mutex
+	state      updateState
+	recovering bool
+	diffFn     func(ctx context.Context, pts, qts, date int32) (*Object, error) // test hook
 }
 
 // NewClient creates a client. Call Connect, then LoginBot or LoginUser.
@@ -157,6 +162,22 @@ func (c *Client) connectDC(ctx context.Context, dc int) error {
 	c.ids = ids
 	c.inited = false
 	return nil
+}
+
+// reconnect drops the current session and dials again, reusing the saved
+// auth key. Callers follow with a state resync (updates.getDifference).
+func (c *Client) reconnect(ctx context.Context) error {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	if c.sess != nil {
+		c.sess.Close()
+		c.sess = nil
+	}
+	dc := c.cfg.DC
+	if c.data.DC != 0 {
+		dc = c.data.DC
+	}
+	return c.connectDC(ctx, dc)
 }
 
 // Close disconnects.
