@@ -24,9 +24,8 @@ type transport struct {
 	mu sync.Mutex
 }
 
-func dialTransport(ctx context.Context, addr string) (*transport, error) {
-	var d net.Dialer
-	c, err := d.DialContext(ctx, "tcp", addr)
+func dialTransport(ctx context.Context, addr, proxy string) (*transport, error) {
+	c, err := dialVia(ctx, addr, proxy)
 	if err != nil {
 		return nil, err
 	}
