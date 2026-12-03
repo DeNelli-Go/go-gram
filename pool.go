@@ -1,6 +1,9 @@
 package gogram
 
 import (
+	"github.com/shamilhabeebnelli/go-gram/internal/mtproto"
+	"github.com/shamilhabeebnelli/go-gram/tl"
+
 	"context"
 	"encoding/base64"
 	"errors"
@@ -20,7 +23,7 @@ type dcAuth struct {
 // initConnection state.
 type pooledDC struct {
 	sess   *Session
-	ids    *msgIDs
+	ids    *mtproto.MsgIDs
 	inited bool
 }
 
@@ -49,11 +52,11 @@ func (c *Client) dcSession(ctx context.Context, dc int) (*pooledDC, error) {
 	if err != nil {
 		return nil, err
 	}
-	tr, err := dialTransport(ctx, addr, c.cfg.Proxy)
+	tr, err := mtproto.DialTransport(ctx, addr, c.cfg.Proxy)
 	if err != nil {
 		return nil, err
 	}
-	ids := &msgIDs{}
+	ids := mtproto.NewMsgIDs()
 	var key [256]byte
 	var salt int64
 	saved := c.data.Media[dc]
@@ -61,14 +64,14 @@ func (c *Client) dcSession(ctx context.Context, dc int) (*pooledDC, error) {
 		copy(key[:], raw)
 		salt = saved.Salt
 	} else {
-		res, err := generateAuthKey(ctx, tr, ids, wireDC)
+		res, err := mtproto.GenerateAuthKey(ctx, tr, ids, wireDC)
 		if err != nil {
-			tr.close()
+			tr.Close()
 			return nil, err
 		}
 		key, salt = res.Key, res.Salt
 	}
-	p := &pooledDC{sess: newSession(tr, ids, key, salt), ids: ids}
+	p := &pooledDC{sess: mtproto.NewSession(tr, ids, key, salt), ids: ids}
 	if saved.Key == "" {
 		if err := c.authorizeDC(ctx, p, dc); err != nil {
 			p.sess.Close()
@@ -105,7 +108,7 @@ func (c *Client) authorizeDC(ctx context.Context, p *pooledDC, dc int) error {
 // invokePooled runs one request on a pooled session, wrapping the first call
 // in initConnection.
 func (c *Client) invokePooled(ctx context.Context, p *pooledDC, req *Object) (any, error) {
-	m, ok := methByName[req.Name]
+	typ, ok := tl.MethodType(req.Name)
 	if !ok {
 		return nil, fmt.Errorf("gogram: %q is not an API method", req.Name)
 	}
@@ -116,11 +119,11 @@ func (c *Client) invokePooled(ctx context.Context, p *pooledDC, req *Object) (an
 			"app_version", c.cfg.AppVersion, "system_lang_code", c.cfg.LangCode, "lang_pack", "",
 			"lang_code", c.cfg.LangCode, "query", req))
 	}
-	body, err := Marshal(wire)
+	body, err := tl.Marshal(wire)
 	if err != nil {
 		return nil, err
 	}
-	v, err := p.sess.Call(ctx, body, m.typ)
+	v, err := p.sess.Call(ctx, body, typ)
 	if err == nil {
 		p.inited = true
 	}
