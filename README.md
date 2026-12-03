@@ -6,7 +6,7 @@ A small Telegram MTProto client library for Go, for users and bots. Written from
 
 > Unofficial. Go-Gram is not affiliated with or endorsed by Telegram. It uses the Telegram API, so every app built with it must follow the [Telegram API Terms of Service](https://core.telegram.org/api/terms) and use its own `api_id` from [my.telegram.org](https://my.telegram.org).
 
-**Status: v0.4, early.** Gap recovery (`updates.getDifference`) and automatic reconnect are in. A working core, the full generated API surface in [`raw`](raw), and the first high-level layer: typed users/chats/messages, formatted text, filters, message CRUD and callback queries. Media transfer, gap recovery and the rest land in stages. See [What is tested](#what-is-tested) before relying on it.
+**Status: v0.5, early.** Gap recovery (`updates.getDifference`) and automatic reconnect are in. A working core, the full generated API surface in [`raw`](raw), and the first high-level layer: typed users/chats/messages, formatted text, filters, message CRUD and callback queries. Media transfer, gap recovery and the rest land in stages. See [What is tested](#what-is-tested) before relying on it.
 
 ## Install
 
@@ -91,6 +91,9 @@ More: [`examples/echobot`](examples/echobot) and [`examples/userlogin`](examples
 | `GetMe(ctx)` | The logged-in account as a typed `*User`. |
 | `GetUser(ctx, peer)` | A user's profile as a typed `*User`. |
 | `GetChat(ctx, peer)` | A group, supergroup or channel as a typed `*Chat`. |
+| `SendPhoto(ctx, peer, src, caption, opts...)` | Upload and send a picture. `src` is a path, `[]byte` or `io.Reader`. |
+| `SendDocument/SendVideo/SendAudio/SendVoice` | Upload and send files with `DocumentOption` metadata (dimensions, streaming, audio meta, file name, MIME). |
+| `Message.Download(ctx)` / `DownloadTo(ctx, w)` | Download a message's photo or document in 512 KiB chunks. |
 | `OnMessage(h, filters...)`, `OnCommand`, `OnCallbackQuery` | Register handlers; each runs in its own goroutine. |
 | `Run(ctx)` | Receive updates and dispatch handlers. Reconnects automatically with backoff and resyncs missed updates through `updates.getDifference`. |
 | `Invoke(ctx, gogram.TL("method.name", "field", value, ...))` | Call **any** method of the Telegram API. |
@@ -114,7 +117,16 @@ c.OnMessage(echo, gogram.And(gogram.Text(), gogram.Private(), gogram.Not(gogram.
 c.OnMessage(photos, gogram.Media("photo"))
 ```
 
-Inline keyboards and other reply markup are attached with the `Markup(...)` option (helpers land in the media stage); presses arrive through `OnCallbackQuery`, and `query.Answer(ctx, text, alert)` acknowledges them.
+Inline keyboards are built with `NewInlineKeyboard` and attached with `Markup(...)`; presses arrive through `OnCallbackQuery`, and `query.Answer(ctx, text, alert)` acknowledges them:
+
+```go
+kb := gogram.NewInlineKeyboard()
+kb.Row(gogram.CallbackButton("Yes", "vote:yes"), gogram.CallbackButton("No", "vote:no"))
+kb.Row(gogram.URLButton("Results", "https://example.com"))
+c.SendMessage(ctx, chat, "Your pick?", gogram.Markup(kb.Object()))
+```
+
+Bot reply keyboards (`NewReplyKeyboard`, with contact/location request buttons), `ForceReplyObject` and `HideKeyboardObject` work the same way.
 
 ## What is tested
 
@@ -131,10 +143,8 @@ Checked by unit tests (`go test ./...`, no network):
 
 **Not yet verified with a live account** (needs an `api_id` and a bot token or phone, so it has not been run in CI): bot login, user login, sending and receiving real messages, the 2FA password step. They are implemented from the protocol description; please report problems.
 
-## Limitations (v0.1)
+## Limitations (being removed stage by stage)
 
-- No update gap recovery after a disconnect (`updates.getDifference`), and no automatic reconnect: `Run` returns the error.
-- Plain text only: no media upload or download, no inline keyboards helpers (the raw API can still send them through `Invoke`).
 - Server keys use the legacy SHA-1 RSA padding that Telegram still accepts for its older published keys; the newer `RSA_PAD` is implemented but only the older keys are bundled.
 - One connection per client, no media data centers, no proxies, no secret chats.
 - Session files hold the auth key unencrypted (mode 0600). Treat them like a password.
