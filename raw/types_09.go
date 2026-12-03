@@ -2,7 +2,7 @@
 
 package raw
 
-import gogram "github.com/shamilhabeebnelli/go-gram"
+import tl "github.com/shamilhabeebnelli/go-gram/tl"
 
 // MediaAreaSuggestedReaction is TL constructor mediaAreaSuggestedReaction (id 0x14455871), result type MediaArea.
 type MediaAreaSuggestedReaction struct {
@@ -13,11 +13,11 @@ type MediaAreaSuggestedReaction struct {
 }
 
 // ToObject converts MediaAreaSuggestedReaction to the dynamic TL form the codec serializes.
-func (t *MediaAreaSuggestedReaction) ToObject() *gogram.Object {
+func (t *MediaAreaSuggestedReaction) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("mediaAreaSuggestedReaction")
+	o := tl.TL("mediaAreaSuggestedReaction")
 	if t.Dark {
 		o.Fields["dark"] = true
 	}
@@ -35,7 +35,7 @@ func (t *MediaAreaSuggestedReaction) ToObject() *gogram.Object {
 
 func (t *MediaAreaSuggestedReaction) isMediaArea() {}
 
-func MediaAreaSuggestedReactionFromObject(o *gogram.Object) *MediaAreaSuggestedReaction {
+func MediaAreaSuggestedReactionFromObject(o *tl.Object) *MediaAreaSuggestedReaction {
 	if o == nil {
 		return nil
 	}
@@ -71,11 +71,11 @@ type PeerStories struct {
 }
 
 // ToObject converts PeerStories to the dynamic TL form the codec serializes.
-func (t *PeerStories) ToObject() *gogram.Object {
+func (t *PeerStories) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("peerStories")
+	o := tl.TL("peerStories")
 	if x := toObject(t.Peer); x != nil {
 		o.Fields["peer"] = x
 	}
@@ -90,7 +90,7 @@ func (t *PeerStories) ToObject() *gogram.Object {
 
 func (t *PeerStories) isPeerStories() {}
 
-func PeerStoriesFromObject(o *gogram.Object) *PeerStories {
+func PeerStoriesFromObject(o *tl.Object) *PeerStories {
 	if o == nil {
 		return nil
 	}
@@ -121,11 +121,11 @@ type StoriesPeerStories struct {
 }
 
 // ToObject converts StoriesPeerStories to the dynamic TL form the codec serializes.
-func (t *StoriesPeerStories) ToObject() *gogram.Object {
+func (t *StoriesPeerStories) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("stories.peerStories")
+	o := tl.TL("stories.peerStories")
 	if x := toObject(t.Stories); x != nil {
 		o.Fields["stories"] = x
 	}
@@ -140,7 +140,7 @@ func (t *StoriesPeerStories) ToObject() *gogram.Object {
 
 func (t *StoriesPeerStories) isStoriesPeerStories() {}
 
-func StoriesPeerStoriesFromObject(o *gogram.Object) *StoriesPeerStories {
+func StoriesPeerStoriesFromObject(o *tl.Object) *StoriesPeerStories {
 	if o == nil {
 		return nil
 	}
@@ -171,11 +171,11 @@ type MessagesWebPage struct {
 }
 
 // ToObject converts MessagesWebPage to the dynamic TL form the codec serializes.
-func (t *MessagesWebPage) ToObject() *gogram.Object {
+func (t *MessagesWebPage) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messages.webPage")
+	o := tl.TL("messages.webPage")
 	if x := toObject(t.Webpage); x != nil {
 		o.Fields["webpage"] = x
 	}
@@ -190,7 +190,7 @@ func (t *MessagesWebPage) ToObject() *gogram.Object {
 
 func (t *MessagesWebPage) isMessagesWebPage() {}
 
-func MessagesWebPageFromObject(o *gogram.Object) *MessagesWebPage {
+func MessagesWebPageFromObject(o *tl.Object) *MessagesWebPage {
 	if o == nil {
 		return nil
 	}
@@ -223,11 +223,11 @@ type InputStorePaymentPremiumGiftCode struct {
 }
 
 // ToObject converts InputStorePaymentPremiumGiftCode to the dynamic TL form the codec serializes.
-func (t *InputStorePaymentPremiumGiftCode) ToObject() *gogram.Object {
+func (t *InputStorePaymentPremiumGiftCode) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputStorePaymentPremiumGiftCode")
+	o := tl.TL("inputStorePaymentPremiumGiftCode")
 	if t.Users != nil {
 		o.Fields["users"] = toObjects(t.Users)
 	}
@@ -244,7 +244,7 @@ func (t *InputStorePaymentPremiumGiftCode) ToObject() *gogram.Object {
 
 func (t *InputStorePaymentPremiumGiftCode) isInputStorePaymentPurpose() {}
 
-func InputStorePaymentPremiumGiftCodeFromObject(o *gogram.Object) *InputStorePaymentPremiumGiftCode {
+func InputStorePaymentPremiumGiftCodeFromObject(o *tl.Object) *InputStorePaymentPremiumGiftCode {
 	if o == nil {
 		return nil
 	}
@@ -292,11 +292,11 @@ type InputStorePaymentPremiumGiveaway struct {
 }
 
 // ToObject converts InputStorePaymentPremiumGiveaway to the dynamic TL form the codec serializes.
-func (t *InputStorePaymentPremiumGiveaway) ToObject() *gogram.Object {
+func (t *InputStorePaymentPremiumGiveaway) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputStorePaymentPremiumGiveaway")
+	o := tl.TL("inputStorePaymentPremiumGiveaway")
 	if t.OnlyNewSubscribers {
 		o.Fields["only_new_subscribers"] = true
 	}
@@ -324,7 +324,7 @@ func (t *InputStorePaymentPremiumGiveaway) ToObject() *gogram.Object {
 
 func (t *InputStorePaymentPremiumGiveaway) isInputStorePaymentPurpose() {}
 
-func InputStorePaymentPremiumGiveawayFromObject(o *gogram.Object) *InputStorePaymentPremiumGiveaway {
+func InputStorePaymentPremiumGiveawayFromObject(o *tl.Object) *InputStorePaymentPremiumGiveaway {
 	if o == nil {
 		return nil
 	}
@@ -389,11 +389,11 @@ type InputInvoicePremiumGiftCode struct {
 }
 
 // ToObject converts InputInvoicePremiumGiftCode to the dynamic TL form the codec serializes.
-func (t *InputInvoicePremiumGiftCode) ToObject() *gogram.Object {
+func (t *InputInvoicePremiumGiftCode) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputInvoicePremiumGiftCode")
+	o := tl.TL("inputInvoicePremiumGiftCode")
 	if x := toObject(t.Purpose); x != nil {
 		o.Fields["purpose"] = x
 	}
@@ -405,7 +405,7 @@ func (t *InputInvoicePremiumGiftCode) ToObject() *gogram.Object {
 
 func (t *InputInvoicePremiumGiftCode) isInputInvoice() {}
 
-func InputInvoicePremiumGiftCodeFromObject(o *gogram.Object) *InputInvoicePremiumGiftCode {
+func InputInvoicePremiumGiftCodeFromObject(o *tl.Object) *InputInvoicePremiumGiftCode {
 	if o == nil {
 		return nil
 	}
@@ -434,11 +434,11 @@ type PremiumGiftCodeOption struct {
 }
 
 // ToObject converts PremiumGiftCodeOption to the dynamic TL form the codec serializes.
-func (t *PremiumGiftCodeOption) ToObject() *gogram.Object {
+func (t *PremiumGiftCodeOption) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("premiumGiftCodeOption")
+	o := tl.TL("premiumGiftCodeOption")
 	o.Fields["users"] = t.Users
 	o.Fields["months"] = t.Months
 	if t.StoreProduct != nil {
@@ -454,7 +454,7 @@ func (t *PremiumGiftCodeOption) ToObject() *gogram.Object {
 
 func (t *PremiumGiftCodeOption) isPremiumGiftCodeOption() {}
 
-func PremiumGiftCodeOptionFromObject(o *gogram.Object) *PremiumGiftCodeOption {
+func PremiumGiftCodeOptionFromObject(o *tl.Object) *PremiumGiftCodeOption {
 	if o == nil {
 		return nil
 	}
@@ -506,11 +506,11 @@ type PaymentsCheckedGiftCode struct {
 }
 
 // ToObject converts PaymentsCheckedGiftCode to the dynamic TL form the codec serializes.
-func (t *PaymentsCheckedGiftCode) ToObject() *gogram.Object {
+func (t *PaymentsCheckedGiftCode) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("payments.checkedGiftCode")
+	o := tl.TL("payments.checkedGiftCode")
 	if t.ViaGiveaway {
 		o.Fields["via_giveaway"] = true
 	}
@@ -539,7 +539,7 @@ func (t *PaymentsCheckedGiftCode) ToObject() *gogram.Object {
 
 func (t *PaymentsCheckedGiftCode) isPaymentsCheckedGiftCode() {}
 
-func PaymentsCheckedGiftCodeFromObject(o *gogram.Object) *PaymentsCheckedGiftCode {
+func PaymentsCheckedGiftCodeFromObject(o *tl.Object) *PaymentsCheckedGiftCode {
 	if o == nil {
 		return nil
 	}
@@ -606,11 +606,11 @@ type MessageMediaGiveaway struct {
 }
 
 // ToObject converts MessageMediaGiveaway to the dynamic TL form the codec serializes.
-func (t *MessageMediaGiveaway) ToObject() *gogram.Object {
+func (t *MessageMediaGiveaway) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messageMediaGiveaway")
+	o := tl.TL("messageMediaGiveaway")
 	if t.OnlyNewSubscribers {
 		o.Fields["only_new_subscribers"] = true
 	}
@@ -639,7 +639,7 @@ func (t *MessageMediaGiveaway) ToObject() *gogram.Object {
 
 func (t *MessageMediaGiveaway) isMessageMedia() {}
 
-func MessageMediaGiveawayFromObject(o *gogram.Object) *MessageMediaGiveaway {
+func MessageMediaGiveawayFromObject(o *tl.Object) *MessageMediaGiveaway {
 	if o == nil {
 		return nil
 	}
@@ -707,11 +707,11 @@ type MessageActionGiftCode struct {
 }
 
 // ToObject converts MessageActionGiftCode to the dynamic TL form the codec serializes.
-func (t *MessageActionGiftCode) ToObject() *gogram.Object {
+func (t *MessageActionGiftCode) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messageActionGiftCode")
+	o := tl.TL("messageActionGiftCode")
 	if t.ViaGiveaway {
 		o.Fields["via_giveaway"] = true
 	}
@@ -743,7 +743,7 @@ func (t *MessageActionGiftCode) ToObject() *gogram.Object {
 
 func (t *MessageActionGiftCode) isMessageAction() {}
 
-func MessageActionGiftCodeFromObject(o *gogram.Object) *MessageActionGiftCode {
+func MessageActionGiftCodeFromObject(o *tl.Object) *MessageActionGiftCode {
 	if o == nil {
 		return nil
 	}
@@ -807,11 +807,11 @@ type MessageActionGiveawayLaunch struct {
 }
 
 // ToObject converts MessageActionGiveawayLaunch to the dynamic TL form the codec serializes.
-func (t *MessageActionGiveawayLaunch) ToObject() *gogram.Object {
+func (t *MessageActionGiveawayLaunch) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messageActionGiveawayLaunch")
+	o := tl.TL("messageActionGiveawayLaunch")
 	if t.Stars != nil {
 		o.Fields["stars"] = *t.Stars
 	}
@@ -820,7 +820,7 @@ func (t *MessageActionGiveawayLaunch) ToObject() *gogram.Object {
 
 func (t *MessageActionGiveawayLaunch) isMessageAction() {}
 
-func MessageActionGiveawayLaunchFromObject(o *gogram.Object) *MessageActionGiveawayLaunch {
+func MessageActionGiveawayLaunchFromObject(o *tl.Object) *MessageActionGiveawayLaunch {
 	if o == nil {
 		return nil
 	}
@@ -844,11 +844,11 @@ type PaymentsGiveawayInfo struct {
 }
 
 // ToObject converts PaymentsGiveawayInfo to the dynamic TL form the codec serializes.
-func (t *PaymentsGiveawayInfo) ToObject() *gogram.Object {
+func (t *PaymentsGiveawayInfo) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("payments.giveawayInfo")
+	o := tl.TL("payments.giveawayInfo")
 	if t.Participating {
 		o.Fields["participating"] = true
 	}
@@ -870,7 +870,7 @@ func (t *PaymentsGiveawayInfo) ToObject() *gogram.Object {
 
 func (t *PaymentsGiveawayInfo) isPaymentsGiveawayInfo() {}
 
-func PaymentsGiveawayInfoFromObject(o *gogram.Object) *PaymentsGiveawayInfo {
+func PaymentsGiveawayInfoFromObject(o *tl.Object) *PaymentsGiveawayInfo {
 	if o == nil {
 		return nil
 	}
@@ -921,11 +921,11 @@ type PaymentsGiveawayInfoResults struct {
 }
 
 // ToObject converts PaymentsGiveawayInfoResults to the dynamic TL form the codec serializes.
-func (t *PaymentsGiveawayInfoResults) ToObject() *gogram.Object {
+func (t *PaymentsGiveawayInfoResults) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("payments.giveawayInfoResults")
+	o := tl.TL("payments.giveawayInfoResults")
 	if t.Winner {
 		o.Fields["winner"] = true
 	}
@@ -949,7 +949,7 @@ func (t *PaymentsGiveawayInfoResults) ToObject() *gogram.Object {
 
 func (t *PaymentsGiveawayInfoResults) isPaymentsGiveawayInfo() {}
 
-func PaymentsGiveawayInfoResultsFromObject(o *gogram.Object) *PaymentsGiveawayInfoResults {
+func PaymentsGiveawayInfoResultsFromObject(o *tl.Object) *PaymentsGiveawayInfoResults {
 	if o == nil {
 		return nil
 	}
@@ -1005,11 +1005,11 @@ type MessageEntityBlockquote struct {
 }
 
 // ToObject converts MessageEntityBlockquote to the dynamic TL form the codec serializes.
-func (t *MessageEntityBlockquote) ToObject() *gogram.Object {
+func (t *MessageEntityBlockquote) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messageEntityBlockquote")
+	o := tl.TL("messageEntityBlockquote")
 	if t.Collapsed {
 		o.Fields["collapsed"] = true
 	}
@@ -1020,7 +1020,7 @@ func (t *MessageEntityBlockquote) ToObject() *gogram.Object {
 
 func (t *MessageEntityBlockquote) isMessageEntity() {}
 
-func MessageEntityBlockquoteFromObject(o *gogram.Object) *MessageEntityBlockquote {
+func MessageEntityBlockquoteFromObject(o *tl.Object) *MessageEntityBlockquote {
 	if o == nil {
 		return nil
 	}
@@ -1052,11 +1052,11 @@ type PrepaidGiveaway struct {
 }
 
 // ToObject converts PrepaidGiveaway to the dynamic TL form the codec serializes.
-func (t *PrepaidGiveaway) ToObject() *gogram.Object {
+func (t *PrepaidGiveaway) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("prepaidGiveaway")
+	o := tl.TL("prepaidGiveaway")
 	o.Fields["id"] = t.ID
 	o.Fields["months"] = t.Months
 	o.Fields["quantity"] = t.Quantity
@@ -1066,7 +1066,7 @@ func (t *PrepaidGiveaway) ToObject() *gogram.Object {
 
 func (t *PrepaidGiveaway) isPrepaidGiveaway() {}
 
-func PrepaidGiveawayFromObject(o *gogram.Object) *PrepaidGiveaway {
+func PrepaidGiveawayFromObject(o *tl.Object) *PrepaidGiveaway {
 	if o == nil {
 		return nil
 	}
@@ -1103,11 +1103,11 @@ type InputMediaWebPage struct {
 }
 
 // ToObject converts InputMediaWebPage to the dynamic TL form the codec serializes.
-func (t *InputMediaWebPage) ToObject() *gogram.Object {
+func (t *InputMediaWebPage) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputMediaWebPage")
+	o := tl.TL("inputMediaWebPage")
 	if t.ForceLargeMedia {
 		o.Fields["force_large_media"] = true
 	}
@@ -1123,7 +1123,7 @@ func (t *InputMediaWebPage) ToObject() *gogram.Object {
 
 func (t *InputMediaWebPage) isInputMedia() {}
 
-func InputMediaWebPageFromObject(o *gogram.Object) *InputMediaWebPage {
+func InputMediaWebPageFromObject(o *tl.Object) *InputMediaWebPage {
 	if o == nil {
 		return nil
 	}
@@ -1164,11 +1164,11 @@ type InputBotInlineMessageMediaWebPage struct {
 }
 
 // ToObject converts InputBotInlineMessageMediaWebPage to the dynamic TL form the codec serializes.
-func (t *InputBotInlineMessageMediaWebPage) ToObject() *gogram.Object {
+func (t *InputBotInlineMessageMediaWebPage) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputBotInlineMessageMediaWebPage")
+	o := tl.TL("inputBotInlineMessageMediaWebPage")
 	if t.InvertMedia {
 		o.Fields["invert_media"] = true
 	}
@@ -1194,7 +1194,7 @@ func (t *InputBotInlineMessageMediaWebPage) ToObject() *gogram.Object {
 
 func (t *InputBotInlineMessageMediaWebPage) isInputBotInlineMessage() {}
 
-func InputBotInlineMessageMediaWebPageFromObject(o *gogram.Object) *InputBotInlineMessageMediaWebPage {
+func InputBotInlineMessageMediaWebPageFromObject(o *tl.Object) *InputBotInlineMessageMediaWebPage {
 	if o == nil {
 		return nil
 	}
@@ -1256,11 +1256,11 @@ type BotInlineMessageMediaWebPage struct {
 }
 
 // ToObject converts BotInlineMessageMediaWebPage to the dynamic TL form the codec serializes.
-func (t *BotInlineMessageMediaWebPage) ToObject() *gogram.Object {
+func (t *BotInlineMessageMediaWebPage) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("botInlineMessageMediaWebPage")
+	o := tl.TL("botInlineMessageMediaWebPage")
 	if t.InvertMedia {
 		o.Fields["invert_media"] = true
 	}
@@ -1289,7 +1289,7 @@ func (t *BotInlineMessageMediaWebPage) ToObject() *gogram.Object {
 
 func (t *BotInlineMessageMediaWebPage) isBotInlineMessage() {}
 
-func BotInlineMessageMediaWebPageFromObject(o *gogram.Object) *BotInlineMessageMediaWebPage {
+func BotInlineMessageMediaWebPageFromObject(o *tl.Object) *BotInlineMessageMediaWebPage {
 	if o == nil {
 		return nil
 	}
@@ -1358,11 +1358,11 @@ type Boost struct {
 }
 
 // ToObject converts Boost to the dynamic TL form the codec serializes.
-func (t *Boost) ToObject() *gogram.Object {
+func (t *Boost) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("boost")
+	o := tl.TL("boost")
 	if t.Gift {
 		o.Fields["gift"] = true
 	}
@@ -1395,7 +1395,7 @@ func (t *Boost) ToObject() *gogram.Object {
 
 func (t *Boost) isBoost() {}
 
-func BoostFromObject(o *gogram.Object) *Boost {
+func BoostFromObject(o *tl.Object) *Boost {
 	if o == nil {
 		return nil
 	}
@@ -1467,11 +1467,11 @@ type PremiumBoostsList struct {
 }
 
 // ToObject converts PremiumBoostsList to the dynamic TL form the codec serializes.
-func (t *PremiumBoostsList) ToObject() *gogram.Object {
+func (t *PremiumBoostsList) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("premium.boostsList")
+	o := tl.TL("premium.boostsList")
 	o.Fields["count"] = t.Count
 	if t.Boosts != nil {
 		o.Fields["boosts"] = toObjects(t.Boosts)
@@ -1487,7 +1487,7 @@ func (t *PremiumBoostsList) ToObject() *gogram.Object {
 
 func (t *PremiumBoostsList) isPremiumBoostsList() {}
 
-func PremiumBoostsListFromObject(o *gogram.Object) *PremiumBoostsList {
+func PremiumBoostsListFromObject(o *tl.Object) *PremiumBoostsList {
 	if o == nil {
 		return nil
 	}
@@ -1525,11 +1525,11 @@ type MyBoost struct {
 }
 
 // ToObject converts MyBoost to the dynamic TL form the codec serializes.
-func (t *MyBoost) ToObject() *gogram.Object {
+func (t *MyBoost) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("myBoost")
+	o := tl.TL("myBoost")
 	o.Fields["slot"] = t.Slot
 	if x := toObject(t.Peer); x != nil {
 		o.Fields["peer"] = x
@@ -1544,7 +1544,7 @@ func (t *MyBoost) ToObject() *gogram.Object {
 
 func (t *MyBoost) isMyBoost() {}
 
-func MyBoostFromObject(o *gogram.Object) *MyBoost {
+func MyBoostFromObject(o *tl.Object) *MyBoost {
 	if o == nil {
 		return nil
 	}
@@ -1585,11 +1585,11 @@ type PremiumMyBoosts struct {
 }
 
 // ToObject converts PremiumMyBoosts to the dynamic TL form the codec serializes.
-func (t *PremiumMyBoosts) ToObject() *gogram.Object {
+func (t *PremiumMyBoosts) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("premium.myBoosts")
+	o := tl.TL("premium.myBoosts")
 	if t.MyBoosts != nil {
 		o.Fields["my_boosts"] = toObjects(t.MyBoosts)
 	}
@@ -1604,7 +1604,7 @@ func (t *PremiumMyBoosts) ToObject() *gogram.Object {
 
 func (t *PremiumMyBoosts) isPremiumMyBoosts() {}
 
-func PremiumMyBoostsFromObject(o *gogram.Object) *PremiumMyBoosts {
+func PremiumMyBoostsFromObject(o *tl.Object) *PremiumMyBoosts {
 	if o == nil {
 		return nil
 	}
@@ -1642,11 +1642,11 @@ type PremiumBoostsStatus struct {
 }
 
 // ToObject converts PremiumBoostsStatus to the dynamic TL form the codec serializes.
-func (t *PremiumBoostsStatus) ToObject() *gogram.Object {
+func (t *PremiumBoostsStatus) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("premium.boostsStatus")
+	o := tl.TL("premium.boostsStatus")
 	if t.MyBoost {
 		o.Fields["my_boost"] = true
 	}
@@ -1674,7 +1674,7 @@ func (t *PremiumBoostsStatus) ToObject() *gogram.Object {
 
 func (t *PremiumBoostsStatus) isPremiumBoostsStatus() {}
 
-func PremiumBoostsStatusFromObject(o *gogram.Object) *PremiumBoostsStatus {
+func PremiumBoostsStatusFromObject(o *tl.Object) *PremiumBoostsStatus {
 	if o == nil {
 		return nil
 	}
@@ -1740,11 +1740,11 @@ type UpdateBotChatBoost struct {
 }
 
 // ToObject converts UpdateBotChatBoost to the dynamic TL form the codec serializes.
-func (t *UpdateBotChatBoost) ToObject() *gogram.Object {
+func (t *UpdateBotChatBoost) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateBotChatBoost")
+	o := tl.TL("updateBotChatBoost")
 	if x := toObject(t.Peer); x != nil {
 		o.Fields["peer"] = x
 	}
@@ -1757,7 +1757,7 @@ func (t *UpdateBotChatBoost) ToObject() *gogram.Object {
 
 func (t *UpdateBotChatBoost) isUpdate() {}
 
-func UpdateBotChatBoostFromObject(o *gogram.Object) *UpdateBotChatBoost {
+func UpdateBotChatBoostFromObject(o *tl.Object) *UpdateBotChatBoost {
 	if o == nil {
 		return nil
 	}
@@ -1787,11 +1787,11 @@ type UpdateChannelViewForumAsMessages struct {
 }
 
 // ToObject converts UpdateChannelViewForumAsMessages to the dynamic TL form the codec serializes.
-func (t *UpdateChannelViewForumAsMessages) ToObject() *gogram.Object {
+func (t *UpdateChannelViewForumAsMessages) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateChannelViewForumAsMessages")
+	o := tl.TL("updateChannelViewForumAsMessages")
 	o.Fields["channel_id"] = t.ChannelID
 	o.Fields["enabled"] = t.Enabled
 	return o
@@ -1799,7 +1799,7 @@ func (t *UpdateChannelViewForumAsMessages) ToObject() *gogram.Object {
 
 func (t *UpdateChannelViewForumAsMessages) isUpdate() {}
 
-func UpdateChannelViewForumAsMessagesFromObject(o *gogram.Object) *UpdateChannelViewForumAsMessages {
+func UpdateChannelViewForumAsMessagesFromObject(o *tl.Object) *UpdateChannelViewForumAsMessages {
 	if o == nil {
 		return nil
 	}
@@ -1825,11 +1825,11 @@ type MessageActionGiveawayResults struct {
 }
 
 // ToObject converts MessageActionGiveawayResults to the dynamic TL form the codec serializes.
-func (t *MessageActionGiveawayResults) ToObject() *gogram.Object {
+func (t *MessageActionGiveawayResults) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messageActionGiveawayResults")
+	o := tl.TL("messageActionGiveawayResults")
 	if t.Stars {
 		o.Fields["stars"] = true
 	}
@@ -1840,7 +1840,7 @@ func (t *MessageActionGiveawayResults) ToObject() *gogram.Object {
 
 func (t *MessageActionGiveawayResults) isMessageAction() {}
 
-func MessageActionGiveawayResultsFromObject(o *gogram.Object) *MessageActionGiveawayResults {
+func MessageActionGiveawayResultsFromObject(o *tl.Object) *MessageActionGiveawayResults {
 	if o == nil {
 		return nil
 	}
@@ -1871,11 +1871,11 @@ type UpdatePeerWallpaper struct {
 }
 
 // ToObject converts UpdatePeerWallpaper to the dynamic TL form the codec serializes.
-func (t *UpdatePeerWallpaper) ToObject() *gogram.Object {
+func (t *UpdatePeerWallpaper) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updatePeerWallpaper")
+	o := tl.TL("updatePeerWallpaper")
 	if t.WallpaperOverridden {
 		o.Fields["wallpaper_overridden"] = true
 	}
@@ -1890,7 +1890,7 @@ func (t *UpdatePeerWallpaper) ToObject() *gogram.Object {
 
 func (t *UpdatePeerWallpaper) isUpdate() {}
 
-func UpdatePeerWallpaperFromObject(o *gogram.Object) *UpdatePeerWallpaper {
+func UpdatePeerWallpaperFromObject(o *tl.Object) *UpdatePeerWallpaper {
 	if o == nil {
 		return nil
 	}
@@ -1922,11 +1922,11 @@ type StoryFwdHeader struct {
 }
 
 // ToObject converts StoryFwdHeader to the dynamic TL form the codec serializes.
-func (t *StoryFwdHeader) ToObject() *gogram.Object {
+func (t *StoryFwdHeader) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("storyFwdHeader")
+	o := tl.TL("storyFwdHeader")
 	if t.Modified {
 		o.Fields["modified"] = true
 	}
@@ -1944,7 +1944,7 @@ func (t *StoryFwdHeader) ToObject() *gogram.Object {
 
 func (t *StoryFwdHeader) isStoryFwdHeader() {}
 
-func StoryFwdHeaderFromObject(o *gogram.Object) *StoryFwdHeader {
+func StoryFwdHeaderFromObject(o *tl.Object) *StoryFwdHeader {
 	if o == nil {
 		return nil
 	}
@@ -1981,11 +1981,11 @@ type PostInteractionCountersMessage struct {
 }
 
 // ToObject converts PostInteractionCountersMessage to the dynamic TL form the codec serializes.
-func (t *PostInteractionCountersMessage) ToObject() *gogram.Object {
+func (t *PostInteractionCountersMessage) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("postInteractionCountersMessage")
+	o := tl.TL("postInteractionCountersMessage")
 	o.Fields["msg_id"] = t.MsgID
 	o.Fields["views"] = t.Views
 	o.Fields["forwards"] = t.Forwards
@@ -1995,7 +1995,7 @@ func (t *PostInteractionCountersMessage) ToObject() *gogram.Object {
 
 func (t *PostInteractionCountersMessage) isPostInteractionCounters() {}
 
-func PostInteractionCountersMessageFromObject(o *gogram.Object) *PostInteractionCountersMessage {
+func PostInteractionCountersMessageFromObject(o *tl.Object) *PostInteractionCountersMessage {
 	if o == nil {
 		return nil
 	}
@@ -2032,11 +2032,11 @@ type PostInteractionCountersStory struct {
 }
 
 // ToObject converts PostInteractionCountersStory to the dynamic TL form the codec serializes.
-func (t *PostInteractionCountersStory) ToObject() *gogram.Object {
+func (t *PostInteractionCountersStory) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("postInteractionCountersStory")
+	o := tl.TL("postInteractionCountersStory")
 	o.Fields["story_id"] = t.StoryID
 	o.Fields["views"] = t.Views
 	o.Fields["forwards"] = t.Forwards
@@ -2046,7 +2046,7 @@ func (t *PostInteractionCountersStory) ToObject() *gogram.Object {
 
 func (t *PostInteractionCountersStory) isPostInteractionCounters() {}
 
-func PostInteractionCountersStoryFromObject(o *gogram.Object) *PostInteractionCountersStory {
+func PostInteractionCountersStoryFromObject(o *tl.Object) *PostInteractionCountersStory {
 	if o == nil {
 		return nil
 	}
@@ -2081,11 +2081,11 @@ type StatsStoryStats struct {
 }
 
 // ToObject converts StatsStoryStats to the dynamic TL form the codec serializes.
-func (t *StatsStoryStats) ToObject() *gogram.Object {
+func (t *StatsStoryStats) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("stats.storyStats")
+	o := tl.TL("stats.storyStats")
 	if x := toObject(t.ViewsGraph); x != nil {
 		o.Fields["views_graph"] = x
 	}
@@ -2097,7 +2097,7 @@ func (t *StatsStoryStats) ToObject() *gogram.Object {
 
 func (t *StatsStoryStats) isStatsStoryStats() {}
 
-func StatsStoryStatsFromObject(o *gogram.Object) *StatsStoryStats {
+func StatsStoryStatsFromObject(o *tl.Object) *StatsStoryStats {
 	if o == nil {
 		return nil
 	}
@@ -2121,11 +2121,11 @@ type PublicForwardMessage struct {
 }
 
 // ToObject converts PublicForwardMessage to the dynamic TL form the codec serializes.
-func (t *PublicForwardMessage) ToObject() *gogram.Object {
+func (t *PublicForwardMessage) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("publicForwardMessage")
+	o := tl.TL("publicForwardMessage")
 	if x := toObject(t.Message); x != nil {
 		o.Fields["message"] = x
 	}
@@ -2134,7 +2134,7 @@ func (t *PublicForwardMessage) ToObject() *gogram.Object {
 
 func (t *PublicForwardMessage) isPublicForward() {}
 
-func PublicForwardMessageFromObject(o *gogram.Object) *PublicForwardMessage {
+func PublicForwardMessageFromObject(o *tl.Object) *PublicForwardMessage {
 	if o == nil {
 		return nil
 	}
@@ -2154,11 +2154,11 @@ type PublicForwardStory struct {
 }
 
 // ToObject converts PublicForwardStory to the dynamic TL form the codec serializes.
-func (t *PublicForwardStory) ToObject() *gogram.Object {
+func (t *PublicForwardStory) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("publicForwardStory")
+	o := tl.TL("publicForwardStory")
 	if x := toObject(t.Peer); x != nil {
 		o.Fields["peer"] = x
 	}
@@ -2170,7 +2170,7 @@ func (t *PublicForwardStory) ToObject() *gogram.Object {
 
 func (t *PublicForwardStory) isPublicForward() {}
 
-func PublicForwardStoryFromObject(o *gogram.Object) *PublicForwardStory {
+func PublicForwardStoryFromObject(o *tl.Object) *PublicForwardStory {
 	if o == nil {
 		return nil
 	}
@@ -2198,11 +2198,11 @@ type StatsPublicForwards struct {
 }
 
 // ToObject converts StatsPublicForwards to the dynamic TL form the codec serializes.
-func (t *StatsPublicForwards) ToObject() *gogram.Object {
+func (t *StatsPublicForwards) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("stats.publicForwards")
+	o := tl.TL("stats.publicForwards")
 	o.Fields["count"] = t.Count
 	if t.Forwards != nil {
 		o.Fields["forwards"] = toObjects(t.Forwards)
@@ -2221,7 +2221,7 @@ func (t *StatsPublicForwards) ToObject() *gogram.Object {
 
 func (t *StatsPublicForwards) isStatsPublicForwards() {}
 
-func StatsPublicForwardsFromObject(o *gogram.Object) *StatsPublicForwards {
+func StatsPublicForwardsFromObject(o *tl.Object) *StatsPublicForwards {
 	if o == nil {
 		return nil
 	}
@@ -2261,11 +2261,11 @@ type PeerColor struct {
 }
 
 // ToObject converts PeerColor to the dynamic TL form the codec serializes.
-func (t *PeerColor) ToObject() *gogram.Object {
+func (t *PeerColor) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("peerColor")
+	o := tl.TL("peerColor")
 	if t.Color != nil {
 		o.Fields["color"] = *t.Color
 	}
@@ -2277,7 +2277,7 @@ func (t *PeerColor) ToObject() *gogram.Object {
 
 func (t *PeerColor) isPeerColor() {}
 
-func PeerColorFromObject(o *gogram.Object) *PeerColor {
+func PeerColorFromObject(o *tl.Object) *PeerColor {
 	if o == nil {
 		return nil
 	}
@@ -2301,11 +2301,11 @@ type HelpPeerColorSet struct {
 }
 
 // ToObject converts HelpPeerColorSet to the dynamic TL form the codec serializes.
-func (t *HelpPeerColorSet) ToObject() *gogram.Object {
+func (t *HelpPeerColorSet) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("help.peerColorSet")
+	o := tl.TL("help.peerColorSet")
 	if t.Colors != nil {
 		o.Fields["colors"] = t.Colors
 	}
@@ -2314,7 +2314,7 @@ func (t *HelpPeerColorSet) ToObject() *gogram.Object {
 
 func (t *HelpPeerColorSet) isHelpPeerColorSet() {}
 
-func HelpPeerColorSetFromObject(o *gogram.Object) *HelpPeerColorSet {
+func HelpPeerColorSetFromObject(o *tl.Object) *HelpPeerColorSet {
 	if o == nil {
 		return nil
 	}
@@ -2335,11 +2335,11 @@ type HelpPeerColorProfileSet struct {
 }
 
 // ToObject converts HelpPeerColorProfileSet to the dynamic TL form the codec serializes.
-func (t *HelpPeerColorProfileSet) ToObject() *gogram.Object {
+func (t *HelpPeerColorProfileSet) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("help.peerColorProfileSet")
+	o := tl.TL("help.peerColorProfileSet")
 	if t.PaletteColors != nil {
 		o.Fields["palette_colors"] = t.PaletteColors
 	}
@@ -2354,7 +2354,7 @@ func (t *HelpPeerColorProfileSet) ToObject() *gogram.Object {
 
 func (t *HelpPeerColorProfileSet) isHelpPeerColorSet() {}
 
-func HelpPeerColorProfileSetFromObject(o *gogram.Object) *HelpPeerColorProfileSet {
+func HelpPeerColorProfileSetFromObject(o *tl.Object) *HelpPeerColorProfileSet {
 	if o == nil {
 		return nil
 	}
@@ -2388,11 +2388,11 @@ type HelpPeerColorOption struct {
 }
 
 // ToObject converts HelpPeerColorOption to the dynamic TL form the codec serializes.
-func (t *HelpPeerColorOption) ToObject() *gogram.Object {
+func (t *HelpPeerColorOption) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("help.peerColorOption")
+	o := tl.TL("help.peerColorOption")
 	if t.Hidden {
 		o.Fields["hidden"] = true
 	}
@@ -2414,7 +2414,7 @@ func (t *HelpPeerColorOption) ToObject() *gogram.Object {
 
 func (t *HelpPeerColorOption) isHelpPeerColorOption() {}
 
-func HelpPeerColorOptionFromObject(o *gogram.Object) *HelpPeerColorOption {
+func HelpPeerColorOptionFromObject(o *tl.Object) *HelpPeerColorOption {
 	if o == nil {
 		return nil
 	}
@@ -2457,17 +2457,17 @@ type HelpPeerColorsNotModified struct {
 }
 
 // ToObject converts HelpPeerColorsNotModified to the dynamic TL form the codec serializes.
-func (t *HelpPeerColorsNotModified) ToObject() *gogram.Object {
+func (t *HelpPeerColorsNotModified) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("help.peerColorsNotModified")
+	o := tl.TL("help.peerColorsNotModified")
 	return o
 }
 
 func (t *HelpPeerColorsNotModified) isHelpPeerColors() {}
 
-func HelpPeerColorsNotModifiedFromObject(o *gogram.Object) *HelpPeerColorsNotModified {
+func HelpPeerColorsNotModifiedFromObject(o *tl.Object) *HelpPeerColorsNotModified {
 	if o == nil {
 		return nil
 	}
@@ -2482,11 +2482,11 @@ type HelpPeerColors struct {
 }
 
 // ToObject converts HelpPeerColors to the dynamic TL form the codec serializes.
-func (t *HelpPeerColors) ToObject() *gogram.Object {
+func (t *HelpPeerColors) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("help.peerColors")
+	o := tl.TL("help.peerColors")
 	o.Fields["hash"] = t.Hash
 	if t.Colors != nil {
 		o.Fields["colors"] = toObjects(t.Colors)
@@ -2496,7 +2496,7 @@ func (t *HelpPeerColors) ToObject() *gogram.Object {
 
 func (t *HelpPeerColors) isHelpPeerColors() {}
 
-func HelpPeerColorsFromObject(o *gogram.Object) *HelpPeerColors {
+func HelpPeerColorsFromObject(o *tl.Object) *HelpPeerColors {
 	if o == nil {
 		return nil
 	}
@@ -2531,11 +2531,11 @@ type MessageMediaGiveawayResults struct {
 }
 
 // ToObject converts MessageMediaGiveawayResults to the dynamic TL form the codec serializes.
-func (t *MessageMediaGiveawayResults) ToObject() *gogram.Object {
+func (t *MessageMediaGiveawayResults) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messageMediaGiveawayResults")
+	o := tl.TL("messageMediaGiveawayResults")
 	if t.OnlyNewSubscribers {
 		o.Fields["only_new_subscribers"] = true
 	}
@@ -2567,7 +2567,7 @@ func (t *MessageMediaGiveawayResults) ToObject() *gogram.Object {
 
 func (t *MessageMediaGiveawayResults) isMessageMedia() {}
 
-func MessageMediaGiveawayResultsFromObject(o *gogram.Object) *MessageMediaGiveawayResults {
+func MessageMediaGiveawayResultsFromObject(o *tl.Object) *MessageMediaGiveawayResults {
 	if o == nil {
 		return nil
 	}
@@ -2643,11 +2643,11 @@ type StoryReaction struct {
 }
 
 // ToObject converts StoryReaction to the dynamic TL form the codec serializes.
-func (t *StoryReaction) ToObject() *gogram.Object {
+func (t *StoryReaction) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("storyReaction")
+	o := tl.TL("storyReaction")
 	if x := toObject(t.PeerID); x != nil {
 		o.Fields["peer_id"] = x
 	}
@@ -2660,7 +2660,7 @@ func (t *StoryReaction) ToObject() *gogram.Object {
 
 func (t *StoryReaction) isStoryReaction() {}
 
-func StoryReactionFromObject(o *gogram.Object) *StoryReaction {
+func StoryReactionFromObject(o *tl.Object) *StoryReaction {
 	if o == nil {
 		return nil
 	}
@@ -2689,11 +2689,11 @@ type StoryReactionPublicForward struct {
 }
 
 // ToObject converts StoryReactionPublicForward to the dynamic TL form the codec serializes.
-func (t *StoryReactionPublicForward) ToObject() *gogram.Object {
+func (t *StoryReactionPublicForward) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("storyReactionPublicForward")
+	o := tl.TL("storyReactionPublicForward")
 	if x := toObject(t.Message); x != nil {
 		o.Fields["message"] = x
 	}
@@ -2702,7 +2702,7 @@ func (t *StoryReactionPublicForward) ToObject() *gogram.Object {
 
 func (t *StoryReactionPublicForward) isStoryReaction() {}
 
-func StoryReactionPublicForwardFromObject(o *gogram.Object) *StoryReactionPublicForward {
+func StoryReactionPublicForwardFromObject(o *tl.Object) *StoryReactionPublicForward {
 	if o == nil {
 		return nil
 	}
@@ -2722,11 +2722,11 @@ type StoryReactionPublicRepost struct {
 }
 
 // ToObject converts StoryReactionPublicRepost to the dynamic TL form the codec serializes.
-func (t *StoryReactionPublicRepost) ToObject() *gogram.Object {
+func (t *StoryReactionPublicRepost) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("storyReactionPublicRepost")
+	o := tl.TL("storyReactionPublicRepost")
 	if x := toObject(t.PeerID); x != nil {
 		o.Fields["peer_id"] = x
 	}
@@ -2738,7 +2738,7 @@ func (t *StoryReactionPublicRepost) ToObject() *gogram.Object {
 
 func (t *StoryReactionPublicRepost) isStoryReaction() {}
 
-func StoryReactionPublicRepostFromObject(o *gogram.Object) *StoryReactionPublicRepost {
+func StoryReactionPublicRepostFromObject(o *tl.Object) *StoryReactionPublicRepost {
 	if o == nil {
 		return nil
 	}
@@ -2766,11 +2766,11 @@ type StoriesStoryReactionsList struct {
 }
 
 // ToObject converts StoriesStoryReactionsList to the dynamic TL form the codec serializes.
-func (t *StoriesStoryReactionsList) ToObject() *gogram.Object {
+func (t *StoriesStoryReactionsList) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("stories.storyReactionsList")
+	o := tl.TL("stories.storyReactionsList")
 	o.Fields["count"] = t.Count
 	if t.Reactions != nil {
 		o.Fields["reactions"] = toObjects(t.Reactions)
@@ -2789,7 +2789,7 @@ func (t *StoriesStoryReactionsList) ToObject() *gogram.Object {
 
 func (t *StoriesStoryReactionsList) isStoriesStoryReactionsList() {}
 
-func StoriesStoryReactionsListFromObject(o *gogram.Object) *StoriesStoryReactionsList {
+func StoriesStoryReactionsListFromObject(o *tl.Object) *StoriesStoryReactionsList {
 	if o == nil {
 		return nil
 	}
@@ -2830,11 +2830,11 @@ type StoryViewPublicForward struct {
 }
 
 // ToObject converts StoryViewPublicForward to the dynamic TL form the codec serializes.
-func (t *StoryViewPublicForward) ToObject() *gogram.Object {
+func (t *StoryViewPublicForward) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("storyViewPublicForward")
+	o := tl.TL("storyViewPublicForward")
 	if t.Blocked {
 		o.Fields["blocked"] = true
 	}
@@ -2849,7 +2849,7 @@ func (t *StoryViewPublicForward) ToObject() *gogram.Object {
 
 func (t *StoryViewPublicForward) isStoryView() {}
 
-func StoryViewPublicForwardFromObject(o *gogram.Object) *StoryViewPublicForward {
+func StoryViewPublicForwardFromObject(o *tl.Object) *StoryViewPublicForward {
 	if o == nil {
 		return nil
 	}
@@ -2881,11 +2881,11 @@ type StoryViewPublicRepost struct {
 }
 
 // ToObject converts StoryViewPublicRepost to the dynamic TL form the codec serializes.
-func (t *StoryViewPublicRepost) ToObject() *gogram.Object {
+func (t *StoryViewPublicRepost) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("storyViewPublicRepost")
+	o := tl.TL("storyViewPublicRepost")
 	if t.Blocked {
 		o.Fields["blocked"] = true
 	}
@@ -2903,7 +2903,7 @@ func (t *StoryViewPublicRepost) ToObject() *gogram.Object {
 
 func (t *StoryViewPublicRepost) isStoryView() {}
 
-func StoryViewPublicRepostFromObject(o *gogram.Object) *StoryViewPublicRepost {
+func StoryViewPublicRepostFromObject(o *tl.Object) *StoryViewPublicRepost {
 	if o == nil {
 		return nil
 	}
@@ -2938,11 +2938,11 @@ type ChannelAdminLogEventActionChangePeerColor struct {
 }
 
 // ToObject converts ChannelAdminLogEventActionChangePeerColor to the dynamic TL form the codec serializes.
-func (t *ChannelAdminLogEventActionChangePeerColor) ToObject() *gogram.Object {
+func (t *ChannelAdminLogEventActionChangePeerColor) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("channelAdminLogEventActionChangePeerColor")
+	o := tl.TL("channelAdminLogEventActionChangePeerColor")
 	if x := toObject(t.PrevValue); x != nil {
 		o.Fields["prev_value"] = x
 	}
@@ -2954,7 +2954,7 @@ func (t *ChannelAdminLogEventActionChangePeerColor) ToObject() *gogram.Object {
 
 func (t *ChannelAdminLogEventActionChangePeerColor) isChannelAdminLogEventAction() {}
 
-func ChannelAdminLogEventActionChangePeerColorFromObject(o *gogram.Object) *ChannelAdminLogEventActionChangePeerColor {
+func ChannelAdminLogEventActionChangePeerColorFromObject(o *tl.Object) *ChannelAdminLogEventActionChangePeerColor {
 	if o == nil {
 		return nil
 	}
@@ -2979,11 +2979,11 @@ type ChannelAdminLogEventActionChangeProfilePeerColor struct {
 }
 
 // ToObject converts ChannelAdminLogEventActionChangeProfilePeerColor to the dynamic TL form the codec serializes.
-func (t *ChannelAdminLogEventActionChangeProfilePeerColor) ToObject() *gogram.Object {
+func (t *ChannelAdminLogEventActionChangeProfilePeerColor) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("channelAdminLogEventActionChangeProfilePeerColor")
+	o := tl.TL("channelAdminLogEventActionChangeProfilePeerColor")
 	if x := toObject(t.PrevValue); x != nil {
 		o.Fields["prev_value"] = x
 	}
@@ -2995,7 +2995,7 @@ func (t *ChannelAdminLogEventActionChangeProfilePeerColor) ToObject() *gogram.Ob
 
 func (t *ChannelAdminLogEventActionChangeProfilePeerColor) isChannelAdminLogEventAction() {}
 
-func ChannelAdminLogEventActionChangeProfilePeerColorFromObject(o *gogram.Object) *ChannelAdminLogEventActionChangeProfilePeerColor {
+func ChannelAdminLogEventActionChangeProfilePeerColorFromObject(o *tl.Object) *ChannelAdminLogEventActionChangeProfilePeerColor {
 	if o == nil {
 		return nil
 	}
@@ -3020,11 +3020,11 @@ type ChannelAdminLogEventActionChangeWallpaper struct {
 }
 
 // ToObject converts ChannelAdminLogEventActionChangeWallpaper to the dynamic TL form the codec serializes.
-func (t *ChannelAdminLogEventActionChangeWallpaper) ToObject() *gogram.Object {
+func (t *ChannelAdminLogEventActionChangeWallpaper) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("channelAdminLogEventActionChangeWallpaper")
+	o := tl.TL("channelAdminLogEventActionChangeWallpaper")
 	if x := toObject(t.PrevValue); x != nil {
 		o.Fields["prev_value"] = x
 	}
@@ -3036,7 +3036,7 @@ func (t *ChannelAdminLogEventActionChangeWallpaper) ToObject() *gogram.Object {
 
 func (t *ChannelAdminLogEventActionChangeWallpaper) isChannelAdminLogEventAction() {}
 
-func ChannelAdminLogEventActionChangeWallpaperFromObject(o *gogram.Object) *ChannelAdminLogEventActionChangeWallpaper {
+func ChannelAdminLogEventActionChangeWallpaperFromObject(o *tl.Object) *ChannelAdminLogEventActionChangeWallpaper {
 	if o == nil {
 		return nil
 	}
@@ -3061,11 +3061,11 @@ type ChannelAdminLogEventActionChangeEmojiStatus struct {
 }
 
 // ToObject converts ChannelAdminLogEventActionChangeEmojiStatus to the dynamic TL form the codec serializes.
-func (t *ChannelAdminLogEventActionChangeEmojiStatus) ToObject() *gogram.Object {
+func (t *ChannelAdminLogEventActionChangeEmojiStatus) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("channelAdminLogEventActionChangeEmojiStatus")
+	o := tl.TL("channelAdminLogEventActionChangeEmojiStatus")
 	if x := toObject(t.PrevValue); x != nil {
 		o.Fields["prev_value"] = x
 	}
@@ -3077,7 +3077,7 @@ func (t *ChannelAdminLogEventActionChangeEmojiStatus) ToObject() *gogram.Object 
 
 func (t *ChannelAdminLogEventActionChangeEmojiStatus) isChannelAdminLogEventAction() {}
 
-func ChannelAdminLogEventActionChangeEmojiStatusFromObject(o *gogram.Object) *ChannelAdminLogEventActionChangeEmojiStatus {
+func ChannelAdminLogEventActionChangeEmojiStatusFromObject(o *tl.Object) *ChannelAdminLogEventActionChangeEmojiStatus {
 	if o == nil {
 		return nil
 	}
@@ -3100,17 +3100,17 @@ type InputStickerSetEmojiChannelDefaultStatuses struct {
 }
 
 // ToObject converts InputStickerSetEmojiChannelDefaultStatuses to the dynamic TL form the codec serializes.
-func (t *InputStickerSetEmojiChannelDefaultStatuses) ToObject() *gogram.Object {
+func (t *InputStickerSetEmojiChannelDefaultStatuses) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputStickerSetEmojiChannelDefaultStatuses")
+	o := tl.TL("inputStickerSetEmojiChannelDefaultStatuses")
 	return o
 }
 
 func (t *InputStickerSetEmojiChannelDefaultStatuses) isInputStickerSet() {}
 
-func InputStickerSetEmojiChannelDefaultStatusesFromObject(o *gogram.Object) *InputStickerSetEmojiChannelDefaultStatuses {
+func InputStickerSetEmojiChannelDefaultStatusesFromObject(o *tl.Object) *InputStickerSetEmojiChannelDefaultStatuses {
 	if o == nil {
 		return nil
 	}
@@ -3126,11 +3126,11 @@ type MediaAreaChannelPost struct {
 }
 
 // ToObject converts MediaAreaChannelPost to the dynamic TL form the codec serializes.
-func (t *MediaAreaChannelPost) ToObject() *gogram.Object {
+func (t *MediaAreaChannelPost) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("mediaAreaChannelPost")
+	o := tl.TL("mediaAreaChannelPost")
 	if x := toObject(t.Coordinates); x != nil {
 		o.Fields["coordinates"] = x
 	}
@@ -3141,7 +3141,7 @@ func (t *MediaAreaChannelPost) ToObject() *gogram.Object {
 
 func (t *MediaAreaChannelPost) isMediaArea() {}
 
-func MediaAreaChannelPostFromObject(o *gogram.Object) *MediaAreaChannelPost {
+func MediaAreaChannelPostFromObject(o *tl.Object) *MediaAreaChannelPost {
 	if o == nil {
 		return nil
 	}
@@ -3172,11 +3172,11 @@ type InputMediaAreaChannelPost struct {
 }
 
 // ToObject converts InputMediaAreaChannelPost to the dynamic TL form the codec serializes.
-func (t *InputMediaAreaChannelPost) ToObject() *gogram.Object {
+func (t *InputMediaAreaChannelPost) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputMediaAreaChannelPost")
+	o := tl.TL("inputMediaAreaChannelPost")
 	if x := toObject(t.Coordinates); x != nil {
 		o.Fields["coordinates"] = x
 	}
@@ -3189,7 +3189,7 @@ func (t *InputMediaAreaChannelPost) ToObject() *gogram.Object {
 
 func (t *InputMediaAreaChannelPost) isMediaArea() {}
 
-func InputMediaAreaChannelPostFromObject(o *gogram.Object) *InputMediaAreaChannelPost {
+func InputMediaAreaChannelPostFromObject(o *tl.Object) *InputMediaAreaChannelPost {
 	if o == nil {
 		return nil
 	}
@@ -3224,11 +3224,11 @@ type UpdateBotMessageReaction struct {
 }
 
 // ToObject converts UpdateBotMessageReaction to the dynamic TL form the codec serializes.
-func (t *UpdateBotMessageReaction) ToObject() *gogram.Object {
+func (t *UpdateBotMessageReaction) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateBotMessageReaction")
+	o := tl.TL("updateBotMessageReaction")
 	if x := toObject(t.Peer); x != nil {
 		o.Fields["peer"] = x
 	}
@@ -3249,7 +3249,7 @@ func (t *UpdateBotMessageReaction) ToObject() *gogram.Object {
 
 func (t *UpdateBotMessageReaction) isUpdate() {}
 
-func UpdateBotMessageReactionFromObject(o *gogram.Object) *UpdateBotMessageReaction {
+func UpdateBotMessageReactionFromObject(o *tl.Object) *UpdateBotMessageReaction {
 	if o == nil {
 		return nil
 	}
@@ -3302,11 +3302,11 @@ type UpdateBotMessageReactions struct {
 }
 
 // ToObject converts UpdateBotMessageReactions to the dynamic TL form the codec serializes.
-func (t *UpdateBotMessageReactions) ToObject() *gogram.Object {
+func (t *UpdateBotMessageReactions) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateBotMessageReactions")
+	o := tl.TL("updateBotMessageReactions")
 	if x := toObject(t.Peer); x != nil {
 		o.Fields["peer"] = x
 	}
@@ -3321,7 +3321,7 @@ func (t *UpdateBotMessageReactions) ToObject() *gogram.Object {
 
 func (t *UpdateBotMessageReactions) isUpdate() {}
 
-func UpdateBotMessageReactionsFromObject(o *gogram.Object) *UpdateBotMessageReactions {
+func UpdateBotMessageReactionsFromObject(o *tl.Object) *UpdateBotMessageReactions {
 	if o == nil {
 		return nil
 	}
@@ -3362,11 +3362,11 @@ type SavedDialog struct {
 }
 
 // ToObject converts SavedDialog to the dynamic TL form the codec serializes.
-func (t *SavedDialog) ToObject() *gogram.Object {
+func (t *SavedDialog) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("savedDialog")
+	o := tl.TL("savedDialog")
 	if t.Pinned {
 		o.Fields["pinned"] = true
 	}
@@ -3379,7 +3379,7 @@ func (t *SavedDialog) ToObject() *gogram.Object {
 
 func (t *SavedDialog) isSavedDialog() {}
 
-func SavedDialogFromObject(o *gogram.Object) *SavedDialog {
+func SavedDialogFromObject(o *tl.Object) *SavedDialog {
 	if o == nil {
 		return nil
 	}
@@ -3409,11 +3409,11 @@ type UpdateSavedDialogPinned struct {
 }
 
 // ToObject converts UpdateSavedDialogPinned to the dynamic TL form the codec serializes.
-func (t *UpdateSavedDialogPinned) ToObject() *gogram.Object {
+func (t *UpdateSavedDialogPinned) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateSavedDialogPinned")
+	o := tl.TL("updateSavedDialogPinned")
 	if t.Pinned {
 		o.Fields["pinned"] = true
 	}
@@ -3425,7 +3425,7 @@ func (t *UpdateSavedDialogPinned) ToObject() *gogram.Object {
 
 func (t *UpdateSavedDialogPinned) isUpdate() {}
 
-func UpdateSavedDialogPinnedFromObject(o *gogram.Object) *UpdateSavedDialogPinned {
+func UpdateSavedDialogPinnedFromObject(o *tl.Object) *UpdateSavedDialogPinned {
 	if o == nil {
 		return nil
 	}
@@ -3449,11 +3449,11 @@ type UpdatePinnedSavedDialogs struct {
 }
 
 // ToObject converts UpdatePinnedSavedDialogs to the dynamic TL form the codec serializes.
-func (t *UpdatePinnedSavedDialogs) ToObject() *gogram.Object {
+func (t *UpdatePinnedSavedDialogs) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updatePinnedSavedDialogs")
+	o := tl.TL("updatePinnedSavedDialogs")
 	if t.Order != nil {
 		o.Fields["order"] = toObjects(t.Order)
 	}
@@ -3462,7 +3462,7 @@ func (t *UpdatePinnedSavedDialogs) ToObject() *gogram.Object {
 
 func (t *UpdatePinnedSavedDialogs) isUpdate() {}
 
-func UpdatePinnedSavedDialogsFromObject(o *gogram.Object) *UpdatePinnedSavedDialogs {
+func UpdatePinnedSavedDialogsFromObject(o *tl.Object) *UpdatePinnedSavedDialogs {
 	if o == nil {
 		return nil
 	}
@@ -3484,11 +3484,11 @@ type MessagesSavedDialogs struct {
 }
 
 // ToObject converts MessagesSavedDialogs to the dynamic TL form the codec serializes.
-func (t *MessagesSavedDialogs) ToObject() *gogram.Object {
+func (t *MessagesSavedDialogs) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messages.savedDialogs")
+	o := tl.TL("messages.savedDialogs")
 	if t.Dialogs != nil {
 		o.Fields["dialogs"] = toObjects(t.Dialogs)
 	}
@@ -3506,7 +3506,7 @@ func (t *MessagesSavedDialogs) ToObject() *gogram.Object {
 
 func (t *MessagesSavedDialogs) isMessagesSavedDialogs() {}
 
-func MessagesSavedDialogsFromObject(o *gogram.Object) *MessagesSavedDialogs {
+func MessagesSavedDialogsFromObject(o *tl.Object) *MessagesSavedDialogs {
 	if o == nil {
 		return nil
 	}
@@ -3544,11 +3544,11 @@ type MessagesSavedDialogsSlice struct {
 }
 
 // ToObject converts MessagesSavedDialogsSlice to the dynamic TL form the codec serializes.
-func (t *MessagesSavedDialogsSlice) ToObject() *gogram.Object {
+func (t *MessagesSavedDialogsSlice) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messages.savedDialogsSlice")
+	o := tl.TL("messages.savedDialogsSlice")
 	o.Fields["count"] = t.Count
 	if t.Dialogs != nil {
 		o.Fields["dialogs"] = toObjects(t.Dialogs)
@@ -3567,7 +3567,7 @@ func (t *MessagesSavedDialogsSlice) ToObject() *gogram.Object {
 
 func (t *MessagesSavedDialogsSlice) isMessagesSavedDialogs() {}
 
-func MessagesSavedDialogsSliceFromObject(o *gogram.Object) *MessagesSavedDialogsSlice {
+func MessagesSavedDialogsSliceFromObject(o *tl.Object) *MessagesSavedDialogsSlice {
 	if o == nil {
 		return nil
 	}
@@ -3606,18 +3606,18 @@ type MessagesSavedDialogsNotModified struct {
 }
 
 // ToObject converts MessagesSavedDialogsNotModified to the dynamic TL form the codec serializes.
-func (t *MessagesSavedDialogsNotModified) ToObject() *gogram.Object {
+func (t *MessagesSavedDialogsNotModified) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messages.savedDialogsNotModified")
+	o := tl.TL("messages.savedDialogsNotModified")
 	o.Fields["count"] = t.Count
 	return o
 }
 
 func (t *MessagesSavedDialogsNotModified) isMessagesSavedDialogs() {}
 
-func MessagesSavedDialogsNotModifiedFromObject(o *gogram.Object) *MessagesSavedDialogsNotModified {
+func MessagesSavedDialogsNotModifiedFromObject(o *tl.Object) *MessagesSavedDialogsNotModified {
 	if o == nil {
 		return nil
 	}
@@ -3638,11 +3638,11 @@ type SavedReactionTag struct {
 }
 
 // ToObject converts SavedReactionTag to the dynamic TL form the codec serializes.
-func (t *SavedReactionTag) ToObject() *gogram.Object {
+func (t *SavedReactionTag) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("savedReactionTag")
+	o := tl.TL("savedReactionTag")
 	if x := toObject(t.Reaction); x != nil {
 		o.Fields["reaction"] = x
 	}
@@ -3655,7 +3655,7 @@ func (t *SavedReactionTag) ToObject() *gogram.Object {
 
 func (t *SavedReactionTag) isSavedReactionTag() {}
 
-func SavedReactionTagFromObject(o *gogram.Object) *SavedReactionTag {
+func SavedReactionTagFromObject(o *tl.Object) *SavedReactionTag {
 	if o == nil {
 		return nil
 	}
@@ -3683,17 +3683,17 @@ type MessagesSavedReactionTagsNotModified struct {
 }
 
 // ToObject converts MessagesSavedReactionTagsNotModified to the dynamic TL form the codec serializes.
-func (t *MessagesSavedReactionTagsNotModified) ToObject() *gogram.Object {
+func (t *MessagesSavedReactionTagsNotModified) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messages.savedReactionTagsNotModified")
+	o := tl.TL("messages.savedReactionTagsNotModified")
 	return o
 }
 
 func (t *MessagesSavedReactionTagsNotModified) isMessagesSavedReactionTags() {}
 
-func MessagesSavedReactionTagsNotModifiedFromObject(o *gogram.Object) *MessagesSavedReactionTagsNotModified {
+func MessagesSavedReactionTagsNotModifiedFromObject(o *tl.Object) *MessagesSavedReactionTagsNotModified {
 	if o == nil {
 		return nil
 	}
@@ -3708,11 +3708,11 @@ type MessagesSavedReactionTags struct {
 }
 
 // ToObject converts MessagesSavedReactionTags to the dynamic TL form the codec serializes.
-func (t *MessagesSavedReactionTags) ToObject() *gogram.Object {
+func (t *MessagesSavedReactionTags) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messages.savedReactionTags")
+	o := tl.TL("messages.savedReactionTags")
 	if t.Tags != nil {
 		o.Fields["tags"] = toObjects(t.Tags)
 	}
@@ -3722,7 +3722,7 @@ func (t *MessagesSavedReactionTags) ToObject() *gogram.Object {
 
 func (t *MessagesSavedReactionTags) isMessagesSavedReactionTags() {}
 
-func MessagesSavedReactionTagsFromObject(o *gogram.Object) *MessagesSavedReactionTags {
+func MessagesSavedReactionTagsFromObject(o *tl.Object) *MessagesSavedReactionTags {
 	if o == nil {
 		return nil
 	}
@@ -3745,17 +3745,17 @@ type UpdateSavedReactionTags struct {
 }
 
 // ToObject converts UpdateSavedReactionTags to the dynamic TL form the codec serializes.
-func (t *UpdateSavedReactionTags) ToObject() *gogram.Object {
+func (t *UpdateSavedReactionTags) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateSavedReactionTags")
+	o := tl.TL("updateSavedReactionTags")
 	return o
 }
 
 func (t *UpdateSavedReactionTags) isUpdate() {}
 
-func UpdateSavedReactionTagsFromObject(o *gogram.Object) *UpdateSavedReactionTags {
+func UpdateSavedReactionTagsFromObject(o *tl.Object) *UpdateSavedReactionTags {
 	if o == nil {
 		return nil
 	}
@@ -3769,18 +3769,18 @@ type OutboxReadDate struct {
 }
 
 // ToObject converts OutboxReadDate to the dynamic TL form the codec serializes.
-func (t *OutboxReadDate) ToObject() *gogram.Object {
+func (t *OutboxReadDate) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("outboxReadDate")
+	o := tl.TL("outboxReadDate")
 	o.Fields["date"] = t.Date
 	return o
 }
 
 func (t *OutboxReadDate) isOutboxReadDate() {}
 
-func OutboxReadDateFromObject(o *gogram.Object) *OutboxReadDate {
+func OutboxReadDateFromObject(o *tl.Object) *OutboxReadDate {
 	if o == nil {
 		return nil
 	}
@@ -3799,18 +3799,18 @@ type MessageActionBoostApply struct {
 }
 
 // ToObject converts MessageActionBoostApply to the dynamic TL form the codec serializes.
-func (t *MessageActionBoostApply) ToObject() *gogram.Object {
+func (t *MessageActionBoostApply) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messageActionBoostApply")
+	o := tl.TL("messageActionBoostApply")
 	o.Fields["boosts"] = t.Boosts
 	return o
 }
 
 func (t *MessageActionBoostApply) isMessageAction() {}
 
-func MessageActionBoostApplyFromObject(o *gogram.Object) *MessageActionBoostApply {
+func MessageActionBoostApplyFromObject(o *tl.Object) *MessageActionBoostApply {
 	if o == nil {
 		return nil
 	}
@@ -3830,11 +3830,11 @@ type ChannelAdminLogEventActionChangeEmojiStickerSet struct {
 }
 
 // ToObject converts ChannelAdminLogEventActionChangeEmojiStickerSet to the dynamic TL form the codec serializes.
-func (t *ChannelAdminLogEventActionChangeEmojiStickerSet) ToObject() *gogram.Object {
+func (t *ChannelAdminLogEventActionChangeEmojiStickerSet) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("channelAdminLogEventActionChangeEmojiStickerSet")
+	o := tl.TL("channelAdminLogEventActionChangeEmojiStickerSet")
 	if x := toObject(t.PrevStickerset); x != nil {
 		o.Fields["prev_stickerset"] = x
 	}
@@ -3846,7 +3846,7 @@ func (t *ChannelAdminLogEventActionChangeEmojiStickerSet) ToObject() *gogram.Obj
 
 func (t *ChannelAdminLogEventActionChangeEmojiStickerSet) isChannelAdminLogEventAction() {}
 
-func ChannelAdminLogEventActionChangeEmojiStickerSetFromObject(o *gogram.Object) *ChannelAdminLogEventActionChangeEmojiStickerSet {
+func ChannelAdminLogEventActionChangeEmojiStickerSetFromObject(o *tl.Object) *ChannelAdminLogEventActionChangeEmojiStickerSet {
 	if o == nil {
 		return nil
 	}
@@ -3871,11 +3871,11 @@ type SmsjobsEligibleToJoin struct {
 }
 
 // ToObject converts SmsjobsEligibleToJoin to the dynamic TL form the codec serializes.
-func (t *SmsjobsEligibleToJoin) ToObject() *gogram.Object {
+func (t *SmsjobsEligibleToJoin) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("smsjobs.eligibleToJoin")
+	o := tl.TL("smsjobs.eligibleToJoin")
 	o.Fields["terms_url"] = t.TermsURL
 	o.Fields["monthly_sent_sms"] = t.MonthlySentSms
 	return o
@@ -3883,7 +3883,7 @@ func (t *SmsjobsEligibleToJoin) ToObject() *gogram.Object {
 
 func (t *SmsjobsEligibleToJoin) isSmsjobsEligibilityToJoin() {}
 
-func SmsjobsEligibleToJoinFromObject(o *gogram.Object) *SmsjobsEligibleToJoin {
+func SmsjobsEligibleToJoinFromObject(o *tl.Object) *SmsjobsEligibleToJoin {
 	if o == nil {
 		return nil
 	}
@@ -3914,11 +3914,11 @@ type SmsjobsStatus struct {
 }
 
 // ToObject converts SmsjobsStatus to the dynamic TL form the codec serializes.
-func (t *SmsjobsStatus) ToObject() *gogram.Object {
+func (t *SmsjobsStatus) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("smsjobs.status")
+	o := tl.TL("smsjobs.status")
 	if t.AllowInternational {
 		o.Fields["allow_international"] = true
 	}
@@ -3936,7 +3936,7 @@ func (t *SmsjobsStatus) ToObject() *gogram.Object {
 
 func (t *SmsjobsStatus) isSmsjobsStatus() {}
 
-func SmsjobsStatusFromObject(o *gogram.Object) *SmsjobsStatus {
+func SmsjobsStatusFromObject(o *tl.Object) *SmsjobsStatus {
 	if o == nil {
 		return nil
 	}
@@ -3990,18 +3990,18 @@ type UpdateSmsJob struct {
 }
 
 // ToObject converts UpdateSmsJob to the dynamic TL form the codec serializes.
-func (t *UpdateSmsJob) ToObject() *gogram.Object {
+func (t *UpdateSmsJob) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateSmsJob")
+	o := tl.TL("updateSmsJob")
 	o.Fields["job_id"] = t.JobID
 	return o
 }
 
 func (t *UpdateSmsJob) isUpdate() {}
 
-func UpdateSmsJobFromObject(o *gogram.Object) *UpdateSmsJob {
+func UpdateSmsJobFromObject(o *tl.Object) *UpdateSmsJob {
 	if o == nil {
 		return nil
 	}
@@ -4022,11 +4022,11 @@ type SmsJob struct {
 }
 
 // ToObject converts SmsJob to the dynamic TL form the codec serializes.
-func (t *SmsJob) ToObject() *gogram.Object {
+func (t *SmsJob) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("smsJob")
+	o := tl.TL("smsJob")
 	o.Fields["job_id"] = t.JobID
 	o.Fields["phone_number"] = t.PhoneNumber
 	o.Fields["text"] = t.Text
@@ -4035,7 +4035,7 @@ func (t *SmsJob) ToObject() *gogram.Object {
 
 func (t *SmsJob) isSmsJob() {}
 
-func SmsJobFromObject(o *gogram.Object) *SmsJob {
+func SmsJobFromObject(o *tl.Object) *SmsJob {
 	if o == nil {
 		return nil
 	}
@@ -4065,11 +4065,11 @@ type BusinessWeeklyOpen struct {
 }
 
 // ToObject converts BusinessWeeklyOpen to the dynamic TL form the codec serializes.
-func (t *BusinessWeeklyOpen) ToObject() *gogram.Object {
+func (t *BusinessWeeklyOpen) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("businessWeeklyOpen")
+	o := tl.TL("businessWeeklyOpen")
 	o.Fields["start_minute"] = t.StartMinute
 	o.Fields["end_minute"] = t.EndMinute
 	return o
@@ -4077,7 +4077,7 @@ func (t *BusinessWeeklyOpen) ToObject() *gogram.Object {
 
 func (t *BusinessWeeklyOpen) isBusinessWeeklyOpen() {}
 
-func BusinessWeeklyOpenFromObject(o *gogram.Object) *BusinessWeeklyOpen {
+func BusinessWeeklyOpenFromObject(o *tl.Object) *BusinessWeeklyOpen {
 	if o == nil {
 		return nil
 	}
@@ -4103,11 +4103,11 @@ type BusinessWorkHours struct {
 }
 
 // ToObject converts BusinessWorkHours to the dynamic TL form the codec serializes.
-func (t *BusinessWorkHours) ToObject() *gogram.Object {
+func (t *BusinessWorkHours) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("businessWorkHours")
+	o := tl.TL("businessWorkHours")
 	if t.OpenNow {
 		o.Fields["open_now"] = true
 	}
@@ -4120,7 +4120,7 @@ func (t *BusinessWorkHours) ToObject() *gogram.Object {
 
 func (t *BusinessWorkHours) isBusinessWorkHours() {}
 
-func BusinessWorkHoursFromObject(o *gogram.Object) *BusinessWorkHours {
+func BusinessWorkHoursFromObject(o *tl.Object) *BusinessWorkHours {
 	if o == nil {
 		return nil
 	}
@@ -4150,11 +4150,11 @@ type BusinessLocation struct {
 }
 
 // ToObject converts BusinessLocation to the dynamic TL form the codec serializes.
-func (t *BusinessLocation) ToObject() *gogram.Object {
+func (t *BusinessLocation) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("businessLocation")
+	o := tl.TL("businessLocation")
 	if x := toObject(t.GeoPoint); x != nil {
 		o.Fields["geo_point"] = x
 	}
@@ -4164,7 +4164,7 @@ func (t *BusinessLocation) ToObject() *gogram.Object {
 
 func (t *BusinessLocation) isBusinessLocation() {}
 
-func BusinessLocationFromObject(o *gogram.Object) *BusinessLocation {
+func BusinessLocationFromObject(o *tl.Object) *BusinessLocation {
 	if o == nil {
 		return nil
 	}
@@ -4193,11 +4193,11 @@ type InputBusinessRecipients struct {
 }
 
 // ToObject converts InputBusinessRecipients to the dynamic TL form the codec serializes.
-func (t *InputBusinessRecipients) ToObject() *gogram.Object {
+func (t *InputBusinessRecipients) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputBusinessRecipients")
+	o := tl.TL("inputBusinessRecipients")
 	if t.ExistingChats {
 		o.Fields["existing_chats"] = true
 	}
@@ -4221,7 +4221,7 @@ func (t *InputBusinessRecipients) ToObject() *gogram.Object {
 
 func (t *InputBusinessRecipients) isInputBusinessRecipients() {}
 
-func InputBusinessRecipientsFromObject(o *gogram.Object) *InputBusinessRecipients {
+func InputBusinessRecipientsFromObject(o *tl.Object) *InputBusinessRecipients {
 	if o == nil {
 		return nil
 	}
@@ -4270,11 +4270,11 @@ type BusinessRecipients struct {
 }
 
 // ToObject converts BusinessRecipients to the dynamic TL form the codec serializes.
-func (t *BusinessRecipients) ToObject() *gogram.Object {
+func (t *BusinessRecipients) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("businessRecipients")
+	o := tl.TL("businessRecipients")
 	if t.ExistingChats {
 		o.Fields["existing_chats"] = true
 	}
@@ -4298,7 +4298,7 @@ func (t *BusinessRecipients) ToObject() *gogram.Object {
 
 func (t *BusinessRecipients) isBusinessRecipients() {}
 
-func BusinessRecipientsFromObject(o *gogram.Object) *BusinessRecipients {
+func BusinessRecipientsFromObject(o *tl.Object) *BusinessRecipients {
 	if o == nil {
 		return nil
 	}
@@ -4341,17 +4341,17 @@ type BusinessAwayMessageScheduleAlways struct {
 }
 
 // ToObject converts BusinessAwayMessageScheduleAlways to the dynamic TL form the codec serializes.
-func (t *BusinessAwayMessageScheduleAlways) ToObject() *gogram.Object {
+func (t *BusinessAwayMessageScheduleAlways) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("businessAwayMessageScheduleAlways")
+	o := tl.TL("businessAwayMessageScheduleAlways")
 	return o
 }
 
 func (t *BusinessAwayMessageScheduleAlways) isBusinessAwayMessageSchedule() {}
 
-func BusinessAwayMessageScheduleAlwaysFromObject(o *gogram.Object) *BusinessAwayMessageScheduleAlways {
+func BusinessAwayMessageScheduleAlwaysFromObject(o *tl.Object) *BusinessAwayMessageScheduleAlways {
 	if o == nil {
 		return nil
 	}
@@ -4364,17 +4364,17 @@ type BusinessAwayMessageScheduleOutsideWorkHours struct {
 }
 
 // ToObject converts BusinessAwayMessageScheduleOutsideWorkHours to the dynamic TL form the codec serializes.
-func (t *BusinessAwayMessageScheduleOutsideWorkHours) ToObject() *gogram.Object {
+func (t *BusinessAwayMessageScheduleOutsideWorkHours) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("businessAwayMessageScheduleOutsideWorkHours")
+	o := tl.TL("businessAwayMessageScheduleOutsideWorkHours")
 	return o
 }
 
 func (t *BusinessAwayMessageScheduleOutsideWorkHours) isBusinessAwayMessageSchedule() {}
 
-func BusinessAwayMessageScheduleOutsideWorkHoursFromObject(o *gogram.Object) *BusinessAwayMessageScheduleOutsideWorkHours {
+func BusinessAwayMessageScheduleOutsideWorkHoursFromObject(o *tl.Object) *BusinessAwayMessageScheduleOutsideWorkHours {
 	if o == nil {
 		return nil
 	}
@@ -4389,11 +4389,11 @@ type BusinessAwayMessageScheduleCustom struct {
 }
 
 // ToObject converts BusinessAwayMessageScheduleCustom to the dynamic TL form the codec serializes.
-func (t *BusinessAwayMessageScheduleCustom) ToObject() *gogram.Object {
+func (t *BusinessAwayMessageScheduleCustom) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("businessAwayMessageScheduleCustom")
+	o := tl.TL("businessAwayMessageScheduleCustom")
 	o.Fields["start_date"] = t.StartDate
 	o.Fields["end_date"] = t.EndDate
 	return o
@@ -4401,7 +4401,7 @@ func (t *BusinessAwayMessageScheduleCustom) ToObject() *gogram.Object {
 
 func (t *BusinessAwayMessageScheduleCustom) isBusinessAwayMessageSchedule() {}
 
-func BusinessAwayMessageScheduleCustomFromObject(o *gogram.Object) *BusinessAwayMessageScheduleCustom {
+func BusinessAwayMessageScheduleCustomFromObject(o *tl.Object) *BusinessAwayMessageScheduleCustom {
 	if o == nil {
 		return nil
 	}
@@ -4427,11 +4427,11 @@ type InputBusinessGreetingMessage struct {
 }
 
 // ToObject converts InputBusinessGreetingMessage to the dynamic TL form the codec serializes.
-func (t *InputBusinessGreetingMessage) ToObject() *gogram.Object {
+func (t *InputBusinessGreetingMessage) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputBusinessGreetingMessage")
+	o := tl.TL("inputBusinessGreetingMessage")
 	o.Fields["shortcut_id"] = t.ShortcutID
 	if x := toObject(t.Recipients); x != nil {
 		o.Fields["recipients"] = x
@@ -4442,7 +4442,7 @@ func (t *InputBusinessGreetingMessage) ToObject() *gogram.Object {
 
 func (t *InputBusinessGreetingMessage) isInputBusinessGreetingMessage() {}
 
-func InputBusinessGreetingMessageFromObject(o *gogram.Object) *InputBusinessGreetingMessage {
+func InputBusinessGreetingMessageFromObject(o *tl.Object) *InputBusinessGreetingMessage {
 	if o == nil {
 		return nil
 	}
@@ -4473,11 +4473,11 @@ type BusinessGreetingMessage struct {
 }
 
 // ToObject converts BusinessGreetingMessage to the dynamic TL form the codec serializes.
-func (t *BusinessGreetingMessage) ToObject() *gogram.Object {
+func (t *BusinessGreetingMessage) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("businessGreetingMessage")
+	o := tl.TL("businessGreetingMessage")
 	o.Fields["shortcut_id"] = t.ShortcutID
 	if x := toObject(t.Recipients); x != nil {
 		o.Fields["recipients"] = x
@@ -4488,7 +4488,7 @@ func (t *BusinessGreetingMessage) ToObject() *gogram.Object {
 
 func (t *BusinessGreetingMessage) isBusinessGreetingMessage() {}
 
-func BusinessGreetingMessageFromObject(o *gogram.Object) *BusinessGreetingMessage {
+func BusinessGreetingMessageFromObject(o *tl.Object) *BusinessGreetingMessage {
 	if o == nil {
 		return nil
 	}
@@ -4520,11 +4520,11 @@ type InputBusinessAwayMessage struct {
 }
 
 // ToObject converts InputBusinessAwayMessage to the dynamic TL form the codec serializes.
-func (t *InputBusinessAwayMessage) ToObject() *gogram.Object {
+func (t *InputBusinessAwayMessage) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputBusinessAwayMessage")
+	o := tl.TL("inputBusinessAwayMessage")
 	if t.OfflineOnly {
 		o.Fields["offline_only"] = true
 	}
@@ -4540,7 +4540,7 @@ func (t *InputBusinessAwayMessage) ToObject() *gogram.Object {
 
 func (t *InputBusinessAwayMessage) isInputBusinessAwayMessage() {}
 
-func InputBusinessAwayMessageFromObject(o *gogram.Object) *InputBusinessAwayMessage {
+func InputBusinessAwayMessageFromObject(o *tl.Object) *InputBusinessAwayMessage {
 	if o == nil {
 		return nil
 	}
@@ -4577,11 +4577,11 @@ type BusinessAwayMessage struct {
 }
 
 // ToObject converts BusinessAwayMessage to the dynamic TL form the codec serializes.
-func (t *BusinessAwayMessage) ToObject() *gogram.Object {
+func (t *BusinessAwayMessage) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("businessAwayMessage")
+	o := tl.TL("businessAwayMessage")
 	if t.OfflineOnly {
 		o.Fields["offline_only"] = true
 	}
@@ -4597,7 +4597,7 @@ func (t *BusinessAwayMessage) ToObject() *gogram.Object {
 
 func (t *BusinessAwayMessage) isBusinessAwayMessage() {}
 
-func BusinessAwayMessageFromObject(o *gogram.Object) *BusinessAwayMessage {
+func BusinessAwayMessageFromObject(o *tl.Object) *BusinessAwayMessage {
 	if o == nil {
 		return nil
 	}
@@ -4633,11 +4633,11 @@ type Timezone struct {
 }
 
 // ToObject converts Timezone to the dynamic TL form the codec serializes.
-func (t *Timezone) ToObject() *gogram.Object {
+func (t *Timezone) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("timezone")
+	o := tl.TL("timezone")
 	o.Fields["id"] = t.ID
 	o.Fields["name"] = t.Name
 	o.Fields["utc_offset"] = t.UtcOffset
@@ -4646,7 +4646,7 @@ func (t *Timezone) ToObject() *gogram.Object {
 
 func (t *Timezone) isTimezone() {}
 
-func TimezoneFromObject(o *gogram.Object) *Timezone {
+func TimezoneFromObject(o *tl.Object) *Timezone {
 	if o == nil {
 		return nil
 	}
@@ -4674,17 +4674,17 @@ type HelpTimezonesListNotModified struct {
 }
 
 // ToObject converts HelpTimezonesListNotModified to the dynamic TL form the codec serializes.
-func (t *HelpTimezonesListNotModified) ToObject() *gogram.Object {
+func (t *HelpTimezonesListNotModified) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("help.timezonesListNotModified")
+	o := tl.TL("help.timezonesListNotModified")
 	return o
 }
 
 func (t *HelpTimezonesListNotModified) isHelpTimezonesList() {}
 
-func HelpTimezonesListNotModifiedFromObject(o *gogram.Object) *HelpTimezonesListNotModified {
+func HelpTimezonesListNotModifiedFromObject(o *tl.Object) *HelpTimezonesListNotModified {
 	if o == nil {
 		return nil
 	}
@@ -4699,11 +4699,11 @@ type HelpTimezonesList struct {
 }
 
 // ToObject converts HelpTimezonesList to the dynamic TL form the codec serializes.
-func (t *HelpTimezonesList) ToObject() *gogram.Object {
+func (t *HelpTimezonesList) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("help.timezonesList")
+	o := tl.TL("help.timezonesList")
 	if t.Timezones != nil {
 		o.Fields["timezones"] = toObjects(t.Timezones)
 	}
@@ -4713,7 +4713,7 @@ func (t *HelpTimezonesList) ToObject() *gogram.Object {
 
 func (t *HelpTimezonesList) isHelpTimezonesList() {}
 
-func HelpTimezonesListFromObject(o *gogram.Object) *HelpTimezonesList {
+func HelpTimezonesListFromObject(o *tl.Object) *HelpTimezonesList {
 	if o == nil {
 		return nil
 	}
@@ -4740,11 +4740,11 @@ type QuickReply struct {
 }
 
 // ToObject converts QuickReply to the dynamic TL form the codec serializes.
-func (t *QuickReply) ToObject() *gogram.Object {
+func (t *QuickReply) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("quickReply")
+	o := tl.TL("quickReply")
 	o.Fields["shortcut_id"] = t.ShortcutID
 	o.Fields["shortcut"] = t.Shortcut
 	o.Fields["top_message"] = t.TopMessage
@@ -4754,7 +4754,7 @@ func (t *QuickReply) ToObject() *gogram.Object {
 
 func (t *QuickReply) isQuickReply() {}
 
-func QuickReplyFromObject(o *gogram.Object) *QuickReply {
+func QuickReplyFromObject(o *tl.Object) *QuickReply {
 	if o == nil {
 		return nil
 	}
@@ -4788,18 +4788,18 @@ type InputQuickReplyShortcut struct {
 }
 
 // ToObject converts InputQuickReplyShortcut to the dynamic TL form the codec serializes.
-func (t *InputQuickReplyShortcut) ToObject() *gogram.Object {
+func (t *InputQuickReplyShortcut) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputQuickReplyShortcut")
+	o := tl.TL("inputQuickReplyShortcut")
 	o.Fields["shortcut"] = t.Shortcut
 	return o
 }
 
 func (t *InputQuickReplyShortcut) isInputQuickReplyShortcut() {}
 
-func InputQuickReplyShortcutFromObject(o *gogram.Object) *InputQuickReplyShortcut {
+func InputQuickReplyShortcutFromObject(o *tl.Object) *InputQuickReplyShortcut {
 	if o == nil {
 		return nil
 	}
@@ -4818,18 +4818,18 @@ type InputQuickReplyShortcutId struct {
 }
 
 // ToObject converts InputQuickReplyShortcutId to the dynamic TL form the codec serializes.
-func (t *InputQuickReplyShortcutId) ToObject() *gogram.Object {
+func (t *InputQuickReplyShortcutId) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputQuickReplyShortcutId")
+	o := tl.TL("inputQuickReplyShortcutId")
 	o.Fields["shortcut_id"] = t.ShortcutID
 	return o
 }
 
 func (t *InputQuickReplyShortcutId) isInputQuickReplyShortcut() {}
 
-func InputQuickReplyShortcutIdFromObject(o *gogram.Object) *InputQuickReplyShortcutId {
+func InputQuickReplyShortcutIdFromObject(o *tl.Object) *InputQuickReplyShortcutId {
 	if o == nil {
 		return nil
 	}
@@ -4851,11 +4851,11 @@ type MessagesQuickReplies struct {
 }
 
 // ToObject converts MessagesQuickReplies to the dynamic TL form the codec serializes.
-func (t *MessagesQuickReplies) ToObject() *gogram.Object {
+func (t *MessagesQuickReplies) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messages.quickReplies")
+	o := tl.TL("messages.quickReplies")
 	if t.QuickReplies != nil {
 		o.Fields["quick_replies"] = toObjects(t.QuickReplies)
 	}
@@ -4873,7 +4873,7 @@ func (t *MessagesQuickReplies) ToObject() *gogram.Object {
 
 func (t *MessagesQuickReplies) isMessagesQuickReplies() {}
 
-func MessagesQuickRepliesFromObject(o *gogram.Object) *MessagesQuickReplies {
+func MessagesQuickRepliesFromObject(o *tl.Object) *MessagesQuickReplies {
 	if o == nil {
 		return nil
 	}
@@ -4906,17 +4906,17 @@ type MessagesQuickRepliesNotModified struct {
 }
 
 // ToObject converts MessagesQuickRepliesNotModified to the dynamic TL form the codec serializes.
-func (t *MessagesQuickRepliesNotModified) ToObject() *gogram.Object {
+func (t *MessagesQuickRepliesNotModified) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messages.quickRepliesNotModified")
+	o := tl.TL("messages.quickRepliesNotModified")
 	return o
 }
 
 func (t *MessagesQuickRepliesNotModified) isMessagesQuickReplies() {}
 
-func MessagesQuickRepliesNotModifiedFromObject(o *gogram.Object) *MessagesQuickRepliesNotModified {
+func MessagesQuickRepliesNotModifiedFromObject(o *tl.Object) *MessagesQuickRepliesNotModified {
 	if o == nil {
 		return nil
 	}
@@ -4930,11 +4930,11 @@ type UpdateQuickReplies struct {
 }
 
 // ToObject converts UpdateQuickReplies to the dynamic TL form the codec serializes.
-func (t *UpdateQuickReplies) ToObject() *gogram.Object {
+func (t *UpdateQuickReplies) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateQuickReplies")
+	o := tl.TL("updateQuickReplies")
 	if t.QuickReplies != nil {
 		o.Fields["quick_replies"] = toObjects(t.QuickReplies)
 	}
@@ -4943,7 +4943,7 @@ func (t *UpdateQuickReplies) ToObject() *gogram.Object {
 
 func (t *UpdateQuickReplies) isUpdate() {}
 
-func UpdateQuickRepliesFromObject(o *gogram.Object) *UpdateQuickReplies {
+func UpdateQuickRepliesFromObject(o *tl.Object) *UpdateQuickReplies {
 	if o == nil {
 		return nil
 	}
@@ -4962,11 +4962,11 @@ type UpdateNewQuickReply struct {
 }
 
 // ToObject converts UpdateNewQuickReply to the dynamic TL form the codec serializes.
-func (t *UpdateNewQuickReply) ToObject() *gogram.Object {
+func (t *UpdateNewQuickReply) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateNewQuickReply")
+	o := tl.TL("updateNewQuickReply")
 	if x := toObject(t.QuickReply); x != nil {
 		o.Fields["quick_reply"] = x
 	}
@@ -4975,7 +4975,7 @@ func (t *UpdateNewQuickReply) ToObject() *gogram.Object {
 
 func (t *UpdateNewQuickReply) isUpdate() {}
 
-func UpdateNewQuickReplyFromObject(o *gogram.Object) *UpdateNewQuickReply {
+func UpdateNewQuickReplyFromObject(o *tl.Object) *UpdateNewQuickReply {
 	if o == nil {
 		return nil
 	}
@@ -4994,18 +4994,18 @@ type UpdateDeleteQuickReply struct {
 }
 
 // ToObject converts UpdateDeleteQuickReply to the dynamic TL form the codec serializes.
-func (t *UpdateDeleteQuickReply) ToObject() *gogram.Object {
+func (t *UpdateDeleteQuickReply) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateDeleteQuickReply")
+	o := tl.TL("updateDeleteQuickReply")
 	o.Fields["shortcut_id"] = t.ShortcutID
 	return o
 }
 
 func (t *UpdateDeleteQuickReply) isUpdate() {}
 
-func UpdateDeleteQuickReplyFromObject(o *gogram.Object) *UpdateDeleteQuickReply {
+func UpdateDeleteQuickReplyFromObject(o *tl.Object) *UpdateDeleteQuickReply {
 	if o == nil {
 		return nil
 	}
@@ -5024,11 +5024,11 @@ type UpdateQuickReplyMessage struct {
 }
 
 // ToObject converts UpdateQuickReplyMessage to the dynamic TL form the codec serializes.
-func (t *UpdateQuickReplyMessage) ToObject() *gogram.Object {
+func (t *UpdateQuickReplyMessage) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateQuickReplyMessage")
+	o := tl.TL("updateQuickReplyMessage")
 	if x := toObject(t.Message); x != nil {
 		o.Fields["message"] = x
 	}
@@ -5037,7 +5037,7 @@ func (t *UpdateQuickReplyMessage) ToObject() *gogram.Object {
 
 func (t *UpdateQuickReplyMessage) isUpdate() {}
 
-func UpdateQuickReplyMessageFromObject(o *gogram.Object) *UpdateQuickReplyMessage {
+func UpdateQuickReplyMessageFromObject(o *tl.Object) *UpdateQuickReplyMessage {
 	if o == nil {
 		return nil
 	}
@@ -5057,11 +5057,11 @@ type UpdateDeleteQuickReplyMessages struct {
 }
 
 // ToObject converts UpdateDeleteQuickReplyMessages to the dynamic TL form the codec serializes.
-func (t *UpdateDeleteQuickReplyMessages) ToObject() *gogram.Object {
+func (t *UpdateDeleteQuickReplyMessages) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateDeleteQuickReplyMessages")
+	o := tl.TL("updateDeleteQuickReplyMessages")
 	o.Fields["shortcut_id"] = t.ShortcutID
 	if t.Messages != nil {
 		o.Fields["messages"] = t.Messages
@@ -5071,7 +5071,7 @@ func (t *UpdateDeleteQuickReplyMessages) ToObject() *gogram.Object {
 
 func (t *UpdateDeleteQuickReplyMessages) isUpdate() {}
 
-func UpdateDeleteQuickReplyMessagesFromObject(o *gogram.Object) *UpdateDeleteQuickReplyMessages {
+func UpdateDeleteQuickReplyMessagesFromObject(o *tl.Object) *UpdateDeleteQuickReplyMessages {
 	if o == nil {
 		return nil
 	}
@@ -5097,11 +5097,11 @@ type ConnectedBot struct {
 }
 
 // ToObject converts ConnectedBot to the dynamic TL form the codec serializes.
-func (t *ConnectedBot) ToObject() *gogram.Object {
+func (t *ConnectedBot) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("connectedBot")
+	o := tl.TL("connectedBot")
 	o.Fields["bot_id"] = t.BotID
 	if x := toObject(t.Recipients); x != nil {
 		o.Fields["recipients"] = x
@@ -5114,7 +5114,7 @@ func (t *ConnectedBot) ToObject() *gogram.Object {
 
 func (t *ConnectedBot) isConnectedBot() {}
 
-func ConnectedBotFromObject(o *gogram.Object) *ConnectedBot {
+func ConnectedBotFromObject(o *tl.Object) *ConnectedBot {
 	if o == nil {
 		return nil
 	}
@@ -5144,11 +5144,11 @@ type AccountConnectedBots struct {
 }
 
 // ToObject converts AccountConnectedBots to the dynamic TL form the codec serializes.
-func (t *AccountConnectedBots) ToObject() *gogram.Object {
+func (t *AccountConnectedBots) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("account.connectedBots")
+	o := tl.TL("account.connectedBots")
 	if t.ConnectedBots != nil {
 		o.Fields["connected_bots"] = toObjects(t.ConnectedBots)
 	}
@@ -5160,7 +5160,7 @@ func (t *AccountConnectedBots) ToObject() *gogram.Object {
 
 func (t *AccountConnectedBots) isAccountConnectedBots() {}
 
-func AccountConnectedBotsFromObject(o *gogram.Object) *AccountConnectedBots {
+func AccountConnectedBotsFromObject(o *tl.Object) *AccountConnectedBots {
 	if o == nil {
 		return nil
 	}
@@ -5185,11 +5185,11 @@ type MessagesDialogFilters struct {
 }
 
 // ToObject converts MessagesDialogFilters to the dynamic TL form the codec serializes.
-func (t *MessagesDialogFilters) ToObject() *gogram.Object {
+func (t *MessagesDialogFilters) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messages.dialogFilters")
+	o := tl.TL("messages.dialogFilters")
 	if t.TagsEnabled {
 		o.Fields["tags_enabled"] = true
 	}
@@ -5201,7 +5201,7 @@ func (t *MessagesDialogFilters) ToObject() *gogram.Object {
 
 func (t *MessagesDialogFilters) isMessagesDialogFilters() {}
 
-func MessagesDialogFiltersFromObject(o *gogram.Object) *MessagesDialogFilters {
+func MessagesDialogFiltersFromObject(o *tl.Object) *MessagesDialogFilters {
 	if o == nil {
 		return nil
 	}
@@ -5227,11 +5227,11 @@ type Birthday struct {
 }
 
 // ToObject converts Birthday to the dynamic TL form the codec serializes.
-func (t *Birthday) ToObject() *gogram.Object {
+func (t *Birthday) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("birthday")
+	o := tl.TL("birthday")
 	o.Fields["day"] = t.Day
 	o.Fields["month"] = t.Month
 	if t.Year != nil {
@@ -5242,7 +5242,7 @@ func (t *Birthday) ToObject() *gogram.Object {
 
 func (t *Birthday) isBirthday() {}
 
-func BirthdayFromObject(o *gogram.Object) *Birthday {
+func BirthdayFromObject(o *tl.Object) *Birthday {
 	if o == nil {
 		return nil
 	}
@@ -5272,11 +5272,11 @@ type UpdateBotBusinessConnect struct {
 }
 
 // ToObject converts UpdateBotBusinessConnect to the dynamic TL form the codec serializes.
-func (t *UpdateBotBusinessConnect) ToObject() *gogram.Object {
+func (t *UpdateBotBusinessConnect) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateBotBusinessConnect")
+	o := tl.TL("updateBotBusinessConnect")
 	if x := toObject(t.Connection); x != nil {
 		o.Fields["connection"] = x
 	}
@@ -5286,7 +5286,7 @@ func (t *UpdateBotBusinessConnect) ToObject() *gogram.Object {
 
 func (t *UpdateBotBusinessConnect) isUpdate() {}
 
-func UpdateBotBusinessConnectFromObject(o *gogram.Object) *UpdateBotBusinessConnect {
+func UpdateBotBusinessConnectFromObject(o *tl.Object) *UpdateBotBusinessConnect {
 	if o == nil {
 		return nil
 	}
@@ -5313,11 +5313,11 @@ type UpdateBotNewBusinessMessage struct {
 }
 
 // ToObject converts UpdateBotNewBusinessMessage to the dynamic TL form the codec serializes.
-func (t *UpdateBotNewBusinessMessage) ToObject() *gogram.Object {
+func (t *UpdateBotNewBusinessMessage) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateBotNewBusinessMessage")
+	o := tl.TL("updateBotNewBusinessMessage")
 	o.Fields["connection_id"] = t.ConnectionID
 	if x := toObject(t.Message); x != nil {
 		o.Fields["message"] = x
@@ -5331,7 +5331,7 @@ func (t *UpdateBotNewBusinessMessage) ToObject() *gogram.Object {
 
 func (t *UpdateBotNewBusinessMessage) isUpdate() {}
 
-func UpdateBotNewBusinessMessageFromObject(o *gogram.Object) *UpdateBotNewBusinessMessage {
+func UpdateBotNewBusinessMessageFromObject(o *tl.Object) *UpdateBotNewBusinessMessage {
 	if o == nil {
 		return nil
 	}
@@ -5368,11 +5368,11 @@ type UpdateBotEditBusinessMessage struct {
 }
 
 // ToObject converts UpdateBotEditBusinessMessage to the dynamic TL form the codec serializes.
-func (t *UpdateBotEditBusinessMessage) ToObject() *gogram.Object {
+func (t *UpdateBotEditBusinessMessage) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateBotEditBusinessMessage")
+	o := tl.TL("updateBotEditBusinessMessage")
 	o.Fields["connection_id"] = t.ConnectionID
 	if x := toObject(t.Message); x != nil {
 		o.Fields["message"] = x
@@ -5386,7 +5386,7 @@ func (t *UpdateBotEditBusinessMessage) ToObject() *gogram.Object {
 
 func (t *UpdateBotEditBusinessMessage) isUpdate() {}
 
-func UpdateBotEditBusinessMessageFromObject(o *gogram.Object) *UpdateBotEditBusinessMessage {
+func UpdateBotEditBusinessMessageFromObject(o *tl.Object) *UpdateBotEditBusinessMessage {
 	if o == nil {
 		return nil
 	}
@@ -5423,11 +5423,11 @@ type UpdateBotDeleteBusinessMessage struct {
 }
 
 // ToObject converts UpdateBotDeleteBusinessMessage to the dynamic TL form the codec serializes.
-func (t *UpdateBotDeleteBusinessMessage) ToObject() *gogram.Object {
+func (t *UpdateBotDeleteBusinessMessage) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("updateBotDeleteBusinessMessage")
+	o := tl.TL("updateBotDeleteBusinessMessage")
 	o.Fields["connection_id"] = t.ConnectionID
 	if x := toObject(t.Peer); x != nil {
 		o.Fields["peer"] = x
@@ -5441,7 +5441,7 @@ func (t *UpdateBotDeleteBusinessMessage) ToObject() *gogram.Object {
 
 func (t *UpdateBotDeleteBusinessMessage) isUpdate() {}
 
-func UpdateBotDeleteBusinessMessageFromObject(o *gogram.Object) *UpdateBotDeleteBusinessMessage {
+func UpdateBotDeleteBusinessMessageFromObject(o *tl.Object) *UpdateBotDeleteBusinessMessage {
 	if o == nil {
 		return nil
 	}
@@ -5480,11 +5480,11 @@ type BotBusinessConnection struct {
 }
 
 // ToObject converts BotBusinessConnection to the dynamic TL form the codec serializes.
-func (t *BotBusinessConnection) ToObject() *gogram.Object {
+func (t *BotBusinessConnection) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("botBusinessConnection")
+	o := tl.TL("botBusinessConnection")
 	if t.Disabled {
 		o.Fields["disabled"] = true
 	}
@@ -5500,7 +5500,7 @@ func (t *BotBusinessConnection) ToObject() *gogram.Object {
 
 func (t *BotBusinessConnection) isBotBusinessConnection() {}
 
-func BotBusinessConnectionFromObject(o *gogram.Object) *BotBusinessConnection {
+func BotBusinessConnectionFromObject(o *tl.Object) *BotBusinessConnection {
 	if o == nil {
 		return nil
 	}
@@ -5546,11 +5546,11 @@ type InputBusinessIntro struct {
 }
 
 // ToObject converts InputBusinessIntro to the dynamic TL form the codec serializes.
-func (t *InputBusinessIntro) ToObject() *gogram.Object {
+func (t *InputBusinessIntro) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputBusinessIntro")
+	o := tl.TL("inputBusinessIntro")
 	o.Fields["title"] = t.Title
 	o.Fields["description"] = t.Description
 	if x := toObject(t.Sticker); x != nil {
@@ -5561,7 +5561,7 @@ func (t *InputBusinessIntro) ToObject() *gogram.Object {
 
 func (t *InputBusinessIntro) isInputBusinessIntro() {}
 
-func InputBusinessIntroFromObject(o *gogram.Object) *InputBusinessIntro {
+func InputBusinessIntroFromObject(o *tl.Object) *InputBusinessIntro {
 	if o == nil {
 		return nil
 	}
@@ -5592,11 +5592,11 @@ type BusinessIntro struct {
 }
 
 // ToObject converts BusinessIntro to the dynamic TL form the codec serializes.
-func (t *BusinessIntro) ToObject() *gogram.Object {
+func (t *BusinessIntro) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("businessIntro")
+	o := tl.TL("businessIntro")
 	o.Fields["title"] = t.Title
 	o.Fields["description"] = t.Description
 	if x := toObject(t.Sticker); x != nil {
@@ -5607,7 +5607,7 @@ func (t *BusinessIntro) ToObject() *gogram.Object {
 
 func (t *BusinessIntro) isBusinessIntro() {}
 
-func BusinessIntroFromObject(o *gogram.Object) *BusinessIntro {
+func BusinessIntroFromObject(o *tl.Object) *BusinessIntro {
 	if o == nil {
 		return nil
 	}
@@ -5637,11 +5637,11 @@ type MessagesMyStickers struct {
 }
 
 // ToObject converts MessagesMyStickers to the dynamic TL form the codec serializes.
-func (t *MessagesMyStickers) ToObject() *gogram.Object {
+func (t *MessagesMyStickers) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messages.myStickers")
+	o := tl.TL("messages.myStickers")
 	o.Fields["count"] = t.Count
 	if t.Sets != nil {
 		o.Fields["sets"] = toObjects(t.Sets)
@@ -5651,7 +5651,7 @@ func (t *MessagesMyStickers) ToObject() *gogram.Object {
 
 func (t *MessagesMyStickers) isMessagesMyStickers() {}
 
-func MessagesMyStickersFromObject(o *gogram.Object) *MessagesMyStickers {
+func MessagesMyStickersFromObject(o *tl.Object) *MessagesMyStickers {
 	if o == nil {
 		return nil
 	}
@@ -5675,18 +5675,18 @@ type InputCollectibleUsername struct {
 }
 
 // ToObject converts InputCollectibleUsername to the dynamic TL form the codec serializes.
-func (t *InputCollectibleUsername) ToObject() *gogram.Object {
+func (t *InputCollectibleUsername) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputCollectibleUsername")
+	o := tl.TL("inputCollectibleUsername")
 	o.Fields["username"] = t.Username
 	return o
 }
 
 func (t *InputCollectibleUsername) isInputCollectible() {}
 
-func InputCollectibleUsernameFromObject(o *gogram.Object) *InputCollectibleUsername {
+func InputCollectibleUsernameFromObject(o *tl.Object) *InputCollectibleUsername {
 	if o == nil {
 		return nil
 	}
@@ -5705,18 +5705,18 @@ type InputCollectiblePhone struct {
 }
 
 // ToObject converts InputCollectiblePhone to the dynamic TL form the codec serializes.
-func (t *InputCollectiblePhone) ToObject() *gogram.Object {
+func (t *InputCollectiblePhone) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputCollectiblePhone")
+	o := tl.TL("inputCollectiblePhone")
 	o.Fields["phone"] = t.Phone
 	return o
 }
 
 func (t *InputCollectiblePhone) isInputCollectible() {}
 
-func InputCollectiblePhoneFromObject(o *gogram.Object) *InputCollectiblePhone {
+func InputCollectiblePhoneFromObject(o *tl.Object) *InputCollectiblePhone {
 	if o == nil {
 		return nil
 	}
@@ -5740,11 +5740,11 @@ type FragmentCollectibleInfo struct {
 }
 
 // ToObject converts FragmentCollectibleInfo to the dynamic TL form the codec serializes.
-func (t *FragmentCollectibleInfo) ToObject() *gogram.Object {
+func (t *FragmentCollectibleInfo) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("fragment.collectibleInfo")
+	o := tl.TL("fragment.collectibleInfo")
 	o.Fields["purchase_date"] = t.PurchaseDate
 	o.Fields["currency"] = t.Currency
 	o.Fields["amount"] = t.Amount
@@ -5756,7 +5756,7 @@ func (t *FragmentCollectibleInfo) ToObject() *gogram.Object {
 
 func (t *FragmentCollectibleInfo) isFragmentCollectibleInfo() {}
 
-func FragmentCollectibleInfoFromObject(o *gogram.Object) *FragmentCollectibleInfo {
+func FragmentCollectibleInfoFromObject(o *tl.Object) *FragmentCollectibleInfo {
 	if o == nil {
 		return nil
 	}
@@ -5806,11 +5806,11 @@ type InputBusinessBotRecipients struct {
 }
 
 // ToObject converts InputBusinessBotRecipients to the dynamic TL form the codec serializes.
-func (t *InputBusinessBotRecipients) ToObject() *gogram.Object {
+func (t *InputBusinessBotRecipients) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputBusinessBotRecipients")
+	o := tl.TL("inputBusinessBotRecipients")
 	if t.ExistingChats {
 		o.Fields["existing_chats"] = true
 	}
@@ -5837,7 +5837,7 @@ func (t *InputBusinessBotRecipients) ToObject() *gogram.Object {
 
 func (t *InputBusinessBotRecipients) isInputBusinessBotRecipients() {}
 
-func InputBusinessBotRecipientsFromObject(o *gogram.Object) *InputBusinessBotRecipients {
+func InputBusinessBotRecipientsFromObject(o *tl.Object) *InputBusinessBotRecipients {
 	if o == nil {
 		return nil
 	}
@@ -5892,11 +5892,11 @@ type BusinessBotRecipients struct {
 }
 
 // ToObject converts BusinessBotRecipients to the dynamic TL form the codec serializes.
-func (t *BusinessBotRecipients) ToObject() *gogram.Object {
+func (t *BusinessBotRecipients) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("businessBotRecipients")
+	o := tl.TL("businessBotRecipients")
 	if t.ExistingChats {
 		o.Fields["existing_chats"] = true
 	}
@@ -5923,7 +5923,7 @@ func (t *BusinessBotRecipients) ToObject() *gogram.Object {
 
 func (t *BusinessBotRecipients) isBusinessBotRecipients() {}
 
-func BusinessBotRecipientsFromObject(o *gogram.Object) *BusinessBotRecipients {
+func BusinessBotRecipientsFromObject(o *tl.Object) *BusinessBotRecipients {
 	if o == nil {
 		return nil
 	}
@@ -5973,11 +5973,11 @@ type ContactBirthday struct {
 }
 
 // ToObject converts ContactBirthday to the dynamic TL form the codec serializes.
-func (t *ContactBirthday) ToObject() *gogram.Object {
+func (t *ContactBirthday) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("contactBirthday")
+	o := tl.TL("contactBirthday")
 	o.Fields["contact_id"] = t.ContactID
 	if x := toObject(t.Birthday); x != nil {
 		o.Fields["birthday"] = x
@@ -5987,7 +5987,7 @@ func (t *ContactBirthday) ToObject() *gogram.Object {
 
 func (t *ContactBirthday) isContactBirthday() {}
 
-func ContactBirthdayFromObject(o *gogram.Object) *ContactBirthday {
+func ContactBirthdayFromObject(o *tl.Object) *ContactBirthday {
 	if o == nil {
 		return nil
 	}
@@ -6012,11 +6012,11 @@ type ContactsContactBirthdays struct {
 }
 
 // ToObject converts ContactsContactBirthdays to the dynamic TL form the codec serializes.
-func (t *ContactsContactBirthdays) ToObject() *gogram.Object {
+func (t *ContactsContactBirthdays) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("contacts.contactBirthdays")
+	o := tl.TL("contacts.contactBirthdays")
 	if t.Contacts != nil {
 		o.Fields["contacts"] = toObjects(t.Contacts)
 	}
@@ -6028,7 +6028,7 @@ func (t *ContactsContactBirthdays) ToObject() *gogram.Object {
 
 func (t *ContactsContactBirthdays) isContactsContactBirthdays() {}
 
-func ContactsContactBirthdaysFromObject(o *gogram.Object) *ContactsContactBirthdays {
+func ContactsContactBirthdaysFromObject(o *tl.Object) *ContactsContactBirthdays {
 	if o == nil {
 		return nil
 	}
@@ -6051,17 +6051,17 @@ type InputPrivacyKeyBirthday struct {
 }
 
 // ToObject converts InputPrivacyKeyBirthday to the dynamic TL form the codec serializes.
-func (t *InputPrivacyKeyBirthday) ToObject() *gogram.Object {
+func (t *InputPrivacyKeyBirthday) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputPrivacyKeyBirthday")
+	o := tl.TL("inputPrivacyKeyBirthday")
 	return o
 }
 
 func (t *InputPrivacyKeyBirthday) isInputPrivacyKey() {}
 
-func InputPrivacyKeyBirthdayFromObject(o *gogram.Object) *InputPrivacyKeyBirthday {
+func InputPrivacyKeyBirthdayFromObject(o *tl.Object) *InputPrivacyKeyBirthday {
 	if o == nil {
 		return nil
 	}
@@ -6074,17 +6074,17 @@ type PrivacyKeyBirthday struct {
 }
 
 // ToObject converts PrivacyKeyBirthday to the dynamic TL form the codec serializes.
-func (t *PrivacyKeyBirthday) ToObject() *gogram.Object {
+func (t *PrivacyKeyBirthday) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("privacyKeyBirthday")
+	o := tl.TL("privacyKeyBirthday")
 	return o
 }
 
 func (t *PrivacyKeyBirthday) isPrivacyKey() {}
 
-func PrivacyKeyBirthdayFromObject(o *gogram.Object) *PrivacyKeyBirthday {
+func PrivacyKeyBirthdayFromObject(o *tl.Object) *PrivacyKeyBirthday {
 	if o == nil {
 		return nil
 	}
@@ -6097,17 +6097,17 @@ type InputPrivacyValueAllowPremium struct {
 }
 
 // ToObject converts InputPrivacyValueAllowPremium to the dynamic TL form the codec serializes.
-func (t *InputPrivacyValueAllowPremium) ToObject() *gogram.Object {
+func (t *InputPrivacyValueAllowPremium) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputPrivacyValueAllowPremium")
+	o := tl.TL("inputPrivacyValueAllowPremium")
 	return o
 }
 
 func (t *InputPrivacyValueAllowPremium) isInputPrivacyRule() {}
 
-func InputPrivacyValueAllowPremiumFromObject(o *gogram.Object) *InputPrivacyValueAllowPremium {
+func InputPrivacyValueAllowPremiumFromObject(o *tl.Object) *InputPrivacyValueAllowPremium {
 	if o == nil {
 		return nil
 	}
@@ -6120,17 +6120,17 @@ type PrivacyValueAllowPremium struct {
 }
 
 // ToObject converts PrivacyValueAllowPremium to the dynamic TL form the codec serializes.
-func (t *PrivacyValueAllowPremium) ToObject() *gogram.Object {
+func (t *PrivacyValueAllowPremium) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("privacyValueAllowPremium")
+	o := tl.TL("privacyValueAllowPremium")
 	return o
 }
 
 func (t *PrivacyValueAllowPremium) isPrivacyRule() {}
 
-func PrivacyValueAllowPremiumFromObject(o *gogram.Object) *PrivacyValueAllowPremium {
+func PrivacyValueAllowPremiumFromObject(o *tl.Object) *PrivacyValueAllowPremium {
 	if o == nil {
 		return nil
 	}
@@ -6146,11 +6146,11 @@ type MissingInvitee struct {
 }
 
 // ToObject converts MissingInvitee to the dynamic TL form the codec serializes.
-func (t *MissingInvitee) ToObject() *gogram.Object {
+func (t *MissingInvitee) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("missingInvitee")
+	o := tl.TL("missingInvitee")
 	if t.PremiumWouldAllowInvite {
 		o.Fields["premium_would_allow_invite"] = true
 	}
@@ -6163,7 +6163,7 @@ func (t *MissingInvitee) ToObject() *gogram.Object {
 
 func (t *MissingInvitee) isMissingInvitee() {}
 
-func MissingInviteeFromObject(o *gogram.Object) *MissingInvitee {
+func MissingInviteeFromObject(o *tl.Object) *MissingInvitee {
 	if o == nil {
 		return nil
 	}
@@ -6193,11 +6193,11 @@ type MessagesInvitedUsers struct {
 }
 
 // ToObject converts MessagesInvitedUsers to the dynamic TL form the codec serializes.
-func (t *MessagesInvitedUsers) ToObject() *gogram.Object {
+func (t *MessagesInvitedUsers) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("messages.invitedUsers")
+	o := tl.TL("messages.invitedUsers")
 	if x := toObject(t.Updates); x != nil {
 		o.Fields["updates"] = x
 	}
@@ -6209,7 +6209,7 @@ func (t *MessagesInvitedUsers) ToObject() *gogram.Object {
 
 func (t *MessagesInvitedUsers) isMessagesInvitedUsers() {}
 
-func MessagesInvitedUsersFromObject(o *gogram.Object) *MessagesInvitedUsers {
+func MessagesInvitedUsersFromObject(o *tl.Object) *MessagesInvitedUsers {
 	if o == nil {
 		return nil
 	}
@@ -6235,11 +6235,11 @@ type InputBusinessChatLink struct {
 }
 
 // ToObject converts InputBusinessChatLink to the dynamic TL form the codec serializes.
-func (t *InputBusinessChatLink) ToObject() *gogram.Object {
+func (t *InputBusinessChatLink) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("inputBusinessChatLink")
+	o := tl.TL("inputBusinessChatLink")
 	o.Fields["message"] = t.Message
 	if t.Entities != nil {
 		o.Fields["entities"] = toObjects(t.Entities)
@@ -6252,7 +6252,7 @@ func (t *InputBusinessChatLink) ToObject() *gogram.Object {
 
 func (t *InputBusinessChatLink) isInputBusinessChatLink() {}
 
-func InputBusinessChatLinkFromObject(o *gogram.Object) *InputBusinessChatLink {
+func InputBusinessChatLinkFromObject(o *tl.Object) *InputBusinessChatLink {
 	if o == nil {
 		return nil
 	}
@@ -6285,11 +6285,11 @@ type BusinessChatLink struct {
 }
 
 // ToObject converts BusinessChatLink to the dynamic TL form the codec serializes.
-func (t *BusinessChatLink) ToObject() *gogram.Object {
+func (t *BusinessChatLink) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("businessChatLink")
+	o := tl.TL("businessChatLink")
 	o.Fields["link"] = t.Link
 	o.Fields["message"] = t.Message
 	if t.Entities != nil {
@@ -6304,7 +6304,7 @@ func (t *BusinessChatLink) ToObject() *gogram.Object {
 
 func (t *BusinessChatLink) isBusinessChatLink() {}
 
-func BusinessChatLinkFromObject(o *gogram.Object) *BusinessChatLink {
+func BusinessChatLinkFromObject(o *tl.Object) *BusinessChatLink {
 	if o == nil {
 		return nil
 	}
@@ -6345,11 +6345,11 @@ type AccountBusinessChatLinks struct {
 }
 
 // ToObject converts AccountBusinessChatLinks to the dynamic TL form the codec serializes.
-func (t *AccountBusinessChatLinks) ToObject() *gogram.Object {
+func (t *AccountBusinessChatLinks) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("account.businessChatLinks")
+	o := tl.TL("account.businessChatLinks")
 	if t.Links != nil {
 		o.Fields["links"] = toObjects(t.Links)
 	}
@@ -6364,7 +6364,7 @@ func (t *AccountBusinessChatLinks) ToObject() *gogram.Object {
 
 func (t *AccountBusinessChatLinks) isAccountBusinessChatLinks() {}
 
-func AccountBusinessChatLinksFromObject(o *gogram.Object) *AccountBusinessChatLinks {
+func AccountBusinessChatLinksFromObject(o *tl.Object) *AccountBusinessChatLinks {
 	if o == nil {
 		return nil
 	}
@@ -6397,11 +6397,11 @@ type AccountResolvedBusinessChatLinks struct {
 }
 
 // ToObject converts AccountResolvedBusinessChatLinks to the dynamic TL form the codec serializes.
-func (t *AccountResolvedBusinessChatLinks) ToObject() *gogram.Object {
+func (t *AccountResolvedBusinessChatLinks) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("account.resolvedBusinessChatLinks")
+	o := tl.TL("account.resolvedBusinessChatLinks")
 	if x := toObject(t.Peer); x != nil {
 		o.Fields["peer"] = x
 	}
@@ -6420,7 +6420,7 @@ func (t *AccountResolvedBusinessChatLinks) ToObject() *gogram.Object {
 
 func (t *AccountResolvedBusinessChatLinks) isAccountResolvedBusinessChatLinks() {}
 
-func AccountResolvedBusinessChatLinksFromObject(o *gogram.Object) *AccountResolvedBusinessChatLinks {
+func AccountResolvedBusinessChatLinksFromObject(o *tl.Object) *AccountResolvedBusinessChatLinks {
 	if o == nil {
 		return nil
 	}
@@ -6463,11 +6463,11 @@ type RequestedPeerUser struct {
 }
 
 // ToObject converts RequestedPeerUser to the dynamic TL form the codec serializes.
-func (t *RequestedPeerUser) ToObject() *gogram.Object {
+func (t *RequestedPeerUser) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("requestedPeerUser")
+	o := tl.TL("requestedPeerUser")
 	o.Fields["user_id"] = t.UserID
 	if t.FirstName != nil {
 		o.Fields["first_name"] = *t.FirstName
@@ -6486,7 +6486,7 @@ func (t *RequestedPeerUser) ToObject() *gogram.Object {
 
 func (t *RequestedPeerUser) isRequestedPeer() {}
 
-func RequestedPeerUserFromObject(o *gogram.Object) *RequestedPeerUser {
+func RequestedPeerUserFromObject(o *tl.Object) *RequestedPeerUser {
 	if o == nil {
 		return nil
 	}
@@ -6527,11 +6527,11 @@ type RequestedPeerChat struct {
 }
 
 // ToObject converts RequestedPeerChat to the dynamic TL form the codec serializes.
-func (t *RequestedPeerChat) ToObject() *gogram.Object {
+func (t *RequestedPeerChat) ToObject() *tl.Object {
 	if t == nil {
 		return nil
 	}
-	o := gogram.TL("requestedPeerChat")
+	o := tl.TL("requestedPeerChat")
 	o.Fields["chat_id"] = t.ChatID
 	if t.Title != nil {
 		o.Fields["title"] = *t.Title
@@ -6544,7 +6544,7 @@ func (t *RequestedPeerChat) ToObject() *gogram.Object {
 
 func (t *RequestedPeerChat) isRequestedPeer() {}
 
-func RequestedPeerChatFromObject(o *gogram.Object) *RequestedPeerChat {
+func RequestedPeerChatFromObject(o *tl.Object) *RequestedPeerChat {
 	if o == nil {
 		return nil
 	}
