@@ -258,6 +258,9 @@ func bytesOf(v any) []byte {
 
 func (c *Client) dispatch(ctx context.Context, o *Object) {
 	c.cache(o)
+	for _, su := range secretUpdates(o) {
+		go c.handleSecretUpdate(ctx, su)
+	}
 	c.cmu.Lock()
 	hs := append([]msgHandler(nil), c.handlers...)
 	cbs := append([]cbHandler(nil), c.cbHandlers...)
