@@ -27,7 +27,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	log.Printf("logged in as @%s", me.Str("username"))
+	log.Printf("logged in as @%s", me.Username)
 
 	c.OnCommand("start", func(ctx context.Context, m *gogram.Message, _ string) {
 		m.Reply(ctx, "Hello! Send me any text and I will echo it back.")
