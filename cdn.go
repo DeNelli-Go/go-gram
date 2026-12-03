@@ -1,6 +1,9 @@
 package gogram
 
 import (
+	"github.com/shamilhabeebnelli/go-gram/internal/mtproto"
+	"github.com/shamilhabeebnelli/go-gram/tl"
+
 	"context"
 	"crypto/aes"
 	"crypto/cipher"
@@ -201,28 +204,28 @@ func (c *Client) downloadCdn(ctx context.Context, r *cdnRedirect, offset, size i
 	if err != nil {
 		return err
 	}
-	tr, err := dialTransport(ctx, addr, c.cfg.Proxy)
+	tr, err := mtproto.DialTransport(ctx, addr, c.cfg.Proxy)
 	if err != nil {
 		return err
 	}
-	ids := &msgIDs{}
-	res, err := generateAuthKey(ctx, tr, ids, r.dcID)
+	ids := mtproto.NewMsgIDs()
+	res, err := mtproto.GenerateAuthKey(ctx, tr, ids, r.dcID)
 	if err != nil {
-		tr.close()
+		tr.Close()
 		return err
 	}
-	sess := newSession(tr, ids, res.Key, res.Salt)
+	sess := mtproto.NewSession(tr, ids, res.Key, res.Salt)
 	defer sess.Close()
 	call := func(ctx context.Context, req *Object) (any, error) {
-		m, ok := methByName[req.Name]
+		typ, ok := tl.MethodType(req.Name)
 		if !ok {
 			return nil, fmt.Errorf("gogram: %q is not an API method", req.Name)
 		}
-		body, err := Marshal(req)
+		body, err := tl.Marshal(req)
 		if err != nil {
 			return nil, err
 		}
-		return sess.Call(ctx, body, m.typ)
+		return sess.Call(ctx, body, typ)
 	}
 	hooks := &cdnHooks{
 		getFile: func(ctx context.Context, off, limit int64) ([]byte, []byte, error) {
