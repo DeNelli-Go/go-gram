@@ -6,7 +6,7 @@ A small Telegram MTProto client library for Go, for users and bots. Written from
 
 > Unofficial. Go-Gram is not affiliated with or endorsed by Telegram. It uses the Telegram API, so every app built with it must follow the [Telegram API Terms of Service](https://core.telegram.org/api/terms) and use its own `api_id` from [my.telegram.org](https://my.telegram.org).
 
-**Status: v0.1, early.** A small core that works against real Telegram servers, not a full Pyrogram-sized framework. See [What is tested](#what-is-tested) before relying on it.
+**Status: v0.2, early.** A core that works against real Telegram servers, plus the full generated API surface in [`raw`](raw). Not yet a full Pyrogram-sized framework; high-level methods, filters and file transfer land in stages. See [What is tested](#what-is-tested) before relying on it.
 
 ## Install
 
@@ -15,6 +15,30 @@ go get github.com/shamilhabeebnelli/go-gram
 ```
 
 Go 1.24 or newer. No dependencies outside the standard library.
+
+## The raw package: the whole Telegram API, typed
+
+`raw` is generated from the TL schema (layer 225) embedded in the library: all 1604 constructors as Go structs, all 617 abstract types as `...Class` sum interfaces, and all 793 RPC methods as request structs with an `Invoke` wrapper. Regenerate with `python3 scripts/gen_api.py` after a schema update.
+
+```go
+import (
+	"context"
+
+	gogram "github.com/shamilhabeebnelli/go-gram"
+	"github.com/shamilhabeebnelli/go-gram/raw"
+)
+
+func resolve(ctx context.Context, c *gogram.Client, name string) (*raw.ContactsResolvedPeer, error) {
+	req := &raw.ContactsResolveUsername{Username: name}
+	res, err := req.Invoke(ctx, c) // typed: ContactsResolvedPeerClass
+	if err != nil {
+		return nil, err
+	}
+	return res.(*raw.ContactsResolvedPeer), nil
+}
+```
+
+Anything the typed layer does not model yet remains reachable as dynamic `*gogram.Object` values through the same codec, so `raw` and the core mix freely.
 
 ## Quick start: a bot
 
