@@ -1,0 +1,110 @@
+<p align="center"><img src="logo.svg" width="128" alt="Go-Gram logo"></p>
+
+# Go-Gram
+
+A small Telegram MTProto client library for Go, for users and bots. Written from Telegram's public protocol documentation, with no code taken from other libraries. Idiomatic Go: contexts, goroutines for handlers, standard library crypto.
+
+> Unofficial. Go-Gram is not affiliated with or endorsed by Telegram. It uses the Telegram API, so every app built with it must follow the [Telegram API Terms of Service](https://core.telegram.org/api/terms) and use its own `api_id` from [my.telegram.org](https://my.telegram.org).
+
+**Status: v0.1, early.** A small core that works against real Telegram servers, not a full Pyrogram-sized framework. See [What is tested](#what-is-tested) before relying on it.
+
+## Install
+
+```sh
+go get github.com/shamilhabeebnelli/go-gram
+```
+
+Go 1.24 or newer. No dependencies outside the standard library.
+
+## Quick start: a bot
+
+```go
+package main
+
+import (
+	"context"
+	"log"
+	"os"
+	"strconv"
+
+	gogram "github.com/shamilhabeebnelli/go-gram"
+)
+
+func main() {
+	id, _ := strconv.Atoi(os.Getenv("GOGRAM_API_ID"))
+	c := gogram.NewClient(gogram.Config{APIID: id, APIHash: os.Getenv("GOGRAM_API_HASH"), SessionFile: "bot.session"})
+	ctx := context.Background()
+
+	if err := c.LoginBot(ctx, os.Getenv("GOGRAM_BOT_TOKEN")); err != nil {
+		log.Fatal(err)
+	}
+	c.OnCommand("start", func(ctx context.Context, m *gogram.Message, args string) {
+		m.Reply(ctx, "Hello!")
+	})
+	c.OnMessage(func(ctx context.Context, m *gogram.Message) {
+		if !m.Out && m.Text != "" {
+			m.Reply(ctx, m.Text) // echo
+		}
+	})
+	log.Fatal(c.Run(ctx))
+}
+```
+
+More: [`examples/echobot`](examples/echobot) and [`examples/userlogin`](examples/userlogin) (phone number, login code, optional 2FA password).
+
+## API
+
+| Call | What it does |
+| --- | --- |
+| `NewClient(Config)` | Create a client. `Config` takes `APIID`, `APIHash`, `SessionFile`, `DC`, `Test`. |
+| `Connect(ctx)` | Open a connection. Reuses the saved auth key, or runs the key exchange. |
+| `LoginBot(ctx, token)` | Sign in as a bot. |
+| `LoginUser(ctx, phone, codeFn, passwordFn)` | Sign in as a user, with 2FA support. |
+| `SendMessage(ctx, peer, text, opts...)` | Send text to a user id, group id, `-100…` channel id, `"me"` or `"@username"`. |
+| `GetMe(ctx)` | The logged-in account. |
+| `OnMessage`, `OnCommand` | Register handlers; each runs in its own goroutine. |
+| `Run(ctx)` | Receive updates, dispatch handlers, keep the connection alive. |
+| `Invoke(ctx, gogram.TL("method.name", "field", value, ...))` | Call **any** method of the Telegram API. |
+
+Every constructor and method of Telegram's layer 225 schema (1,611 types, 793 methods) is available through `Invoke` and `TL(...)`, because the codec reads the schema at start-up. Optional fields are set by passing them; flags are computed for you:
+
+```go
+res, err := c.Invoke(ctx, gogram.TL("users.getUsers", "id", []*gogram.Object{gogram.TL("inputUserSelf")}))
+```
+
+Results are `*gogram.Object` values with `Str`, `Int`, `Bool`, `Obj`, `List` and `Get` accessors.
+
+## What is tested
+
+Checked against real Telegram servers (run `GOGRAM_LIVE=1 go test -run Live -v`):
+
+- The full key exchange (DH checks, RSA, AES-IGE, nonce hashes) with Telegram's data center 2, and three encrypted ping/pong round trips.
+- An API call wrapped in `invokeWithLayer` + `initConnection`, answered by Telegram with a proper RPC error that is decoded.
+
+Checked by unit tests (`go test ./...`, no network):
+
+- The TL codec: published constructor ids, string encoding, flags, vectors, round trips of 300+ constructors from the schema.
+- AES-IGE, factorization, RSA padding shape, MTProto 2.0 key derivation, the SRP (2FA) maths against an independent server-side computation.
+- Update decoding into messages, access hash caching, chat id mapping.
+
+**Not yet verified with a live account** (needs an `api_id` and a bot token or phone, so it has not been run in CI): bot login, user login, sending and receiving real messages, the 2FA password step. They are implemented from the protocol description; please report problems.
+
+## Limitations (v0.1)
+
+- No update gap recovery after a disconnect (`updates.getDifference`), and no automatic reconnect: `Run` returns the error.
+- Plain text only: no media upload or download, no inline keyboards helpers (the raw API can still send them through `Invoke`).
+- Server keys use the legacy SHA-1 RSA padding that Telegram still accepts for its older published keys; the newer `RSA_PAD` is implemented but only the older keys are bundled.
+- One connection per client, no media data centers, no proxies, no secret chats.
+- Session files hold the auth key unencrypted (mode 0600). Treat them like a password.
+
+## Rules for apps built with it
+
+- Get your own `api_id` and `api_hash`. Never share them or commit session files (`*.session` is in `.gitignore`).
+- Do not put "Telegram" in your app's name and do not use the Telegram logo.
+- Tell your users that your app uses the Telegram API.
+
+## License
+
+MIT, see [LICENSE](LICENSE). The bundled `schema_data.go` (regenerate with `scripts/gen_schema.py`) is derived from Telegram's public API schema ([core.telegram.org/schema](https://core.telegram.org/schema)).
+
+Made by Shamil Habeeb Nelli (denelli), [denelli.in](https://www.denelli.in).
