@@ -181,6 +181,11 @@ func (c *Client) collectDifference(ctx context.Context) ([]*Object, error) {
 					out = append(out, TL("updateNewMessage", "message", m, "pts", 0, "pts_count", 0))
 				}
 			}
+			for _, x := range o.List("new_encrypted_messages") {
+				if m, ok := x.(*Object); ok {
+					out = append(out, TL("updateNewEncryptedMessage", "message", m, "qts", 0))
+				}
+			}
 			for _, x := range o.List("other_updates") {
 				if u, ok := x.(*Object); ok {
 					out = append(out, u)
