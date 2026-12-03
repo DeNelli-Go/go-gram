@@ -2,6 +2,7 @@ package gogram
 
 import (
 	"github.com/shamilhabeebnelli/go-gram/internal/mtproto"
+	"github.com/shamilhabeebnelli/go-gram/secret"
 	"github.com/shamilhabeebnelli/go-gram/tl"
 
 	"context"
@@ -46,12 +47,13 @@ type Config struct {
 }
 
 type sessionData struct {
-	DC      int            `json:"dc"`
-	AuthKey string         `json:"auth_key"`
-	Salt    int64          `json:"salt"`
-	UserID  int64          `json:"user_id"`
-	IsBot   bool           `json:"is_bot"`
-	Media   map[int]dcAuth `json:"media_auth,omitempty"`
+	DC      int               `json:"dc"`
+	AuthKey string            `json:"auth_key"`
+	Salt    int64             `json:"salt"`
+	UserID  int64             `json:"user_id"`
+	IsBot   bool              `json:"is_bot"`
+	Media   map[int]dcAuth    `json:"media_auth,omitempty"`
+	Secret  []secret.Snapshot `json:"secret_chats,omitempty"`
 }
 
 // Client is a Telegram client for users and bots.
@@ -75,6 +77,9 @@ type Client struct {
 	state      updateState
 	recovering bool
 	diffFn     func(ctx context.Context, pts, qts, date int32) (*Object, error) // test hook
+
+	secmu   sync.Mutex
+	secrets *secretState
 
 	pmu  sync.Mutex
 	pool map[int]*pooledDC
@@ -128,6 +133,7 @@ func (c *Client) Connect(ctx context.Context) error {
 			var d sessionData
 			if json.Unmarshal(b, &d) == nil && d.AuthKey != "" {
 				c.data = d
+				c.loadSecrets(d.Secret)
 			}
 		}
 	}
@@ -162,7 +168,7 @@ func (c *Client) connectDC(ctx context.Context, dc int) error {
 			return err
 		}
 		key, salt = res.Key, res.Salt
-		c.data = sessionData{DC: dc, AuthKey: base64.StdEncoding.EncodeToString(key[:]), Salt: salt}
+		c.data = sessionData{DC: dc, AuthKey: base64.StdEncoding.EncodeToString(key[:]), Salt: salt, Secret: c.data.Secret}
 		c.saveSession()
 	}
 	if c.sess != nil {
@@ -229,6 +235,7 @@ func (c *Client) Invoke(ctx context.Context, req *Object) (any, error) {
 			if dc := migrateDC(re); dc != 0 {
 				c.mu.Lock()
 				c.data = sessionData{}
+				c.data.Secret = c.secretSnapshots()
 				err := c.connectDC(ctx, dc)
 				c.mu.Unlock()
 				if err != nil {
