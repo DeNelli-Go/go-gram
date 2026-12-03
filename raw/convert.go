@@ -5,19 +5,19 @@ package raw
 import (
 	"context"
 
-	gogram "github.com/shamilhabeebnelli/go-gram"
+	tl "github.com/shamilhabeebnelli/go-gram/tl"
 )
 
 // Invoker is anything that can call a TL method; *gogram.Client satisfies it.
 type Invoker interface {
-	Invoke(ctx context.Context, req *gogram.Object) (any, error)
+	Invoke(ctx context.Context, req *tl.Object) (any, error)
 }
 
 type tlObject interface {
-	ToObject() *gogram.Object
+	ToObject() *tl.Object
 }
 
-func toObject(v tlObject) *gogram.Object {
+func toObject(v tlObject) *tl.Object {
 	if v == nil {
 		return nil
 	}
@@ -46,16 +46,16 @@ func mapList[T any](s []any, f func(any) T) []T {
 	return out
 }
 
-func asObject(v any) *gogram.Object {
-	o, _ := v.(*gogram.Object)
+func asObject(v any) *tl.Object {
+	o, _ := v.(*tl.Object)
 	return o
 }
 
-func objectsOf(s []any) []*gogram.Object {
+func objectsOf(s []any) []*tl.Object {
 	if s == nil {
 		return nil
 	}
-	out := make([]*gogram.Object, len(s))
+	out := make([]*tl.Object, len(s))
 	for i, x := range s {
 		out[i] = asObject(x)
 	}
@@ -126,7 +126,7 @@ func toBools(s []any) []bool { return mapList(s, func(v any) bool { x, _ := toBo
 
 // FromObject converts any decoded TL object to its typed struct, or nil when
 // the constructor is unknown to this schema version.
-func FromObject(o *gogram.Object) any {
+func FromObject(o *tl.Object) any {
 	if o == nil {
 		return nil
 	}
