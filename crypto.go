@@ -170,7 +170,7 @@ type serverKey struct {
 
 func loadServerKeys() []serverKey {
 	var ks []serverKey
-	for _, p := range serverKeysPEM {
+	for i, p := range serverKeysPEM {
 		blk, _ := pem.Decode([]byte(p))
 		if blk == nil {
 			continue
@@ -184,7 +184,7 @@ func loadServerKeys() []serverKey {
 		putBytes(&buf.Buffer, pub.N.Bytes())
 		putBytes(&buf.Buffer, big.NewInt(int64(pub.E)).Bytes())
 		b = sha1sum(buf.Bytes())
-		ks = append(ks, serverKey{pub, int64(binary.LittleEndian.Uint64(b[12:20])), true})
+		ks = append(ks, serverKey{pub, int64(binary.LittleEndian.Uint64(b[12:20])), i >= 4})
 	}
 	return ks
 }
@@ -239,11 +239,19 @@ func rsaOld(data []byte, pub *rsa.PublicKey) ([]byte, error) {
 	if len(data) > 235 {
 		return nil, errors.New("gogram: data too long for legacy RSA")
 	}
-	blk := append(sha1sum(data), data...)
-	blk = append(blk, randBytes(255-len(blk))...)
-	m := new(big.Int).SetBytes(blk)
-	c := new(big.Int).Exp(m, big.NewInt(int64(pub.E)), pub.N)
-	out := make([]byte, 256)
-	c.FillBytes(out)
-	return out, nil
+	// The padded value must stay below the modulus or the server rejects it;
+	// reroll the random tail until it fits, as Android's implementation does.
+	for i := 0; i < 64; i++ {
+		blk := append(sha1sum(data), data...)
+		blk = append(blk, randBytes(255-len(blk))...)
+		m := new(big.Int).SetBytes(blk)
+		if m.Cmp(pub.N) >= 0 {
+			continue
+		}
+		c := new(big.Int).Exp(m, big.NewInt(int64(pub.E)), pub.N)
+		out := make([]byte, 256)
+		c.FillBytes(out)
+		return out, nil
+	}
+	return nil, errors.New("gogram: could not fit data below the modulus")
 }
