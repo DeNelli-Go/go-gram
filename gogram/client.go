@@ -34,11 +34,15 @@ type Config struct {
 	APIID       int
 	APIHash     string
 	SessionFile string // where the auth key is stored; empty keeps it in memory only
-	DC          int    // starting data center, default 2
-	Test        bool   // use Telegram's test servers
-	DeviceModel string
-	AppVersion  string
-	LangCode    string
+	// SessionPassphrase encrypts the session file (AES-256-GCM, PBKDF2-SHA256 key).
+	// Empty keeps the plain JSON file. A plain file is encrypted on its next save
+	// when a passphrase is set.
+	SessionPassphrase string
+	DC                int  // starting data center, default 2
+	Test              bool // use Telegram's test servers
+	DeviceModel       string
+	AppVersion        string
+	LangCode          string
 	// ParseMode formats outgoing message text: "" (plain), "html" or "markdown".
 	ParseMode string
 	// Proxy routes connections through a SOCKS5 proxy, for example
@@ -118,7 +122,7 @@ func (c *Client) saveSession() {
 		return
 	}
 	b, _ := json.Marshal(c.data)
-	os.WriteFile(c.cfg.SessionFile, b, 0o600)
+	writeSessionFile(c.cfg.SessionFile, c.cfg.SessionPassphrase, b)
 }
 
 // Connect opens a connection, reusing the saved auth key when there is one.
@@ -129,11 +133,20 @@ func (c *Client) Connect(ctx context.Context) error {
 		return nil
 	}
 	if c.cfg.SessionFile != "" {
-		if b, err := os.ReadFile(c.cfg.SessionFile); err == nil {
+		b, err := readSessionFile(c.cfg.SessionFile, c.cfg.SessionPassphrase)
+		if err != nil {
+			return err
+		}
+		if b != nil {
 			var d sessionData
 			if json.Unmarshal(b, &d) == nil && d.AuthKey != "" {
 				c.data = d
 				c.loadSecrets(d.Secret)
+				if c.cfg.SessionPassphrase != "" {
+					if raw, _ := os.ReadFile(c.cfg.SessionFile); !isEncryptedSession(raw) {
+						c.saveSession() // migrate a plain file
+					}
+				}
 			}
 		}
 	}
