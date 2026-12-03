@@ -10,7 +10,7 @@ A small Telegram MTProto client library for Go, for users and bots. Written from
 
 ## Layout
 
-- `gogram` (repo root): the high-level API - client, methods, types, filters, updates, media, keyboards, sync.
+- [`gogram`](gogram): the high-level API - client, methods, types, filters, updates, media, keyboards, sync.
 - [`tl`](tl): the TL codec - schema, `Object`, marshal/unmarshal.
 - [`raw`](raw): the generated API surface - every constructor, class and method of layer 225 with typed fields.
 - `internal/mtproto`: the wire protocol - transport, auth key exchange, sessions, crypto, proxies.
@@ -19,7 +19,7 @@ A small Telegram MTProto client library for Go, for users and bots. Written from
 ## Install
 
 ```sh
-go get github.com/shamilhabeebnelli/go-gram
+go get github.com/shamilhabeebnelli/go-gram/gogram
 ```
 
 Go 1.24 or newer. No dependencies outside the standard library.
@@ -32,7 +32,7 @@ Go 1.24 or newer. No dependencies outside the standard library.
 import (
 	"context"
 
-	gogram "github.com/shamilhabeebnelli/go-gram"
+	gogram "github.com/shamilhabeebnelli/go-gram/gogram"
 	"github.com/shamilhabeebnelli/go-gram/raw"
 )
 
@@ -59,7 +59,7 @@ import (
 	"os"
 	"strconv"
 
-	gogram "github.com/shamilhabeebnelli/go-gram"
+	gogram "github.com/shamilhabeebnelli/go-gram/gogram"
 )
 
 func main() {
