@@ -36,7 +36,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	fmt.Println("signed in as", me.Str("first_name"))
+	fmt.Println("signed in as", me.Name())
 	if _, err := c.SendMessage(ctx, "me", "hello from Go-Gram"); err != nil {
 		log.Fatal(err)
 	}
