@@ -145,10 +145,13 @@ Checked by unit tests (`go test ./...`, no network):
 
 **Not yet verified with a live account** (needs an `api_id` and a bot token or phone, so it has not been run in CI): bot login, user login, sending and receiving real messages, the 2FA password step. They are implemented from the protocol description; please report problems.
 
-## Limitations (being removed stage by stage)
+## In progress
 
-- No secret chats.
-- Session files hold the auth key unencrypted (mode 0600). Treat them like a password.
+Being built and tested right now, landing in stages:
+
+- Secret chats (end-to-end encrypted).
+- Encrypted session storage, with a plain-file option kept.
+
 
 ## Rules for apps built with it
 
