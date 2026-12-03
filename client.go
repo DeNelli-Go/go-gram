@@ -37,14 +37,18 @@ type Config struct {
 	LangCode    string
 	// ParseMode formats outgoing message text: "" (plain), "html" or "markdown".
 	ParseMode string
+	// Proxy routes connections through a SOCKS5 proxy, for example
+	// "socks5://user:pass@127.0.0.1:1080". Empty connects directly.
+	Proxy string
 }
 
 type sessionData struct {
-	DC      int    `json:"dc"`
-	AuthKey string `json:"auth_key"`
-	Salt    int64  `json:"salt"`
-	UserID  int64  `json:"user_id"`
-	IsBot   bool   `json:"is_bot"`
+	DC      int            `json:"dc"`
+	AuthKey string         `json:"auth_key"`
+	Salt    int64          `json:"salt"`
+	UserID  int64          `json:"user_id"`
+	IsBot   bool           `json:"is_bot"`
+	Media   map[int]dcAuth `json:"media_auth,omitempty"`
 }
 
 // Client is a Telegram client for users and bots.
@@ -68,6 +72,9 @@ type Client struct {
 	state      updateState
 	recovering bool
 	diffFn     func(ctx context.Context, pts, qts, date int32) (*Object, error) // test hook
+
+	pmu  sync.Mutex
+	pool map[int]*pooledDC
 }
 
 // NewClient creates a client. Call Connect, then LoginBot or LoginUser.
@@ -133,7 +140,7 @@ func (c *Client) connectDC(ctx context.Context, dc int) error {
 	if err != nil {
 		return err
 	}
-	tr, err := dialTransport(ctx, addr)
+	tr, err := dialTransport(ctx, addr, c.cfg.Proxy)
 	if err != nil {
 		return err
 	}
@@ -168,26 +175,24 @@ func (c *Client) connectDC(ctx context.Context, dc int) error {
 // auth key. Callers follow with a state resync (updates.getDifference).
 func (c *Client) reconnect(ctx context.Context) error {
 	c.mu.Lock()
-	defer c.mu.Unlock()
 	if c.sess != nil {
 		c.sess.Close()
 		c.sess = nil
 	}
-	dc := c.cfg.DC
-	if c.data.DC != 0 {
-		dc = c.data.DC
-	}
-	return c.connectDC(ctx, dc)
+	c.mu.Unlock()
+	c.dropPool()
+	return c.Connect(ctx)
 }
 
 // Close disconnects.
 func (c *Client) Close() {
 	c.mu.Lock()
-	defer c.mu.Unlock()
 	if c.sess != nil {
 		c.sess.Close()
 		c.sess = nil
 	}
+	c.mu.Unlock()
+	c.dropPool()
 }
 
 func (e *RPCError) FloodWait() time.Duration {
@@ -223,6 +228,9 @@ func (c *Client) Invoke(ctx context.Context, req *Object) (any, error) {
 				case <-ctx.Done():
 					return nil, ctx.Err()
 				}
+			}
+			if dc := fileMigrateDC(re); dc != 0 {
+				return c.InvokeDC(ctx, dc, req)
 			}
 			if dc := migrateDC(re); dc != 0 {
 				c.mu.Lock()
