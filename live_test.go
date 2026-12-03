@@ -1,6 +1,8 @@
 package gogram
 
 import (
+	"github.com/shamilhabeebnelli/go-gram/internal/mtproto"
+
 	"context"
 	"errors"
 	"os"
@@ -15,17 +17,17 @@ func TestLiveHandshakeAndPing(t *testing.T) {
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 40*time.Second)
 	defer cancel()
-	tr, err := dialTransport(ctx, "149.154.167.51:443", "")
+	tr, err := mtproto.DialTransport(ctx, "149.154.167.51:443", "")
 	if err != nil {
 		t.Fatal(err)
 	}
-	ids := &msgIDs{}
-	res, err := generateAuthKey(ctx, tr, ids, 2)
+	ids := mtproto.NewMsgIDs()
+	res, err := mtproto.GenerateAuthKey(ctx, tr, ids, 2)
 	if err != nil {
 		t.Fatal("key exchange:", err)
 	}
 	t.Logf("auth key created, salt %x, clock offset %ds", res.Salt, res.TimeOffset)
-	s := newSession(tr, ids, res.Key, res.Salt)
+	s := mtproto.NewSession(tr, ids, res.Key, res.Salt)
 	defer s.Close()
 	for i := 0; i < 3; i++ {
 		rtt, err := s.Ping(ctx)
