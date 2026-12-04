@@ -1,4 +1,4 @@
-<p align="center"><img src="logo.svg" width="128" alt="Go-Gram logo"></p>
+<p align="center"><img src="assets/logo.png" width="160" alt="N-GO logo"></p>
 
 # Go-Gram
 
