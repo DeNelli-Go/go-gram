@@ -1,0 +1,28 @@
+name: rename-module
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+      - name: Rewrite module path
+        run: |
+          grep -rl "shamilhabeebnelli/go-gram" . --exclude-dir=.git | xargs sed -i 's#shamilhabeebnelli/go-gram#DeNelli-Go/go-gram#g'
+          gofmt -w .
+          go build ./...
+          go vet ./...
+          go test ./... 2>&1 | tail -20
+      - name: Commit and tag
+        run: |
+          git config user.name "Shamil Habeeb Nelli"
+          git config user.email "shamilhabeeb5@gmail.com"
+          git add -A
+          git commit -m "Rename module path to github.com/DeNelli-Go/go-gram"
+          git tag v0.1.0
+          git push origin HEAD:main
+          git push origin v0.1.0
