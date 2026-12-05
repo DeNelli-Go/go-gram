@@ -2,9 +2,9 @@
 
 # go-gram
 
-A Telegram MTProto client for Go. It works for both bots and user accounts, and it only needs the standard library.
+An unofficial Telegram MTProto client for Go. It works for both bots and user accounts, and it only needs the standard library.
 
-I wrote it from Telegram's public protocol docs because I wanted something small I could read end to end, with contexts and goroutines instead of callbacks bolted on. It now runs a real group-management bot in production, so the bot path (login, receiving updates, replying, keyboards, restarts) has had real use. The user-login path and secret chats have been exercised mostly through tests, so treat those with a bit more care.
+I wrote it from Telegram's public protocol docs because I wanted something I could read end to end, with contexts and goroutines instead of callbacks bolted on. It now runs a real group-management bot in production, so the bot path (login, receiving updates, replying, keyboards, restarts) has had real use. The user-login path and secret chats have been exercised mostly through tests, so treat those with a bit more care.
 
 Not affiliated with Telegram. Use your own `api_id` from [my.telegram.org](https://my.telegram.org) and follow the [API terms](https://core.telegram.org/api/terms).
 
