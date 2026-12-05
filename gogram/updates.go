@@ -64,6 +64,9 @@ type CallbackQuery struct {
 func (q *CallbackQuery) Answer(ctx context.Context, text string, alert bool) error {
 	req := TL("messages.setBotCallbackAnswer", "query_id", q.ID, "cache_time", 0)
 	if text != "" {
+		if q.ChatID != 0 {
+			text = q.client.localizeText(q.ChatID, text)
+		}
 		req.Fields["message"] = text
 	}
 	if alert {

@@ -3,7 +3,9 @@ package gogram
 import (
 	"bytes"
 	"context"
+	"crypto/md5"
 	"encoding/binary"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"io"
@@ -58,11 +60,13 @@ func (c *Client) upload(ctx context.Context, data []byte, savePart func(ctx cont
 			return nil, err
 		}
 	}
-	name := "inputFile"
 	if big {
-		name = "inputFileBig"
+		return TL("inputFileBig", "id", id, "parts", parts, "name", "file"), nil
 	}
-	return TL(name, "id", id, "parts", parts, "name", "file"), nil
+	// inputFile carries the md5 of the data; the TL layer needs the field
+	// present even though Telegram does not verify it.
+	sum := md5.Sum(data)
+	return TL("inputFile", "id", id, "parts", parts, "name", "file", "md5_checksum", hex.EncodeToString(sum[:])), nil
 }
 
 // partSaver returns the function uploading one chunk with the right method.
@@ -146,7 +150,7 @@ func (c *Client) sendMedia(ctx context.Context, peer any, media *Object, caption
 	}
 	rid := int64(binary.LittleEndian.Uint64(randBytes(8)))
 	req := TL("messages.sendMedia", "peer", ip, "media", media, "random_id", rid)
-	if err := c.applySendOpts(req, caption, opts); err != nil {
+	if err := c.applySendOpts(req, peer, caption, opts); err != nil {
 		return nil, err
 	}
 	return c.firstMessage(c.Invoke(ctx, req))
@@ -163,7 +167,14 @@ func (c *Client) SendPhoto(ctx context.Context, peer any, src any, caption strin
 	if err != nil {
 		return nil, err
 	}
-	return c.sendMedia(ctx, peer, TL("inputMediaUploadedPhoto", "file", f), caption, opts)
+	return c.sendMedia(ctx, peer, photoMedia(f), caption, opts)
+}
+
+// photoMedia wraps an uploaded file as a photo. Telegram rejects a photo whose
+// file name has no picture extension (PHOTO_EXT_INVALID).
+func photoMedia(f *Object) *Object {
+	f.Fields["name"] = "photo.jpg"
+	return TL("inputMediaUploadedPhoto", "file", f)
 }
 
 // SendDocument uploads and sends any file. See DocumentOption for metadata.

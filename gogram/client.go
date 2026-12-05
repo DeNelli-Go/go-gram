@@ -71,6 +71,7 @@ type Client struct {
 	inited bool
 
 	cmu        sync.Mutex
+	localizer  func(chat int64, text string) string
 	users      map[int64]int64 // user id -> access hash
 	channels   map[int64]int64
 	handlers   []msgHandler

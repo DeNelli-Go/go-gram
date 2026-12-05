@@ -45,11 +45,13 @@ func Parse(mode string) SendOption { return func(o *sendOpts) { o.parseMode = mo
 // ScheduleAt schedules the message for a Unix timestamp.
 func ScheduleAt(ts int64) SendOption { return func(o *sendOpts) { o.scheduleAt = int32(ts) } }
 
-func (c *Client) applySendOpts(req *Object, text string, opts []SendOption) error {
+func (c *Client) applySendOpts(req *Object, peer any, text string, opts []SendOption) error {
 	so := sendOpts{parseMode: c.cfg.ParseMode}
 	for _, o := range opts {
 		o(&so)
 	}
+	text = c.localizeText(peer, text)
+	c.localizeMarkup(peer, so.markup)
 	mode := so.parseMode
 	plain, ents, err := parseText(text, mode)
 	if err != nil {
@@ -114,7 +116,7 @@ func (c *Client) SendMessage(ctx context.Context, peer any, text string, opts ..
 	}
 	rid := int64(binary.LittleEndian.Uint64(randBytes(8)))
 	req := TL("messages.sendMessage", "peer", ip, "random_id", rid)
-	if err := c.applySendOpts(req, text, opts); err != nil {
+	if err := c.applySendOpts(req, peer, text, opts); err != nil {
 		return nil, err
 	}
 	return c.firstMessage(c.Invoke(ctx, req))
@@ -127,7 +129,7 @@ func (c *Client) EditMessage(ctx context.Context, peer any, id int, text string,
 		return nil, err
 	}
 	req := TL("messages.editMessage", "peer", ip, "id", id)
-	if err := c.applySendOpts(req, text, opts); err != nil {
+	if err := c.applySendOpts(req, peer, text, opts); err != nil {
 		return nil, err
 	}
 	return c.firstMessage(c.Invoke(ctx, req))
@@ -305,4 +307,57 @@ func (c *Client) inputChannel(ctx context.Context, peer any) (*Object, error) {
 		return TL("inputChannel", "channel_id", ip.Int("channel_id"), "access_hash", ip.Int("access_hash")), nil
 	}
 	return nil, fmt.Errorf("gogram: peer %s is not a channel", ip.Name)
+}
+
+// SetLocalizer installs a function that rewrites outgoing message text, media
+// captions and inline button labels for a chat. It receives the chat id and the
+// text and returns the text to send. Nil turns localization off.
+func (c *Client) SetLocalizer(f func(chat int64, text string) string) {
+	c.cmu.Lock()
+	c.localizer = f
+	c.cmu.Unlock()
+}
+
+func (c *Client) localizeFor(peer any) func(string) string {
+	id, ok := peer.(int64)
+	if !ok {
+		return nil
+	}
+	c.cmu.Lock()
+	f := c.localizer
+	c.cmu.Unlock()
+	if f == nil {
+		return nil
+	}
+	return func(s string) string { return f(id, s) }
+}
+
+func (c *Client) localizeText(peer any, text string) string {
+	if f := c.localizeFor(peer); f != nil && text != "" {
+		return f(text)
+	}
+	return text
+}
+
+// localizeMarkup rewrites the label of every button in an inline keyboard.
+func (c *Client) localizeMarkup(peer any, markup *Object) {
+	f := c.localizeFor(peer)
+	if f == nil || markup == nil {
+		return
+	}
+	rows, _ := markup.Fields["rows"].([]any)
+	for _, r := range rows {
+		ro, ok := r.(*Object)
+		if !ok {
+			continue
+		}
+		btns, _ := ro.Fields["buttons"].([]any)
+		for _, b := range btns {
+			if bo, ok := b.(*Object); ok {
+				if t, ok := bo.Fields["text"].(string); ok && t != "" {
+					bo.Fields["text"] = f(t)
+				}
+			}
+		}
+	}
 }
