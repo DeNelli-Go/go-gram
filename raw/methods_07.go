@@ -6,7 +6,7 @@ import (
 	"context"
 	"fmt"
 
-	tl "github.com/shamilhabeebnelli/go-gram/tl"
+	tl "github.com/DeNelli-Go/go-gram/tl"
 )
 
 // PaymentsRefundStarsCharge is TL method payments.refundStarsCharge (id 0x25ae8f4a), returning Updates.

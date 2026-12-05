@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/shamilhabeebnelli/go-gram/tl"
+import tl "github.com/DeNelli-Go/go-gram/tl"
 
 // RequirementToContactEmpty is TL constructor requirementToContactEmpty (id 0x050a9839), result type RequirementToContact.
 type RequirementToContactEmpty struct {

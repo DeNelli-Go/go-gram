@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/shamilhabeebnelli/go-gram/tl"
+import tl "github.com/DeNelli-Go/go-gram/tl"
 
 // GroupCallMessageClass is the sum interface for abstract TL type GroupCallMessage.
 type GroupCallMessageClass interface {

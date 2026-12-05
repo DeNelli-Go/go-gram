@@ -8,7 +8,7 @@ import (
 	"os"
 	"time"
 
-	"github.com/shamilhabeebnelli/go-gram/secret"
+	"github.com/DeNelli-Go/go-gram/secret"
 )
 
 // SecretMessage is something received in an end-to-end encrypted secret chat.

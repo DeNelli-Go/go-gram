@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/shamilhabeebnelli/go-gram/tl"
+import tl "github.com/DeNelli-Go/go-gram/tl"
 
 // HelpSupportNameClass is the sum interface for abstract TL type help.SupportName.
 type HelpSupportNameClass interface {

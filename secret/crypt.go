@@ -6,7 +6,7 @@ import (
 	"errors"
 	"math/big"
 
-	"github.com/shamilhabeebnelli/go-gram/internal/mtproto"
+	"github.com/DeNelli-Go/go-gram/internal/mtproto"
 )
 
 // ErrBadMessage means an encrypted payload is malformed or failed its integrity check.

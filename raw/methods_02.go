@@ -6,7 +6,7 @@ import (
 	"context"
 	"fmt"
 
-	tl "github.com/shamilhabeebnelli/go-gram/tl"
+	tl "github.com/DeNelli-Go/go-gram/tl"
 )
 
 // MessagesGetGameHighScores is TL method messages.getGameHighScores (id 0xe822649d), returning messages.HighScores.

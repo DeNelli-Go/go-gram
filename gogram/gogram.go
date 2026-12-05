@@ -7,8 +7,8 @@ package gogram
 import (
 	"math/big"
 
-	"github.com/shamilhabeebnelli/go-gram/internal/mtproto"
-	"github.com/shamilhabeebnelli/go-gram/tl"
+	"github.com/DeNelli-Go/go-gram/internal/mtproto"
+	"github.com/DeNelli-Go/go-gram/tl"
 )
 
 // Object is a TL constructor or method call with named fields. It is an

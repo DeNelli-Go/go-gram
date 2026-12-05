@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/shamilhabeebnelli/go-gram/tl"
+import tl "github.com/DeNelli-Go/go-gram/tl"
 
 // UpdatePeerLocated is TL constructor updatePeerLocated (id 0xb4afcfb0), result type Update.
 type UpdatePeerLocated struct {

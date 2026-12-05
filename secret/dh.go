@@ -8,7 +8,7 @@ import (
 	"errors"
 	"math/big"
 
-	"github.com/shamilhabeebnelli/go-gram/internal/mtproto"
+	"github.com/DeNelli-Go/go-gram/internal/mtproto"
 )
 
 // KeySize is the length of the shared secret chat key in bytes.

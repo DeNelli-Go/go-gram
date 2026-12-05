@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/shamilhabeebnelli/go-gram/tl"
+import tl "github.com/DeNelli-Go/go-gram/tl"
 
 // ContactsBlockedSlice is TL constructor contacts.blockedSlice (id 0xe1664194), result type contacts.Blocked.
 type ContactsBlockedSlice struct {

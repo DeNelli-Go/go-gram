@@ -1,9 +1,9 @@
 package gogram
 
 import (
-	"github.com/shamilhabeebnelli/go-gram/internal/mtproto"
-	"github.com/shamilhabeebnelli/go-gram/secret"
-	"github.com/shamilhabeebnelli/go-gram/tl"
+	"github.com/DeNelli-Go/go-gram/internal/mtproto"
+	"github.com/DeNelli-Go/go-gram/secret"
+	"github.com/DeNelli-Go/go-gram/tl"
 
 	"context"
 	"crypto/pbkdf2"

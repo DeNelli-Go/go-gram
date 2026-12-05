@@ -6,7 +6,7 @@ import (
 	"context"
 	"fmt"
 
-	tl "github.com/shamilhabeebnelli/go-gram/tl"
+	tl "github.com/DeNelli-Go/go-gram/tl"
 )
 
 // PhoneGetGroupCall is TL method phone.getGroupCall (id 0x041845db), returning phone.GroupCall.

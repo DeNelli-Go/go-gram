@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/shamilhabeebnelli/go-gram/tl"
+import tl "github.com/DeNelli-Go/go-gram/tl"
 
 // InputBotInlineResultPhoto is TL constructor inputBotInlineResultPhoto (id 0xa8d864a7), result type InputBotInlineResult.
 type InputBotInlineResultPhoto struct {

@@ -6,7 +6,7 @@ import (
 	"context"
 	"fmt"
 
-	tl "github.com/shamilhabeebnelli/go-gram/tl"
+	tl "github.com/DeNelli-Go/go-gram/tl"
 )
 
 // LangpackGetLanguage is TL method langpack.getLanguage (id 0x6a596502), returning LangPackLanguage.

@@ -6,7 +6,7 @@ import (
 	"context"
 	"fmt"
 
-	tl "github.com/shamilhabeebnelli/go-gram/tl"
+	tl "github.com/DeNelli-Go/go-gram/tl"
 )
 
 // PaymentsGetGiveawayInfo is TL method payments.getGiveawayInfo (id 0xf4239425), returning payments.GiveawayInfo.

@@ -1,8 +1,8 @@
 package gogram
 
 import (
-	"github.com/shamilhabeebnelli/go-gram/internal/mtproto"
-	"github.com/shamilhabeebnelli/go-gram/tl"
+	"github.com/DeNelli-Go/go-gram/internal/mtproto"
+	"github.com/DeNelli-Go/go-gram/tl"
 
 	"context"
 	"encoding/base64"

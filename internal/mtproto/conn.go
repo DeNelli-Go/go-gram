@@ -5,7 +5,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/shamilhabeebnelli/go-gram/tl"
+	"github.com/DeNelli-Go/go-gram/tl"
 
 	"bytes"
 	"context"

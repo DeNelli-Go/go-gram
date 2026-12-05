@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/shamilhabeebnelli/go-gram/tl"
+import tl "github.com/DeNelli-Go/go-gram/tl"
 
 // MessagesAffectedMessages is TL constructor messages.affectedMessages (id 0x84d19185), result type messages.AffectedMessages.
 type MessagesAffectedMessages struct {

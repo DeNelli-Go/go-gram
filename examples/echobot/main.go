@@ -11,7 +11,7 @@ import (
 	"os/signal"
 	"strconv"
 
-	gogram "github.com/shamilhabeebnelli/go-gram/gogram"
+	gogram "github.com/DeNelli-Go/go-gram/gogram"
 )
 
 func main() {

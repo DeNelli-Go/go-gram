@@ -5,7 +5,7 @@ package raw
 import (
 	"context"
 
-	tl "github.com/shamilhabeebnelli/go-gram/tl"
+	tl "github.com/DeNelli-Go/go-gram/tl"
 )
 
 // Invoker is anything that can call a TL method; *gogram.Client satisfies it.
