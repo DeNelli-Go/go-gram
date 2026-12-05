@@ -11,10 +11,10 @@ Not affiliated with Telegram. Use your own `api_id` from [my.telegram.org](https
 ## Install
 
 ```sh
-go get github.com/DeNelli-Go/go-gram/gogram
+go get denelli.in/gogram
 ```
 
-Go 1.24 or newer. One thing to know: the repo now lives in the DeNelli-Go org, but the module path in `go.mod` is still `github.com/DeNelli-Go/go-gram`. Import it with that path for now.
+Go 1.24 or newer. The code lives at [github.com/DeNelli-Go/go-gram](https://github.com/DeNelli-Go/go-gram), and the import path is `denelli.in/gogram`. Releases before v0.2.0 (v0.1.x) used `github.com/DeNelli-Go/go-gram` as the module path and still work under that name.
 
 ## A bot in a few lines
 
@@ -27,7 +27,7 @@ import (
 	"os"
 	"strconv"
 
-	gogram "github.com/DeNelli-Go/go-gram/gogram"
+	gogram "denelli.in/gogram/gogram"
 )
 
 func main() {
