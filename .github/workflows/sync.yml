@@ -1,0 +1,31 @@
+name: sync-gogram
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+      - name: Move staged files into place
+        run: |
+          for f in stage/*; do
+            n=$(basename "$f" | sed -E 's/^[0-9]+-//')
+            git mv -f "$f" "gogram/$n"
+          done
+          gofmt -l .
+          go build ./...
+          go vet ./...
+          go test ./... 2>&1 | tail -20
+      - name: Commit and tag
+        run: |
+          git config user.name "Shamil Habeeb Nelli"
+          git config user.email "shamilhabeeb5@gmail.com"
+          git add -A
+          git commit -m "gogram: GetReplyTarget, PinMessage, localizer hook, photo upload fixes"
+          git tag v0.1.1
+          git push origin HEAD:main
+          git push origin v0.1.1
