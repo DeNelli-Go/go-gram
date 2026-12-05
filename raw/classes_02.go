@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/DeNelli-Go/go-gram/tl"
+import tl "denelli.in/gogram/tl"
 
 // PageCaptionClass is the sum interface for abstract TL type PageCaption.
 type PageCaptionClass interface {

@@ -1,7 +1,7 @@
 package gogram
 
 import (
-	"github.com/DeNelli-Go/go-gram/internal/mtproto"
+	"denelli.in/gogram/internal/mtproto"
 
 	"context"
 	"errors"

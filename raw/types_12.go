@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/DeNelli-Go/go-gram/tl"
+import tl "denelli.in/gogram/tl"
 
 // MessagesEmojiGameDiceInfo is TL constructor messages.emojiGameDiceInfo (id 0x44e56023), result type messages.EmojiGameInfo.
 type MessagesEmojiGameDiceInfo struct {

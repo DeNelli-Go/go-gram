@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/DeNelli-Go/go-gram/tl"
+import tl "denelli.in/gogram/tl"
 
 // MessagesChatInviteImporters is TL constructor messages.chatInviteImporters (id 0x81b6b00a), result type messages.ChatInviteImporters.
 type MessagesChatInviteImporters struct {

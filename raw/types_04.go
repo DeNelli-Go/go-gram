@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/DeNelli-Go/go-gram/tl"
+import tl "denelli.in/gogram/tl"
 
 // PhoneCallEmpty is TL constructor phoneCallEmpty (id 0x5366c915), result type PhoneCall.
 type PhoneCallEmpty struct {

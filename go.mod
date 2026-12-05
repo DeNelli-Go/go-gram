@@ -1,3 +1,3 @@
-module github.com/DeNelli-Go/go-gram
+module denelli.in/gogram
 
 go 1.24

@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/DeNelli-Go/go-gram/tl"
+import tl "denelli.in/gogram/tl"
 
 // HelpDeepLinkInfo is TL constructor help.deepLinkInfo (id 0x6a4ee832), result type help.DeepLinkInfo.
 type HelpDeepLinkInfo struct {

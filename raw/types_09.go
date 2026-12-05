@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/DeNelli-Go/go-gram/tl"
+import tl "denelli.in/gogram/tl"
 
 // MediaAreaSuggestedReaction is TL constructor mediaAreaSuggestedReaction (id 0x14455871), result type MediaArea.
 type MediaAreaSuggestedReaction struct {

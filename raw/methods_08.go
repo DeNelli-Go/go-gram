@@ -6,7 +6,7 @@ import (
 	"context"
 	"fmt"
 
-	tl "github.com/DeNelli-Go/go-gram/tl"
+	tl "denelli.in/gogram/tl"
 )
 
 // PaymentsGetUniqueStarGiftValueInfo is TL method payments.getUniqueStarGiftValueInfo (id 0x4365af6b), returning payments.UniqueStarGiftValueInfo.

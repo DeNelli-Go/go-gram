@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/DeNelli-Go/go-gram/tl"
+	"denelli.in/gogram/tl"
 )
 
 func TestMediaInfo(t *testing.T) {

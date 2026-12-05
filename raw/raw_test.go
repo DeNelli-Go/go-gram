@@ -3,7 +3,7 @@ package raw
 import (
 	"testing"
 
-	tl "github.com/DeNelli-Go/go-gram/tl"
+	tl "denelli.in/gogram/tl"
 )
 
 func roundTrip(t *testing.T, s interface{ ToObject() *tl.Object }) *tl.Object {

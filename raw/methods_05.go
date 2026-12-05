@@ -6,7 +6,7 @@ import (
 	"context"
 	"fmt"
 
-	tl "github.com/DeNelli-Go/go-gram/tl"
+	tl "denelli.in/gogram/tl"
 )
 
 // AccountUpdateEmojiStatus is TL method account.updateEmojiStatus (id 0xfbd3de6b), returning Bool.

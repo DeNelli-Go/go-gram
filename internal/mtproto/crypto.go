@@ -1,7 +1,7 @@
 package mtproto
 
 import (
-	"github.com/DeNelli-Go/go-gram/tl"
+	"denelli.in/gogram/tl"
 
 	"crypto/aes"
 	"crypto/cipher"

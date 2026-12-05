@@ -6,7 +6,7 @@ import (
 	"context"
 	"fmt"
 
-	tl "github.com/DeNelli-Go/go-gram/tl"
+	tl "denelli.in/gogram/tl"
 )
 
 // ReqPqMulti is TL method req_pq_multi (id 0xbe7e8ef1), returning ResPQ.

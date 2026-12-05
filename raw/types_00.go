@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/DeNelli-Go/go-gram/tl"
+import tl "denelli.in/gogram/tl"
 
 // ResPQ is TL constructor resPQ (id 0x05162463), result type ResPQ.
 type ResPQ struct {

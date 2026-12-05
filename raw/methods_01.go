@@ -6,7 +6,7 @@ import (
 	"context"
 	"fmt"
 
-	tl "github.com/DeNelli-Go/go-gram/tl"
+	tl "denelli.in/gogram/tl"
 )
 
 // AccountUpdateUsername is TL method account.updateUsername (id 0x3e0bdd7c), returning User.

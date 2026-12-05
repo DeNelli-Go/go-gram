@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/DeNelli-Go/go-gram/tl"
+import tl "denelli.in/gogram/tl"
 
 // UpdateUserEmojiStatus is TL constructor updateUserEmojiStatus (id 0x28373599), result type Update.
 type UpdateUserEmojiStatus struct {

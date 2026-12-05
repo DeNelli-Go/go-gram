@@ -2,7 +2,7 @@
 
 package raw
 
-import tl "github.com/DeNelli-Go/go-gram/tl"
+import tl "denelli.in/gogram/tl"
 
 // RequestedPeerChannel is TL constructor requestedPeerChannel (id 0x8ba403e4), result type RequestedPeer.
 type RequestedPeerChannel struct {
