@@ -113,6 +113,16 @@ Peers can be a user id, a group id, a `-100…` channel id, `"me"` or `"@usernam
 - Don't put "Telegram" in your app's name and don't use their logo.
 - Tell your users the app uses the Telegram API.
 
+## Support
+
+<p>
+  <a href="https://t.me/GoGramUpdate"><img src="assets/telegram.svg" alt="Telegram" width="18" height="18" align="absmiddle"> Updates channel</a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://t.me/GoGramSupportChat"><img src="assets/telegram.svg" alt="Telegram" width="18" height="18" align="absmiddle"> Support group</a>
+</p>
+
+Release notes and announcements in the channel, questions and discussion in the group.
+
 ## License
 
 Copyright (c) 2026 Shamil Habeeb Nelli. Free software under the GNU LGPL 3.0 or later, with the GPL 3.0 text alongside. See [COPYING](COPYING) and [COPYING.lesser](COPYING.lesser).
