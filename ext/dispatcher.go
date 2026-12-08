@@ -98,6 +98,9 @@ func (d *Dispatcher) Dispatch(ctx context.Context, c *Context) {
 				return
 			}
 		}
+		if ctx.Err() != nil {
+			return // a slot opened up after shutdown began
+		}
 		d.Process(ctx, c)
 	}()
 }
