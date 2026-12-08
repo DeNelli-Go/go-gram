@@ -112,3 +112,46 @@ func TestCollectDifferenceEmptyAndTooLong(t *testing.T) {
 		t.Fatalf("%v %+v", err, c.state)
 	}
 }
+
+func TestDuplicateShortMessageDropped(t *testing.T) {
+	c := &Client{}
+	c.state = updateState{pts: 10}
+	short := func() *Object {
+		return TL("updateShortMessage", "id", 1, "user_id", int64(7), "message", "hi",
+			"pts", 11, "pts_count", 1, "date", 1)
+	}
+	if d, gap := c.applyUpdateState(short()); gap || d == nil {
+		t.Fatal("new message should dispatch, no gap")
+	}
+	if d, gap := c.applyUpdateState(short()); gap || d != nil {
+		t.Fatal("same pts again: expect drop, no gap")
+	}
+}
+
+func TestDuplicateInBatchDropped(t *testing.T) {
+	c := &Client{}
+	c.state = updateState{pts: 10}
+	batch := func(us ...*Object) *Object {
+		l := make([]any, len(us))
+		for i, u := range us {
+			l[i] = u
+		}
+		return TL("updates", "updates", l, "users", []any{}, "chats", []any{}, "seq", 0, "date", 1)
+	}
+	if d, _ := c.applyUpdateState(batch(nm(11, 1))); d == nil {
+		t.Fatal("new batch update should dispatch")
+	}
+	if d, gap := c.applyUpdateState(batch(nm(11, 1))); gap || d != nil {
+		t.Fatal("duplicate batch update: expect drop, no gap")
+	}
+	d, gap := c.applyUpdateState(batch(nm(11, 1), nm(12, 1)))
+	if gap || d == nil {
+		t.Fatal("mixed batch should dispatch the fresh update")
+	}
+	if got := len(d.List("updates")); got != 1 {
+		t.Fatalf("expected 1 fresh update, got %d", got)
+	}
+	if u, _ := d.List("updates")[0].(*Object); u.Int("pts") != 12 {
+		t.Fatal("kept update should be the new one")
+	}
+}
