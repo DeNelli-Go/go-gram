@@ -52,10 +52,13 @@ func (c *Client) applyUpdateState(o *Object) (dispatch *Object, gap bool) {
 	c.smu.Lock()
 	defer c.smu.Unlock()
 	gapPts := false
-	check := func(u *Object) {
+	// check advances the pts cursor for one update and reports whether the
+	// update is new. Duplicates and out-of-order updates keep the cursor and
+	// must not be dispatched again.
+	check := func(u *Object) bool {
 		pts, count, ok := updatePts(u)
 		if !ok {
-			return
+			return true
 		}
 		switch {
 		case c.state.pts == 0:
@@ -63,10 +66,11 @@ func (c *Client) applyUpdateState(o *Object) (dispatch *Object, gap bool) {
 		case pts > c.state.pts+count:
 			gapPts = true
 		case pts <= c.state.pts:
-			// duplicate or out of order; keep cursor
+			return false
 		default:
 			c.state.pts = pts
 		}
+		return true
 	}
 	switch o.Name {
 	case "updateShort":
@@ -74,7 +78,9 @@ func (c *Client) applyUpdateState(o *Object) (dispatch *Object, gap bool) {
 		if u == nil {
 			return nil, false
 		}
-		check(u)
+		if !check(u) {
+			return nil, false
+		}
 		if d := i32(o.Int("date")); d != 0 {
 			c.state.date = d
 		}
@@ -87,6 +93,7 @@ func (c *Client) applyUpdateState(o *Object) (dispatch *Object, gap bool) {
 		case pts > c.state.pts+count:
 			gapPts = true
 		case pts <= c.state.pts:
+			return nil, false // duplicate or out of order
 		default:
 			c.state.pts = pts
 		}
@@ -111,15 +118,30 @@ func (c *Client) applyUpdateState(o *Object) (dispatch *Object, gap bool) {
 			}
 			c.state.seq = end
 		}
-		for _, u := range o.List("updates") {
+		var fresh []any
+		updates := o.List("updates")
+		for _, u := range updates {
 			if uo, ok := u.(*Object); ok {
-				check(uo)
+				if check(uo) {
+					fresh = append(fresh, u)
+				}
 			}
 		}
 		if d := i32(o.Int("date")); d != 0 {
 			c.state.date = d
 		}
-		return o, gapPts
+		if len(fresh) == 0 {
+			return nil, gapPts
+		}
+		if len(fresh) == len(updates) {
+			return o, gapPts
+		}
+		cp := &Object{Name: o.Name, Fields: make(map[string]any, len(o.Fields))}
+		for k, v := range o.Fields {
+			cp.Fields[k] = v
+		}
+		cp.Fields["updates"] = fresh
+		return cp, gapPts
 	}
 	return o, false
 }
