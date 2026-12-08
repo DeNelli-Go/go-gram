@@ -56,12 +56,28 @@ func main() {
 
 Each handler runs in its own goroutine. `Run` reconnects with backoff and asks Telegram for whatever you missed (`updates.getDifference`), so a dropped connection doesn't lose messages.
 
-There are two full examples in [`examples`](examples): `echobot`, and `userlogin` (phone, code, optional 2FA password).
+There are three full examples in [`examples`](examples): `echobot`, `framebot` (the `ext` framework below) and `userlogin` (phone, code, optional 2FA password).
+
+## Handler framework
+
+If you'd rather not wire handlers by hand, the `ext` package gives you a dispatcher in the style of gotgbot: handlers in numbered groups (the first match in each group runs), middleware around every handler, an error handler that also catches panics, and an optional cap on how many updates run at once.
+
+```go
+d := ext.NewDispatcher()
+d.Use(logging)
+d.Add(ext.NewCommand("start", start))
+d.Add(ext.NewCallback(press, "count:"))
+d.AddToGroup(1, ext.NewMessage(gogram.Text(), logText))
+ext.NewUpdater(c, d).Start(ctx)
+```
+
+A handler is `func(ctx, *ext.Context) error`. The context carries the message or callback query, `Args()`, `Reply()` and a small key/value store for middleware. Return `ext.ErrEndGroups` to stop later groups. See `examples/framebot`.
 
 ## What's in the box
 
 - **High-level client** (`gogram`): users, chats and messages as typed values. Send, edit, delete and forward messages, upload and download media, formatted text (HTML or Markdown), inline and reply keyboards, callback queries, and filters you can combine with `And`, `Or` and `Not`.
 - **The whole API** (`raw`): every constructor and method from layer 225, generated from Telegram's schema, as typed structs with an `Invoke` method. If the high-level client doesn't wrap something yet, you can still call it.
+- **Handler framework** (`ext`): dispatcher, handler groups, middleware and an updater on top of the client.
 - **Secret chats** (`secret`): end-to-end encrypted text and service messages. Media in secret chats isn't decoded yet.
 - **Connection handling**: data center migration, extra connections for media data centers, CDN downloads with hash checks, SOCKS5 proxies, flood-wait handling.
 - **Sessions**: a JSON file by default, or encrypted with a passphrase (AES-256-GCM, key from PBKDF2).
@@ -97,6 +113,7 @@ Peers can be a user id, a group id, a `-100…` channel id, `"me"` or `"@usernam
 | `gogram` | The client most people will use. |
 | `raw` | Generated API surface. Regenerate with `python3 scripts/gen_api.py`. |
 | `tl` | The TL codec. |
+| `ext` | Dispatcher, handlers and middleware. |
 | `secret` | Secret chats. |
 | `internal/mtproto` | Transport, key exchange, sessions, crypto, proxies. |
 | `examples` | Echo bot and user login. |
