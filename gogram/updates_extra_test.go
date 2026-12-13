@@ -108,7 +108,7 @@ func TestMessageReactionFields(t *testing.T) {
 func TestShippingAndPreCheckoutFields(t *testing.T) {
 	s := shippingQueryFrom(TL("updateBotShippingQuery", "query_id", int64(5), "user_id", int64(7),
 		"payload", []byte("order-1"), "shipping_address", TL("postAddress",
-		"street_line1", "1 Main Road", "city", "Kozhikode", "state", "KL", "post_code", "673001", "country_iso2", "IN")), &Client{})
+			"street_line1", "1 Main Road", "city", "Kozhikode", "state", "KL", "post_code", "673001", "country_iso2", "IN")), &Client{})
 	if s == nil || s.ID != 5 || s.FromID != 7 || s.Payload != "order-1" || s.Address.City != "Kozhikode" || s.Address.Country != "IN" {
 		t.Fatalf("%+v", s)
 	}
@@ -143,5 +143,19 @@ func TestDispatchRoutesExtraUpdates(t *testing.T) {
 		}
 	case <-time.After(2 * time.Second):
 		t.Fatal("handler not called")
+	}
+}
+
+func TestSessionRestoresSelfID(t *testing.T) {
+	c := &Client{}
+	c.loadSessionData(sessionData{UserID: 4242, IsBot: true})
+	if c.selfID != 4242 {
+		t.Fatalf("selfID %d", c.selfID)
+	}
+	m := chatMemberFrom(TL("updateChatParticipant", "chat_id", int64(50), "date", int64(1),
+		"actor_id", int64(4242), "user_id", int64(4242),
+		"new_participant", TL("chatParticipant", "user_id", int64(4242), "inviter_id", int64(9), "date", int64(1))), c)
+	if !m.Mine {
+		t.Fatal("own membership should be Mine after a session restart")
 	}
 }

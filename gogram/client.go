@@ -142,7 +142,7 @@ func (c *Client) Connect(ctx context.Context) error {
 		if b != nil {
 			var d sessionData
 			if json.Unmarshal(b, &d) == nil && d.AuthKey != "" {
-				c.data = d
+				c.loadSessionData(d)
 				c.loadSecrets(d.Secret)
 				if c.cfg.SessionPassphrase != "" {
 					if raw, _ := os.ReadFile(c.cfg.SessionFile); !isEncryptedSession(raw) {
@@ -321,6 +321,14 @@ func (c *Client) afterAuth(v any) error {
 	c.saveSession()
 	c.mu.Unlock()
 	return nil
+}
+
+// loadSessionData takes over a saved session. The account id has to come back
+// with it: after a restart the client never sees auth.authorization, and every
+// "is this us" check (my_chat_member, outgoing messages) needs it.
+func (c *Client) loadSessionData(d sessionData) {
+	c.data = d
+	c.selfID = d.UserID
 }
 
 // Authorized reports whether the saved session already belongs to a logged-in account.
