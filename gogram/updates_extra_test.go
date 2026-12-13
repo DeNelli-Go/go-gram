@@ -159,3 +159,27 @@ func TestSessionRestoresSelfID(t *testing.T) {
 		t.Fatal("own membership should be Mine after a session restart")
 	}
 }
+
+func TestMessageFromExtraFields(t *testing.T) {
+	c := &Client{}
+	m := c.messageFrom(TL("message", "id", int64(1),
+		"peer_id", TL("peerUser", "user_id", int64(7)),
+		"from_id", TL("peerUser", "user_id", int64(8)),
+		"date", int64(1700000000), "message", "a caption",
+		"media", TL("messageMediaPhoto", "photo", TL("photo", "id", int64(1), "access_hash", int64(2),
+			"file_reference", []byte{}, "date", int64(1), "sizes", []any{})),
+		"fwd_from", TL("messageFwdHeader", "from_id", TL("peerChannel", "channel_id", int64(5)), "date", int64(2)),
+		"edit_date", int64(1700000100)))
+	if m.Caption != "a caption" || m.Text != "a caption" {
+		t.Fatalf("caption %q text %q", m.Caption, m.Text)
+	}
+	if m.MediaType != "photo" || m.ChatType != "private" {
+		t.Fatalf("media %q chat type %q", m.MediaType, m.ChatType)
+	}
+	if !m.Forwarded || m.ForwardedFromID != channelBase-5 {
+		t.Fatalf("forwarded %v from %d", m.Forwarded, m.ForwardedFromID)
+	}
+	if m.EditDate.IsZero() {
+		t.Fatal("edit date not parsed")
+	}
+}

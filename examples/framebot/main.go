@@ -17,6 +17,7 @@ import (
 	"time"
 
 	"denelli.in/gogram/ext"
+	"denelli.in/gogram/filters"
 	gogram "denelli.in/gogram/gogram"
 )
 
@@ -125,6 +126,10 @@ func main() {
 	d.Add(ext.NewCommand("id", id))
 	d.Add(ext.NewCommand("count", count))
 	d.Add(ext.NewCallback(press, "count:"))
+	// filters.Private, filters.Contains and the rest follow gotgbot's filter set
+	d.Add(ext.NewMessage(gogram.And(filters.Private, filters.Contains("ping")), func(ctx context.Context, c *ext.Context) error {
+		return c.Reply(ctx, "pong")
+	}))
 	d.Add(ext.NewInlineQuery(func(ctx context.Context, c *ext.Context) error {
 		q := c.InlineQuery
 		return q.Answer(ctx, []gogram.InlineResult{

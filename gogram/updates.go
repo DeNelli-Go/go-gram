@@ -11,21 +11,28 @@ import (
 // Message is an incoming or outgoing message delivered to handlers, and the
 // result of SendMessage and EditMessage.
 type Message struct {
-	ID               int
-	ChatID           int64 // Bot API style: users positive, groups negative, channels -100<id>
-	FromID           int64 // 0 when unknown (for example anonymous channel posts)
-	Text             string
-	Out              bool
-	Post             bool // channel post
-	Date             time.Time
-	Entities         []MessageEntity
-	ReplyToMessageID int
-	MediaType        string // "photo", "document", "video", "audio", "voice", "sticker", ... or ""
-	ViaBotID         int64
-	Service          bool    // a service message (join, pin, title change, ...)
-	Action           string  // service action constructor, e.g. "messageActionChatAddUser"
-	ActionUsers      []any   // user ids carried by the action, when any
-	Raw              *Object // the underlying TL object (message, updateShortMessage, ...)
+	ID                int
+	ChatID            int64 // Bot API style: users positive, groups negative, channels -100<id>
+	FromID            int64 // 0 when unknown (for example anonymous channel posts)
+	Text              string
+	Out               bool
+	Post              bool // channel post
+	Date              time.Time
+	Entities          []MessageEntity
+	ReplyToMessageID  int
+	MediaType         string // "photo", "document", "video", "audio", "voice", "sticker", ... or ""
+	Caption           string // the text that goes with media
+	CaptionEntities   []MessageEntity
+	ViaBotID          int64
+	Forwarded         bool   // came from another chat
+	ForwardedFromID   int64  // the chat it came from, 0 when hidden
+	ForwardedFromName string // the name it came from, when the server gives one
+	EditDate          time.Time
+	ChatType          string  // "private", "group", "supergroup" or "channel"
+	Service           bool    // a service message (join, pin, title change, ...)
+	Action            string  // service action constructor, e.g. "messageActionChatAddUser"
+	ActionUsers       []any   // user ids carried by the action, when any
+	Raw               *Object // the underlying TL object (message, updateShortMessage, ...)
 
 	client *Client
 }
@@ -189,7 +196,33 @@ func (c *Client) messageFrom(m *Object) *Message {
 	if rt := m.Obj("reply_to"); rt != nil {
 		msg.ReplyToMessageID = int(rt.Int("reply_to_msg_id"))
 	}
+	if msg.MediaType != "" && msg.Text != "" {
+		msg.Caption = msg.Text
+		msg.CaptionEntities = msg.Entities
+	}
+	if fwd := m.Obj("fwd_from"); fwd != nil {
+		msg.Forwarded = true
+		msg.ForwardedFromID = peerToChatID(fwd.Obj("from_id"))
+		msg.ForwardedFromName = fwd.Str("from_name")
+	}
+	if ed := m.Int("edit_date"); ed != 0 {
+		msg.EditDate = time.Unix(ed, 0)
+	}
+	msg.ChatType = chatTypeOf(msg.ChatID, msg.Post)
 	return msg
+}
+
+// chatTypeOf names the chat kind the way the Bot API does.
+func chatTypeOf(chatID int64, post bool) string {
+	switch {
+	case post:
+		return "channel"
+	case chatID > 0:
+		return "private"
+	case chatID <= channelBase:
+		return "supergroup"
+	}
+	return "group"
 }
 
 func (c *Client) toMessages(o *Object) []*Message {
@@ -200,10 +233,12 @@ func (c *Client) toMessages(o *Object) []*Message {
 			from = c.selfID
 		}
 		return []*Message{{ID: int(o.Int("id")), ChatID: o.Int("user_id"), FromID: from, Text: o.Str("message"),
-			Out: o.Bool("out"), Date: time.Unix(o.Int("date"), 0), Entities: entitiesFromObjects(o.List("entities")), Raw: o, client: c}}
+			Out: o.Bool("out"), Date: time.Unix(o.Int("date"), 0), Entities: entitiesFromObjects(o.List("entities")),
+			ChatType: "private", Raw: o, client: c}}
 	case "updateShortChatMessage":
 		return []*Message{{ID: int(o.Int("id")), ChatID: -o.Int("chat_id"), FromID: o.Int("from_id"), Text: o.Str("message"),
-			Out: o.Bool("out"), Date: time.Unix(o.Int("date"), 0), Entities: entitiesFromObjects(o.List("entities")), Raw: o, client: c}}
+			Out: o.Bool("out"), Date: time.Unix(o.Int("date"), 0), Entities: entitiesFromObjects(o.List("entities")),
+			ChatType: "group", Raw: o, client: c}}
 	case "updateShort":
 		if u := o.Obj("update"); u != nil {
 			return c.toMessages(u)
