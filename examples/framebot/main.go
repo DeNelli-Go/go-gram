@@ -21,9 +21,28 @@ import (
 )
 
 var (
-	mu     sync.Mutex
-	clicks = map[int64]int{}
+	mu       sync.Mutex
+	clicks   = map[int64]int{}
+	lastChat int64
 )
+
+// notify reports an update in the last private chat the bot heard from, so the
+// non-message handlers below have somewhere visible to answer.
+func notify(ctx context.Context, client *gogram.Client, chatID int64, text string) {
+	log.Printf("update: %s", text)
+	chat := chatID
+	if chat == 0 {
+		mu.Lock()
+		chat = lastChat
+		mu.Unlock()
+	}
+	if chat == 0 {
+		return
+	}
+	if _, err := client.SendMessage(ctx, chat, text); err != nil {
+		log.Printf("%s: %v", text, err)
+	}
+}
 
 func counterKeyboard(n int) gogram.SendOption {
 	kb := gogram.NewInlineKeyboard().Row(
@@ -34,7 +53,7 @@ func counterKeyboard(n int) gogram.SendOption {
 }
 
 func start(ctx context.Context, c *ext.Context) error {
-	return c.Reply(ctx, "Hi. Try /count, /echo hello, /id or /help.")
+	return c.Reply(ctx, "Hi. Try /count, /echo hello, /id or /help. Inline works too: @nelli_prtest_dec26_bot <text>.")
 }
 
 func help(ctx context.Context, c *ext.Context) error {
@@ -106,9 +125,71 @@ func main() {
 	d.Add(ext.NewCommand("id", id))
 	d.Add(ext.NewCommand("count", count))
 	d.Add(ext.NewCallback(press, "count:"))
+	d.Add(ext.NewInlineQuery(func(ctx context.Context, c *ext.Context) error {
+		q := c.InlineQuery
+		return q.Answer(ctx, []gogram.InlineResult{
+			{ID: "echo", Title: "Echo: " + q.Query, Description: "the same text back", Text: q.Query},
+			{ID: "upper", Title: "Upper", Description: "the same text in capitals", Text: strings.ToUpper(q.Query)},
+		})
+	}))
+	d.Add(ext.NewChosenInlineResult(func(ctx context.Context, c *ext.Context) error {
+		r := c.ChosenInlineResult
+		notify(ctx, c.Client, 0, fmt.Sprintf("chosen inline result %q for %q", r.ResultID, r.Query))
+		return nil
+	}))
+	d.Add(ext.NewPoll(func(ctx context.Context, c *ext.Context) error {
+		p := c.Poll
+		notify(ctx, c.Client, p.ChatID, fmt.Sprintf("poll %q: %d voters", p.Question, p.TotalVoters))
+		return nil
+	}))
+	d.Add(ext.NewPollAnswer(func(ctx context.Context, c *ext.Context) error {
+		a := c.PollAnswer
+		notify(ctx, c.Client, 0, fmt.Sprintf("vote in poll %d from user %d", a.PollID, a.FromID))
+		return nil
+	}))
+	d.Add(ext.NewMyChatMember(func(ctx context.Context, c *ext.Context) error {
+		m := c.ChatMember
+		notify(ctx, c.Client, m.ChatID, fmt.Sprintf("my membership in chat %d: %s -> %s", m.ChatID, m.OldStatus, m.NewStatus))
+		return nil
+	}))
+	d.AddToGroup(1, ext.NewChatMember(func(ctx context.Context, c *ext.Context) error {
+		m := c.ChatMember
+		notify(ctx, c.Client, m.ChatID, fmt.Sprintf("chat %d: user %d %s -> %s", m.ChatID, m.UserID, m.OldStatus, m.NewStatus))
+		return nil
+	}))
+	d.Add(ext.NewJoinRequest(func(ctx context.Context, c *ext.Context) error {
+		r := c.JoinRequest
+		notify(ctx, c.Client, r.ChatID, fmt.Sprintf("join request from user %d for chat %d", r.FromID, r.ChatID))
+		return nil
+	}))
+	d.Add(ext.NewReaction(func(ctx context.Context, c *ext.Context) error {
+		r := c.Reaction
+		notify(ctx, c.Client, r.ChatID, fmt.Sprintf("reaction on message %d from user %d: %v -> %v", r.MessageID, r.FromID, r.Old, r.New))
+		return nil
+	}))
+	d.Add(ext.NewShipping(func(ctx context.Context, c *ext.Context) error {
+		q := c.Shipping
+		notify(ctx, c.Client, 0, fmt.Sprintf("shipping query %d to %s", q.ID, q.Address.City))
+		return q.Answer(ctx, nil)
+	}))
+	d.Add(ext.NewPreCheckout(func(ctx context.Context, c *ext.Context) error {
+		q := c.PreCheckout
+		notify(ctx, c.Client, 0, fmt.Sprintf("pre-checkout %d for %d %s", q.ID, q.TotalAmount, q.Currency))
+		return q.Answer(ctx, true, "")
+	}))
+	d.Add(ext.NewBusinessConnection(func(ctx context.Context, c *ext.Context) error {
+		b := c.Business
+		notify(ctx, c.Client, 0, fmt.Sprintf("business connection %s enabled=%v", b.ID, b.Enabled))
+		return nil
+	}))
 	// group 1 runs for every message, even one a command already took
-	d.AddToGroup(1, ext.NewMessage(gogram.And(gogram.Text(), gogram.Incoming()), func(_ context.Context, c *ext.Context) error {
+	d.AddToGroup(2, ext.NewMessage(gogram.And(gogram.Text(), gogram.Incoming()), func(_ context.Context, c *ext.Context) error {
 		log.Printf("message in %d: %q", c.ChatID(), c.Message.Text)
+		mu.Lock()
+		if c.Message.ChatID > 0 {
+			lastChat = c.Message.ChatID
+		}
+		mu.Unlock()
 		return nil
 	}))
 
