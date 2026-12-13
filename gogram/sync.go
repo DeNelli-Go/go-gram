@@ -84,6 +84,9 @@ func (c *Client) applyUpdateState(o *Object) (dispatch *Object, gap bool) {
 		if d := i32(o.Int("date")); d != 0 {
 			c.state.date = d
 		}
+		if gapPts {
+			return nil, true // updates.getDifference replays this one
+		}
 		return o, gapPts
 	case "updateShortMessage", "updateShortChatMessage", "updateShortSentMessage":
 		pts, count := i32(o.Int("pts")), i32(o.Int("pts_count"))
@@ -99,6 +102,9 @@ func (c *Client) applyUpdateState(o *Object) (dispatch *Object, gap bool) {
 		}
 		if d := i32(o.Int("date")); d != 0 {
 			c.state.date = d
+		}
+		if gapPts {
+			return nil, true // updates.getDifference replays this one
 		}
 		return o, gapPts
 	case "updates", "updatesCombined":
@@ -130,6 +136,9 @@ func (c *Client) applyUpdateState(o *Object) (dispatch *Object, gap bool) {
 		if d := i32(o.Int("date")); d != 0 {
 			c.state.date = d
 		}
+		if gapPts {
+			return nil, true // updates.getDifference replays these
+		}
 		if len(fresh) == 0 {
 			return nil, gapPts
 		}
@@ -144,6 +153,39 @@ func (c *Client) applyUpdateState(o *Object) (dispatch *Object, gap bool) {
 		return cp, gapPts
 	}
 	return o, false
+}
+
+// applySentState moves the updates cursor past an update the client caused
+// itself. Send results carry a pts, and without this the next server push looks
+// like a gap, so updates.getDifference replays the message that was already
+// dispatched.
+func (c *Client) applySentState(o *Object) {
+	if o == nil {
+		return
+	}
+	var pts int32
+	switch o.Name {
+	case "updateShortSentMessage":
+		pts = i32(o.Int("pts"))
+	case "updates", "updatesCombined":
+		for _, u := range o.List("updates") {
+			if uo, ok := u.(*Object); ok {
+				if p, _, ok := updatePts(uo); ok {
+					pts = p
+				}
+			}
+		}
+	default:
+		return
+	}
+	if pts == 0 {
+		return
+	}
+	c.smu.Lock()
+	if pts > c.state.pts {
+		c.state.pts = pts
+	}
+	c.smu.Unlock()
 }
 
 func (c *Client) getDifference(ctx context.Context, pts, qts, date int32) (*Object, error) {

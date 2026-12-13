@@ -260,6 +260,9 @@ func (c *Client) Invoke(ctx context.Context, req *Object) (any, error) {
 		}
 		if err == nil {
 			c.cache(v)
+			if o, ok := v.(*Object); ok {
+				c.applySentState(o)
+			}
 		}
 		return v, err
 	}

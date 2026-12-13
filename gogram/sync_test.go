@@ -155,3 +155,43 @@ func TestDuplicateInBatchDropped(t *testing.T) {
 		t.Fatal("kept update should be the new one")
 	}
 }
+
+func TestSentMessageAdvancesPts(t *testing.T) {
+	c := &Client{}
+	c.state = updateState{pts: 10}
+	// the bot answered a message, so the account pts moved on without a push
+	c.applySentState(TL("updateShortSentMessage", "id", 5, "pts", 12, "pts_count", 1, "date", 2,
+		"out", true))
+	if c.state.pts != 12 {
+		t.Fatalf("pts %d", c.state.pts)
+	}
+	if _, gap := c.applyUpdateState(TL("updateShort", "update", nm(13, 1), "date", 3)); gap {
+		t.Fatal("next push after a send is not a gap")
+	}
+}
+
+func TestSentMessageContainerAdvancesPts(t *testing.T) {
+	c := &Client{}
+	c.state = updateState{pts: 20}
+	c.applySentState(TL("updates", "updates", []any{
+		TL("updateMessageID", "id", 1, "random_id", int64(9)),
+		nm(23, 1),
+	}, "users", []any{}, "chats", []any{}, "seq", 0, "date", 4))
+	if c.state.pts != 23 {
+		t.Fatalf("pts %d", c.state.pts)
+	}
+}
+
+func TestGapDoesNotDispatch(t *testing.T) {
+	c := &Client{}
+	c.state = updateState{pts: 10}
+	d, gap := c.applyUpdateState(TL("updateShort", "update", nm(15, 1), "date", 1))
+	if !gap || d != nil {
+		t.Fatal("a push after a gap is recovered, not dispatched")
+	}
+	d, gap = c.applyUpdateState(TL("updateShortMessage", "id", 2, "user_id", int64(7), "message", "hi",
+		"pts", 20, "pts_count", 1, "date", 1))
+	if !gap || d != nil {
+		t.Fatal("a short message after a gap is recovered, not dispatched")
+	}
+}
