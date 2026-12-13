@@ -269,6 +269,7 @@ func bytesOf(v any) []byte {
 
 func (c *Client) dispatch(ctx context.Context, o *Object) {
 	c.cache(o)
+	c.dispatchExtras(ctx, o)
 	for _, su := range secretUpdates(o) {
 		go c.handleSecretUpdate(ctx, su)
 	}

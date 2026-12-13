@@ -76,6 +76,7 @@ type Client struct {
 	channels   map[int64]int64
 	handlers   []msgHandler
 	cbHandlers []cbHandler
+	extras     extraHandlers
 	selfID     int64
 
 	smu        sync.Mutex

@@ -8,11 +8,22 @@ import (
 	gogram "denelli.in/gogram/gogram"
 )
 
-// Context is one incoming update. Exactly one of Message and Callback is set.
+// Context is one incoming update. Exactly one of the update fields is set.
 type Context struct {
 	Client   *gogram.Client
 	Message  *gogram.Message
 	Callback *gogram.CallbackQuery
+
+	InlineQuery        *gogram.InlineQuery
+	ChosenInlineResult *gogram.ChosenInlineResult
+	Poll               *gogram.Poll
+	PollAnswer         *gogram.PollAnswer
+	ChatMember         *gogram.ChatMemberUpdated
+	JoinRequest        *gogram.ChatJoinRequest
+	Reaction           *gogram.MessageReaction
+	Shipping           *gogram.ShippingQuery
+	PreCheckout        *gogram.PreCheckoutQuery
+	Business           *gogram.BusinessConnection
 
 	values map[string]any
 }
@@ -24,6 +35,14 @@ func (c *Context) ChatID() int64 {
 		return c.Message.ChatID
 	case c.Callback != nil:
 		return c.Callback.ChatID
+	case c.Poll != nil:
+		return c.Poll.ChatID
+	case c.ChatMember != nil:
+		return c.ChatMember.ChatID
+	case c.JoinRequest != nil:
+		return c.JoinRequest.ChatID
+	case c.Reaction != nil:
+		return c.Reaction.ChatID
 	}
 	return 0
 }
@@ -35,6 +54,24 @@ func (c *Context) FromID() int64 {
 		return c.Message.FromID
 	case c.Callback != nil:
 		return c.Callback.FromID
+	case c.InlineQuery != nil:
+		return c.InlineQuery.FromID
+	case c.ChosenInlineResult != nil:
+		return c.ChosenInlineResult.FromID
+	case c.PollAnswer != nil:
+		return c.PollAnswer.FromID
+	case c.ChatMember != nil:
+		return c.ChatMember.FromID
+	case c.JoinRequest != nil:
+		return c.JoinRequest.FromID
+	case c.Reaction != nil:
+		return c.Reaction.FromID
+	case c.Shipping != nil:
+		return c.Shipping.FromID
+	case c.PreCheckout != nil:
+		return c.PreCheckout.FromID
+	case c.Business != nil:
+		return c.Business.UserID
 	}
 	return 0
 }
