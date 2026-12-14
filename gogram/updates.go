@@ -359,3 +359,13 @@ func (c *Client) dispatch(ctx context.Context, o *Object) {
 		}
 	}
 }
+
+// StartPayload returns the argument of /start, which is how a deep link carries
+// data: https://t.me/bot?start=payload arrives as "/start payload".
+func (m *Message) StartPayload() string {
+	name, args, ok := m.Command()
+	if !ok || name != "start" {
+		return ""
+	}
+	return args
+}

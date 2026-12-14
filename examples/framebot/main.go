@@ -57,10 +57,6 @@ func start(ctx context.Context, c *ext.Context) error {
 	return c.Reply(ctx, "Hi. Try /count, /echo hello, /id or /help. Inline works too: @nelli_prtest_dec26_bot <text>.")
 }
 
-func help(ctx context.Context, c *ext.Context) error {
-	return c.Reply(ctx, "/start\n/help\n/echo <text>\n/id\n/count")
-}
-
 func echo(ctx context.Context, c *ext.Context) error {
 	args := c.Args()
 	if len(args) == 0 {
@@ -114,17 +110,42 @@ func main() {
 		log.Fatal(err)
 	}
 
+	help := ext.NewHelp("Commands")
+	conv := ext.NewConversation(
+		[]ext.Handler{ext.NewCommand("name", func(ctx context.Context, c *ext.Context) error {
+			if err := c.Reply(ctx, "What should I call you? /cancel to stop."); err != nil {
+				return err
+			}
+			return ext.NextState("awaiting_name")
+		})},
+		map[string][]ext.Handler{
+			"awaiting_name": {ext.NewMessage(nil, func(ctx context.Context, c *ext.Context) error {
+				name := strings.TrimSpace(c.Message.Text)
+				if err := c.Reply(ctx, "Hi "+name+"."); err != nil {
+					return err
+				}
+				return ext.EndConversation()
+			})},
+		},
+		[]ext.Handler{ext.NewCommand("cancel", func(ctx context.Context, c *ext.Context) error {
+			return c.Reply(ctx, "Cancelled.")
+		})},
+		nil,
+	)
+
 	d := ext.NewDispatcher()
 	d.Use(timed)
 	d.OnError(func(_ context.Context, _ *ext.Context, h ext.Handler, err error) error {
 		log.Printf("%s failed: %v", h.Name(), err)
 		return nil
 	})
-	d.Add(ext.NewCommand("start", start))
-	d.Add(ext.NewCommand("help", help))
-	d.Add(ext.NewCommand("echo", echo))
-	d.Add(ext.NewCommand("id", id))
-	d.Add(ext.NewCommand("count", count))
+	d.Add(help.Command("start", "say hello", start))
+	d.Add(help.Command("echo", "repeat your text", echo))
+	d.Add(help.Command("id", "show the chat and user id", id))
+	d.Add(help.Command("count", "a button that counts presses", count))
+	help.Add("name", "remember what to call you")
+	d.Add(help.Handler())
+	d.Add(conv)
 	d.Add(ext.NewCallback(press, "count:"))
 	// filters.Private, filters.Contains and the rest follow gotgbot's filter set
 	d.Add(ext.NewMessage(gogram.And(filters.Private, filters.Contains("ping")), func(ctx context.Context, c *ext.Context) error {
