@@ -198,9 +198,7 @@ func (c *Client) messageFrom(m *Object) *Message {
 		from = msg.ChatID
 	}
 	msg.FromID = from
-	if rt := m.Obj("reply_to"); rt != nil {
-		msg.ReplyToMessageID = int(rt.Int("reply_to_msg_id"))
-	}
+	msg.ReplyToMessageID = replyToID(m)
 	if msg.MediaType != "" && msg.Text != "" {
 		msg.Caption = msg.Text
 		msg.CaptionEntities = msg.Entities
@@ -230,6 +228,18 @@ func chatTypeOf(chatID int64, post bool) string {
 	return "group"
 }
 
+// replyToID reads the id of the message a message or short update replies to.
+// It is a flags.4 field on messageReplyHeader, so it can be absent.
+func replyToID(o *Object) int {
+	if rt := o.Obj("reply_to"); rt != nil {
+		return int(rt.Int("reply_to_msg_id"))
+	}
+	return 0
+}
+
+// toMessages turns an update into messages. The short forms carry their reply
+// header on the update itself: without reading it, a command sent as a reply
+// looks like a command sent on its own.
 func (c *Client) toMessages(o *Object) []*Message {
 	switch o.Name {
 	case "updateShortMessage":
@@ -239,11 +249,11 @@ func (c *Client) toMessages(o *Object) []*Message {
 		}
 		return []*Message{{ID: int(o.Int("id")), ChatID: o.Int("user_id"), FromID: from, Text: o.Str("message"),
 			Out: o.Bool("out"), Date: time.Unix(o.Int("date"), 0), Entities: entitiesFromObjects(o.List("entities")),
-			ChatType: "private", Raw: o, client: c}}
+			ChatType: "private", ReplyToMessageID: replyToID(o), Raw: o, client: c}}
 	case "updateShortChatMessage":
 		return []*Message{{ID: int(o.Int("id")), ChatID: -o.Int("chat_id"), FromID: o.Int("from_id"), Text: o.Str("message"),
 			Out: o.Bool("out"), Date: time.Unix(o.Int("date"), 0), Entities: entitiesFromObjects(o.List("entities")),
-			ChatType: "group", Raw: o, client: c}}
+			ChatType: "group", ReplyToMessageID: replyToID(o), Raw: o, client: c}}
 	case "updateShort":
 		if u := o.Obj("update"); u != nil {
 			return c.toMessages(u)
