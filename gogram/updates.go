@@ -13,6 +13,7 @@ import (
 type Message struct {
 	ID                int
 	ChatID            int64 // Bot API style: users positive, groups negative, channels -100<id>
+	OriginChatID      int64 // the chat this message itself lives in, when ChatID acts on another chat
 	FromID            int64 // 0 when unknown (for example anonymous channel posts)
 	Text              string
 	Out               bool
@@ -39,7 +40,11 @@ type Message struct {
 
 // Reply sends text back to the same chat as a reply to this message.
 func (m *Message) Reply(ctx context.Context, text string, opts ...SendOption) (*Message, error) {
-	return m.client.SendMessage(ctx, m.ChatID, text, append([]SendOption{ReplyTo(m.ID)}, opts...)...)
+	chat := m.ChatID
+	if m.OriginChatID != 0 {
+		chat = m.OriginChatID
+	}
+	return m.client.SendMessage(ctx, chat, text, append([]SendOption{ReplyTo(m.ID)}, opts...)...)
 }
 
 // Command returns the command name and its arguments when the text starts with "/".
